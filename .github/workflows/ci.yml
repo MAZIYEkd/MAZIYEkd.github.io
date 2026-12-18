@@ -1,0 +1,50 @@
+name: CI — Portfolio Integrity & Web Bundle
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    name: Verify Suite Metrics, TypeScript & Vite Bundle
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install fastapi pydantic pytest pytest-asyncio httpx uvicorn
+
+      - name: Run portfolio integrity test suite
+        run: pytest -v
+
+      - name: Run benchmark harness if present
+        run: |
+          if [ -f "benchmarks/run_benchmarks.py" ]; then
+            python benchmarks/run_benchmarks.py
+          fi
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install frontend dependencies
+        run: npm install
+
+      - name: Type-check & build production bundle
+        run: npm run build
+
+      - name: Re-verify built dist artifact integrity
+        run: pytest -v
