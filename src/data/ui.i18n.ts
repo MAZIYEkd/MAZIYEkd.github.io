@@ -261,7 +261,7 @@ export const UI_COPY = {
   },
   resumeModal: {
     toolbarTitle: {
-      en: '1-Page A4 Engineering Resume Preview (ATS-Clean `@media print`)',
+      en: '1-Page A4 Resume Preview (Print-ready PDF)',
       zh: '单页 A4 工程简历预览（支持浏览器直接导出高清无边距 PDF）',
       ja: 'A4・1枚エンジニアリング職務経歴書プレビュー（PDF保存・印刷最適化）',
     },

@@ -108,8 +108,8 @@ export const PROFILE_CONFIG = {
 
   localizedName: {
     en: IDENTITY.displayName,
-    zh: `${IDENTITY.displayName} (马子业)`,
-    ja: `${IDENTITY.displayName}`,
+    zh: IDENTITY.displayName,
+    ja: IDENTITY.displayName,
   } as TrilingualText,
 
   roleTitle: {
@@ -237,8 +237,8 @@ export const PROFILE_CONFIG = {
       unitBadge: '0.856ms p99',
       label: {
         en: 'p99 Firewall Latency',
-        zh: 'p99 零信任护栏延迟',
-        ja: 'ゼロトラストLLMガードレール p99',
+        zh: 'p99 护栏延迟',
+        ja: 'ガードレール p99',
       },
       detail: {
         en: '0.252ms p50 · 3,107 scans/sec · 100% TPR / 0.0% FPR across 1,200 OWASP payloads',
@@ -480,9 +480,9 @@ export const PROFILE_CONFIG = {
       name: 'tokyogas_workshop_F',
       repoUrl: 'https://github.com/MAZIYEkd/tokyogas_workshop_F',
       badge: {
-        en: 'INDUSTRY WORKSHOP PROTOTYPE · TEAM F',
-        zh: '企业实战工作坊原型 · TEAM F',
-        ja: '産業ワークショップ迅速開発プロトタイプ · TEAM F',
+        en: 'Workshop · Team F',
+        zh: '工作坊 · Team F',
+        ja: 'WS · Team F',
       },
       title: {
         en: 'Tokyo Gas Winter Workshop — Team F Rapid Industry Prototype',
@@ -670,9 +670,9 @@ export const PROFILE_CONFIG = {
         ja: '東京ガス株式会社 — 冬季ワークショップ (Team F)',
       },
       role: {
-        en: 'Team F Member · Prototype (`tokyogas_workshop_F`)',
-        zh: 'Team F 成员 · 原型开发 (`tokyogas_workshop_F`)',
-        ja: 'Team F メンバー · プロトタイプ開発 (`tokyogas_workshop_F`)',
+        en: 'Team F Member · Prototype (tokyogas_workshop_F)',
+        zh: 'Team F 成员 · 原型开发 (tokyogas_workshop_F)',
+        ja: 'Team F メンバー · プロトタイプ開発 (tokyogas_workshop_F)',
       },
       location: {
         en: 'Tokyo, Japan',
@@ -681,13 +681,13 @@ export const PROFILE_CONFIG = {
       },
       bullets: {
         en: [
-          'Collaborated in Team F to scope, build, and pitch an end-to-end interactive web prototype addressing real operational workflows (`github.com/MAZIYEkd/tokyogas_workshop_F`).',
+          'Collaborated in Team F to scope, build, and pitch an end-to-end interactive web prototype addressing real operational workflows (github.com/MAZIYEkd/tokyogas_workshop_F).',
         ],
         zh: [
-          '作为 Team F 成员围绕真实产业运营场景完成需求收敛、全栈原型开发与最终方案路演 (`github.com/MAZIYEkd/tokyogas_workshop_F`)。',
+          '作为 Team F 成员围绕真实产业运营场景完成需求收敛、全栈原型开发与最终方案路演 (github.com/MAZIYEkd/tokyogas_workshop_F)。',
         ],
         ja: [
-          'Team Fとして実業務の課題解決に向けた要件整理からE2Eプロトタイプ実装・最終発表までを完遂 (`github.com/MAZIYEkd/tokyogas_workshop_F`)。',
+          'Team Fとして実業務の課題解決に向けた要件整理からE2Eプロトタイプ実装・最終発表までを完遂 (github.com/MAZIYEkd/tokyogas_workshop_F)。',
         ],
       },
     },
