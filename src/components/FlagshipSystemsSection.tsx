@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowUpRight, CheckCircle2, Cpu, GitBranch } from 'lucide-react';
+import { ArrowUpRight, Github } from 'lucide-react';
 import { PROFILE_CONFIG, type Locale } from '../config/profile.config';
-import { UI_COPY, t } from '../data/ui.i18n';
+import { t } from '../data/ui.i18n';
+import { ProjectSchematic } from './ProjectVisuals';
 
 interface FlagshipSystemsSectionProps {
   locale: Locale;
@@ -9,139 +10,130 @@ interface FlagshipSystemsSectionProps {
 
 export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ locale }) => {
   return (
-    <section id="systems" className="section-block">
-      <div className="container-max">
-        <div className="section-eyebrow mono">{t(UI_COPY.systemsSection.eyebrow, locale)}</div>
-        <h2 className="section-title">{t(UI_COPY.systemsSection.title, locale)}</h2>
-        <p className="section-subtitle">{t(UI_COPY.systemsSection.subtitle, locale)}</p>
+    <section id="systems" className="editorial-section">
+      <div className="page-col">
+        <div className="section-head-row">
+          <h2 className="editorial-h2">
+            {locale === 'ja' ? 'プロジェクト' : locale === 'zh' ? '项目' : 'Projects'}
+          </h2>
+          <span className="section-count mono">
+            {PROFILE_CONFIG.flagshipProjects.length + PROFILE_CONFIG.additionalPrototypes.length}
+          </span>
+        </div>
 
-        {/* 3 Flagship AI Infrastructure Cards */}
-        <div className="flagship-grid">
+        <p className="editorial-lead">
+          {locale === 'ja'
+            ? '本番LLMシステムでよく壊れる3つの箇所（オーケストレーション・検索・安全性）を、それぞれ小さなオープンソース実装とブラウザ上で触れるデモにまとめました。'
+            : locale === 'zh'
+              ? '围绕生产级大模型系统最容易出问题的三个环节（任务编排、混合检索、安全护栏），每个项目都有 Python 核心引擎、单元测试和零后端的网页演示。'
+              : 'Three open-source repos targeting the parts of production LLM systems that break most often — orchestration, retrieval, and guardrails — each with tests and a live browser demo.'}
+        </p>
+
+        <div className="bento-grid">
           {PROFILE_CONFIG.flagshipProjects.map((proj) => (
-            <article key={proj.id} className="flagship-card">
-              <div>
-                <div className="card-code-row">
-                  <span className={`code-pill mono pill-${proj.accent}`}>{proj.codeName}</span>
-                  <span className="test-status-chip mono">
-                    <CheckCircle2 size={12} />
-                    <span>{proj.testBadge}</span>
-                  </span>
-                </div>
-
-                <h3 className="flagship-name">{proj.name}</h3>
-                <div className="flagship-category">{t(proj.category, locale)}</div>
-                <p className="flagship-summary">{t(proj.summary, locale)}</p>
-
-                {/* 3 Headline Verified KPIs */}
-                <div className="mini-metrics-strip">
-                  {proj.headlineMetrics.map((m, idx) => (
-                    <div key={idx}>
-                      <div className={`mini-metric-val mono accent-text-${proj.accent}`}>
-                        {m.value}
-                      </div>
-                      <div className="mini-metric-lbl">{t(m.label, locale)}</div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* Verified Bullet Points */}
-                <ul className="verified-list">
-                  {proj.verifiedBullets[locale].map((bullet, idx) => (
-                    <li key={idx}>{bullet}</li>
-                  ))}
-                </ul>
+            <article key={proj.id} className="bento-card">
+              <div className="bento-visual">
+                <ProjectSchematic id={proj.id} />
               </div>
 
-              <div>
-                <div className="tag-row">
-                  {proj.techStack.map((tech) => (
-                    <span key={tech} className="tech-chip mono">
+              <div className="bento-body">
+                <div className="bento-title-row">
+                  <h3 className="bento-title">{proj.name}</h3>
+                  <span className="bento-badge mono">{proj.testBadge}</span>
+                </div>
+
+                <p className="bento-desc">{t(proj.summary, locale)}</p>
+
+                <div className="bento-stats mono">
+                  {proj.headlineMetrics.map((m, idx) => (
+                    <span key={idx} className="bento-stat-item">
+                      <strong>{m.value}</strong>
+                      <span className="bento-stat-lbl">{t(m.label, locale)}</span>
+                    </span>
+                  ))}
+                </div>
+
+                <div className="bento-tags">
+                  {proj.techStack.slice(0, 4).map((tech) => (
+                    <span key={tech} className="tag-mono mono">
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <div className="card-actions-row">
+                <div className="bento-links">
                   <a
                     href={proj.studioUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="card-btn-studio"
+                    className="bento-link bento-link-primary"
                   >
-                    <span>{t(UI_COPY.actions.openLiveStudio, locale)}</span>
+                    <span>
+                      {locale === 'ja' ? 'デモを開く' : locale === 'zh' ? '打开演示' : 'Live demo'}
+                    </span>
+                    <ArrowUpRight size={13} />
                   </a>
                   <a
                     href={proj.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="card-btn-repo"
+                    className="bento-link"
                   >
-                    <GitBranch size={13} />
-                    <span>{t(UI_COPY.actions.sourceAndCi, locale)}</span>
+                    <Github size={13} />
+                    <span>{locale === 'ja' ? 'ソース' : locale === 'zh' ? '源码' : 'Source'}</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+
+          {/* Sibling industry workshop card completes the clean 2x2 bento grid */}
+          {PROFILE_CONFIG.additionalPrototypes.map((proto) => (
+            <article key={proto.id} className="bento-card">
+              <div className="bento-visual">
+                <ProjectSchematic id={proto.id} />
+              </div>
+
+              <div className="bento-body">
+                <div className="bento-title-row">
+                  <h3 className="bento-title mono" style={{ fontSize: '15px' }}>
+                    {proto.name}
+                  </h3>
+                  <span className="bento-badge mono">{t(proto.badge, locale)}</span>
+                </div>
+
+                <p className="bento-desc">{t(proto.description, locale)}</p>
+
+                <div className="bento-tags" style={{ marginTop: 'auto' }}>
+                  {proto.techStack.slice(0, 4).map((tag) => (
+                    <span key={tag} className="tag-mono mono">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="bento-links">
+                  <a
+                    href={proto.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bento-link bento-link-primary"
+                  >
+                    <Github size={13} />
+                    <span>
+                      {locale === 'ja'
+                        ? 'リポジトリを見る'
+                        : locale === 'zh'
+                          ? '查看仓库'
+                          : 'View repo'}
+                    </span>
+                    <ArrowUpRight size={13} />
                   </a>
                 </div>
               </div>
             </article>
           ))}
         </div>
-
-        {/* Additional Industry Workshop Prototype (tokyogas_workshop_F) */}
-        <div
-          className="mono"
-          style={{
-            fontSize: '11px',
-            fontWeight: 600,
-            letterSpacing: '0.08em',
-            color: 'var(--text-dim)',
-            marginBottom: '10px',
-          }}
-        >
-          {t(UI_COPY.systemsSection.prototypeHeader, locale)}
-        </div>
-
-        {PROFILE_CONFIG.additionalPrototypes.map((proto) => (
-          <div key={proto.id} className="prototype-card">
-            <div style={{ flex: '1 1 560px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '9px', marginBottom: '6px', flexWrap: 'wrap' }}>
-                <span className="code-pill mono pill-violet">{t(proto.badge, locale)}</span>
-                <span className="mono" style={{ fontSize: '12px', color: 'var(--accent-cyan)' }}>
-                  {proto.name}
-                </span>
-              </div>
-              <h3 style={{ margin: '0 0 6px', fontSize: '17px', fontWeight: 700 }}>
-                {t(proto.title, locale)}
-              </h3>
-              <p style={{ margin: '0 0 10px', fontSize: '13.2px', color: 'var(--text-muted)', lineHeight: 1.56 }}>
-                {t(proto.description, locale)}
-              </p>
-              <ul className="verified-list" style={{ marginBottom: '10px' }}>
-                {proto.highlights[locale].map((h, i) => (
-                  <li key={i}>{h}</li>
-                ))}
-              </ul>
-              <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
-                {proto.techStack.map((tag) => (
-                  <span key={tag} className="tech-chip mono">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <a
-                href={proto.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary mono"
-              >
-                <Cpu size={14} style={{ color: 'var(--accent-violet)' }} />
-                <span>{t(UI_COPY.actions.viewRepo, locale)}</span>
-                <ArrowUpRight size={14} />
-              </a>
-            </div>
-          </div>
-        ))}
       </div>
     </section>
   );

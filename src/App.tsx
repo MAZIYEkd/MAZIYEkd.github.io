@@ -8,6 +8,7 @@ import { ArchitectureBlueprint } from './components/ArchitectureBlueprint';
 import { PipelineSimulator } from './components/PipelineSimulator';
 import { RfcSection } from './components/RfcSection';
 import { ProfileSkillsSection } from './components/ProfileSkillsSection';
+import { FloatingDock } from './components/FloatingDock';
 import { RfcReaderModal } from './components/RfcReaderModal';
 import { CommandPalette } from './components/CommandPalette';
 import { ResumeModal } from './components/ResumeModal';
@@ -16,12 +17,16 @@ export const App: React.FC = () => {
   const [locale, setLocale] = useState<Locale>(() => {
     const saved = window.localStorage.getItem('maziye_locale');
     if (saved === 'en' || saved === 'zh' || saved === 'ja') return saved;
+    const nav = navigator.language.toLowerCase();
+    if (nav.startsWith('zh')) return 'zh';
+    if (nav.startsWith('ja')) return 'ja';
     return 'en';
   });
 
+  // New storage key ensures returning visitors immediately land on the fresh white theme
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    const saved = window.localStorage.getItem('maziye_theme');
-    return saved === 'light' ? 'light' : 'dark';
+    const saved = window.localStorage.getItem('maziye_theme_v2');
+    return saved === 'dark' ? 'dark' : 'light';
   });
 
   const [isCmdOpen, setIsCmdOpen] = useState(false);
@@ -30,7 +35,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    window.localStorage.setItem('maziye_theme', theme);
+    window.localStorage.setItem('maziye_theme_v2', theme);
   }, [theme]);
 
   useEffect(() => {
@@ -38,7 +43,6 @@ export const App: React.FC = () => {
     window.localStorage.setItem('maziye_locale', locale);
   }, [locale]);
 
-  // Global ⌘K / Ctrl+K and Escape Keyboard Shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -68,7 +72,7 @@ export const App: React.FC = () => {
           onOpenResume={() => setIsResumeOpen(true)}
         />
 
-        <main>
+        <main className="editorial-main">
           <HeroSection
             locale={locale}
             onOpenResume={() => setIsResumeOpen(true)}
@@ -89,60 +93,44 @@ export const App: React.FC = () => {
           />
         </main>
 
-        <footer
-          className="no-print"
-          style={{
-            borderTop: '1px solid var(--border-subtle)',
-            padding: '28px 0 40px',
-            background: 'var(--bg-elevated)',
-          }}
-        >
-          <div
-            className="container-max"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '16px',
-              flexWrap: 'wrap',
-              fontSize: '12.5px',
-              color: 'var(--text-muted)',
-            }}
-          >
-            <div>
-              <strong style={{ color: 'var(--text-primary)' }}>{PROFILE_CONFIG.displayName}</strong>{' '}
-              <span className="mono" style={{ color: 'var(--accent-cyan)' }}>
-                (@{PROFILE_CONFIG.githubHandle}
-                {PROFILE_CONFIG.alternateHandle ? ` · ${PROFILE_CONFIG.alternateHandle}` : ''})
-              </span>{' '}
-              — {PROFILE_CONFIG.university}
-            </div>
-
-            <div className="mono" style={{ display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-              {PROFILE_CONFIG.suiteLinks.map((link) => (
-                <a
-                  key={link.id}
-                  href={link.url}
-                  target={link.active ? undefined : '_blank'}
-                  rel={link.active ? undefined : 'noopener noreferrer'}
-                  style={{ color: link.active ? 'var(--accent-cyan)' : 'var(--text-muted)' }}
-                >
-                  {link.label[locale]}
-                </a>
-              ))}
-            </div>
+        <footer className="minimal-footer no-print">
+          <div className="page-col minimal-footer-inner">
+            <span>
+              © {new Date().getFullYear()} {PROFILE_CONFIG.displayName} ·{' '}
+              <a
+                href={PROFILE_CONFIG.githubProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-link mono"
+              >
+                @{PROFILE_CONFIG.githubHandle}
+              </a>
+            </span>
+            <span className="footer-note">
+              {locale === 'ja'
+                ? 'ヒント：⌘K でコマンドパレット、下のドックで素早く移動できます。'
+                : locale === 'zh'
+                  ? '小提示：按 ⌘K 打开快捷命令，底部 Dock 可一键跳转。'
+                  : 'Tip: press ⌘K to jump anywhere, or hover the dock below.'}
+            </span>
           </div>
         </footer>
+
+        <FloatingDock
+          locale={locale}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenCommandPalette={() => setIsCmdOpen(true)}
+          onOpenResume={() => setIsResumeOpen(true)}
+        />
       </div>
 
-      {/* Deep Technical RFC Reader Modal */}
       <RfcReaderModal
         rfc={activeRfc}
         locale={locale}
         onClose={() => setActiveRfc(null)}
       />
 
-      {/* ⌘K / Ctrl+K Global Command Palette */}
       <CommandPalette
         isOpen={isCmdOpen}
         locale={locale}
@@ -153,7 +141,6 @@ export const App: React.FC = () => {
         onOpenRfc={(rfc) => setActiveRfc(rfc)}
       />
 
-      {/* Print-Perfect 1-Page A4 Engineering Resume Modal */}
       <ResumeModal
         isOpen={isResumeOpen}
         locale={locale}

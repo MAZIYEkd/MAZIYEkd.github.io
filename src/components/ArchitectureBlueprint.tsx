@@ -1,13 +1,5 @@
 import React, { useState } from 'react';
-import {
-  AlertTriangle,
-  ArrowRight,
-  BarChart3,
-  CheckCircle2,
-  Code2,
-  GitBranch,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Github } from 'lucide-react';
 import type { Locale } from '../config/profile.config';
 import { ARCHITECTURE_STAGES, type ArchitectureStage } from '../data/architecture.data';
 import { UI_COPY, t } from '../data/ui.i18n';
@@ -23,191 +15,129 @@ export const ArchitectureBlueprint: React.FC<ArchitectureBlueprintProps> = ({ lo
     ARCHITECTURE_STAGES.find((s) => s.id === selectedId) ?? ARCHITECTURE_STAGES[0];
 
   return (
-    <section id="blueprint" className="section-block">
-      <div className="container-max">
-        <div className="section-eyebrow mono">{t(UI_COPY.blueprintSection.eyebrow, locale)}</div>
-        <h2 className="section-title">{t(UI_COPY.blueprintSection.title, locale)}</h2>
-        <p className="section-subtitle">{t(UI_COPY.blueprintSection.subtitle, locale)}</p>
+    <section id="blueprint" className="editorial-section">
+      <div className="page-col">
+        <h2 className="editorial-h2">
+          {locale === 'ja'
+            ? '全体の仕組み'
+            : locale === 'zh'
+              ? '整体怎么协作'
+              : 'How the pieces fit'}
+        </h2>
+        <p className="editorial-lead">
+          {locale === 'ja'
+            ? '各ステージをクリックすると、設計上の判断・失敗モード・ベースラインとの比較が見られます。'
+            : locale === 'zh'
+              ? '点一下任意阶段，查看背后的取舍、常见踩坑、核心模块和对比数据。'
+              : 'Click any stage to inspect the design trade-off, failure mode, modules, and comparison numbers.'}
+        </p>
 
-        {/* Clickable 5-Node End-to-End Pipeline */}
-        <div className="pipeline-nodes-row" role="tablist" aria-label="AI Stack Pipeline Stages">
+        {/* Clean connected horizontal flow nodes */}
+        <div className="flow-rail" role="tablist" aria-label="Pipeline stages">
           {ARCHITECTURE_STAGES.map((stage, idx) => {
             const isSelected = stage.id === activeStage.id;
             return (
-              <button
-                key={stage.id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                className={`pipeline-node-btn ${isSelected ? 'selected' : ''}`}
-                onClick={() => setSelectedId(stage.id)}
-              >
-                <div className="node-step-row mono">
-                  <span>
-                    STAGE {stage.stepNumber} · {stage.subsystemBadge}
+              <React.Fragment key={stage.id}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  className={`flow-node ${isSelected ? 'selected' : ''}`}
+                  onClick={() => setSelectedId(stage.id)}
+                >
+                  <span className="flow-step mono">{stage.stepNumber}</span>
+                  <span className="flow-title">{t(stage.shortLabel, locale)}</span>
+                  <span className="flow-sub mono">{stage.metricPill}</span>
+                </button>
+                {idx < ARCHITECTURE_STAGES.length - 1 && (
+                  <span className="flow-connector" aria-hidden="true">
+                    <ArrowRight size={13} />
                   </span>
-                  {idx < ARCHITECTURE_STAGES.length - 1 && (
-                    <ArrowRight size={13} style={{ color: 'var(--accent-cyan)' }} />
-                  )}
-                </div>
-                <div className="node-short-title">{t(stage.shortLabel, locale)}</div>
-                <span className="node-metric-tag mono">{stage.metricPill}</span>
-              </button>
+                )}
+              </React.Fragment>
             );
           })}
         </div>
 
-        {/* Subsystem Trade-Off & Benchmark Inspector */}
-        <div className="blueprint-inspector" role="tabpanel">
-          <div className="inspector-header">
+        {/* Calm white detail sheet */}
+        <div className="inspector-sheet" role="tabpanel">
+          <div className="inspector-top">
             <div>
-              <div
-                className="mono"
-                style={{
-                  fontSize: '11px',
-                  fontWeight: 600,
-                  color: 'var(--accent-cyan)',
-                  marginBottom: '4px',
-                }}
-              >
-                STAGE {activeStage.stepNumber} · {activeStage.subsystemBadge} ·{' '}
-                {activeStage.metricPill}
+              <div className="inspector-kicker mono">
+                {activeStage.subsystemBadge} · {activeStage.metricPill}
               </div>
-              <h3 style={{ margin: 0, fontSize: '20px', fontWeight: 700 }}>
-                {t(activeStage.title, locale)}
-              </h3>
+              <h3 className="inspector-title">{t(activeStage.title, locale)}</h3>
             </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <div className="inspector-cta">
               <a
                 href={activeStage.studioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card-btn-studio"
-                style={{ flex: 'none', padding: '8px 15px' }}
+                className="bento-link bento-link-primary"
               >
-                <span>{t(UI_COPY.actions.openLiveStudio, locale)}</span>
+                <span>{locale === 'ja' ? 'デモ' : locale === 'zh' ? '演示' : 'Demo'}</span>
+                <ArrowUpRight size={13} />
               </a>
               <a
                 href={activeStage.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="card-btn-repo"
-                style={{ padding: '8px 14px' }}
+                className="bento-link"
               >
-                <GitBranch size={13.5} />
-                <span>{t(UI_COPY.actions.sourceAndCi, locale)}</span>
+                <Github size={13} />
+                <span>{locale === 'ja' ? 'コード' : locale === 'zh' ? '代码' : 'Code'}</span>
               </a>
             </div>
           </div>
 
-          <div className="inspector-grid">
-            {/* Left Column: Architecture Trade-offs + Core Python/TS Modules */}
-            <div>
-              <div className="tradeoff-box rationale">
-                <div className="box-heading" style={{ color: 'var(--accent-emerald)' }}>
-                  <ShieldCheck size={14} />
-                  <span>{t(UI_COPY.blueprintSection.designRationale, locale)}</span>
-                </div>
-                <div style={{ fontSize: '13.3px', lineHeight: 1.58, color: 'var(--text-secondary)' }}>
-                  {t(activeStage.rationale, locale)}
-                </div>
+          <div className="inspector-two-col">
+            <div className="inspector-notes">
+              <div className="note-block">
+                <div className="note-label">{t(UI_COPY.blueprintSection.designRationale, locale)}</div>
+                <p>{t(activeStage.rationale, locale)}</p>
               </div>
-
-              <div className="tradeoff-box failure">
-                <div className="box-heading" style={{ color: 'var(--accent-rose)' }}>
-                  <AlertTriangle size={14} />
-                  <span>{t(UI_COPY.blueprintSection.naiveFailure, locale)}</span>
-                </div>
-                <div style={{ fontSize: '13.2px', lineHeight: 1.56, color: 'var(--text-muted)' }}>
-                  {t(activeStage.naiveFailure, locale)}
-                </div>
+              <div className="note-block note-block-muted">
+                <div className="note-label">{t(UI_COPY.blueprintSection.naiveFailure, locale)}</div>
+                <p>{t(activeStage.naiveFailure, locale)}</p>
               </div>
-
-              <div style={{ marginTop: '16px' }}>
-                <div
-                  className="box-heading"
-                  style={{ color: 'var(--text-muted)', marginBottom: '8px' }}
-                >
-                  <Code2 size={14} style={{ color: 'var(--accent-cyan)' }} />
-                  <span>{t(UI_COPY.blueprintSection.coreModules, locale)}</span>
+              <div className="note-block">
+                <div className="note-label">{t(UI_COPY.blueprintSection.coreModules, locale)}</div>
+                <div className="mod-list">
+                  {activeStage.modules.map((mod) => (
+                    <div key={mod.path} className="mod-row">
+                      <code className="mono">{mod.path}</code>
+                      <span>{t(mod.role, locale)}</span>
+                    </div>
+                  ))}
                 </div>
-                {activeStage.modules.map((mod) => (
-                  <div key={mod.path} className="module-item">
-                    <div
-                      className="mono"
-                      style={{
-                        fontSize: '12px',
-                        fontWeight: 600,
-                        color: 'var(--accent-cyan)',
-                        marginBottom: '2px',
-                      }}
-                    >
-                      {mod.path}
-                    </div>
-                    <div style={{ fontSize: '12.2px', color: 'var(--text-muted)' }}>
-                      {t(mod.role, locale)}
-                    </div>
-                  </div>
-                ))}
               </div>
             </div>
 
-            {/* Right Column: Visual Benchmark Comparison Bars */}
-            <div
-              style={{
-                background: 'var(--bg-elevated)',
-                border: '1px solid var(--border-subtle)',
-                borderRadius: '12px',
-                padding: '18px',
-              }}
-            >
-              <div
-                className="box-heading"
-                style={{ color: 'var(--text-secondary)', marginBottom: '16px' }}
-              >
-                <BarChart3 size={14} style={{ color: 'var(--accent-emerald)' }} />
-                <span>{t(UI_COPY.blueprintSection.benchmarkComparison, locale)}</span>
-              </div>
-
+            <div className="inspector-bars">
+              <div className="note-label">{t(UI_COPY.blueprintSection.benchmarkComparison, locale)}</div>
               {activeStage.benchmarks.map((bm) => (
-                <div key={bm.id} className="bar-group">
-                  <div className="bar-header">
+                <div key={bm.id} className="tufte-bar-group">
+                  <div className="tufte-bar-head">
                     <span>{t(bm.metricName, locale)}</span>
-                    <span className="code-pill mono pill-emerald">{bm.deltaBadge}</span>
+                    <span className="tufte-delta mono">{bm.deltaBadge}</span>
                   </div>
-
-                  {/* Ours */}
-                  <div className="bar-caption-row">
-                    <span
-                      style={{
-                        fontWeight: 600,
-                        color: 'var(--text-primary)',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '5px',
-                      }}
-                    >
-                      <CheckCircle2 size={12} style={{ color: 'var(--accent-emerald)' }} />
-                      {bm.oursLabel}
-                    </span>
+                  <div className="tufte-row">
+                    <span className="tufte-lbl">{bm.oursLabel}</span>
+                    <div className="tufte-track">
+                      <div
+                        className="tufte-fill-ink"
+                        style={{ width: `${Math.max(5, Math.min(100, bm.oursPercent))}%` }}
+                      />
+                    </div>
                   </div>
-                  <div className="bar-track">
-                    <div
-                      className="bar-fill-ours"
-                      style={{ width: `${Math.max(4, Math.min(100, bm.oursPercent))}%` }}
-                    />
-                  </div>
-
-                  {/* Baseline */}
-                  <div className="bar-caption-row" style={{ marginTop: '6px' }}>
-                    <span>{bm.baselineLabel}</span>
-                  </div>
-                  <div className="bar-track">
-                    <div
-                      className="bar-fill-base"
-                      style={{ width: `${Math.max(4, Math.min(100, bm.baselinePercent))}%` }}
-                    />
+                  <div className="tufte-row">
+                    <span className="tufte-lbl muted">{bm.baselineLabel}</span>
+                    <div className="tufte-track">
+                      <div
+                        className="tufte-fill-gray"
+                        style={{ width: `${Math.max(5, Math.min(100, bm.baselinePercent))}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
               ))}
