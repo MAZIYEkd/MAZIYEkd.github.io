@@ -11,21 +11,21 @@ interface HeroSectionProps {
 
 const FUN_STATUSES: Record<Locale, string[]> = {
   en: [
-    'Building reliable LLM systems',
-    'Tuning RRF k=60',
-    'Writing tests before coffee',
+    'Checking KV math by hand',
+    'Diffing OTel traces locally',
+    'Reading GPU datasheets',
     'Fukuoka, JP · UTC+9',
   ],
   zh: [
-    '在写更靠谱的大模型系统',
-    '调参 RRF k=60 中',
-    '先写测试再喝咖啡',
+    '在手推 KV 缓存显存公式',
+    '本地对比 OTel Trace 火焰图',
+    '翻 GPU 硬件手册中',
     '日本福冈 · UTC+9',
   ],
   ja: [
-    '壊れにくいLLM基盤を構築中',
-    'RRF k=60 を調整中',
-    'テストを書いてからコーヒー',
+    'KVメモリ式を手計算で検証中',
+    'ローカルでOTelトレース比較中',
+    'GPUデータシート読書中',
     '福岡 · UTC+9',
   ],
 };
@@ -57,22 +57,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="hero-split">
           <div className="hero-text-col">
             <h1 className="hero-greeting">
-              {locale === 'ja'
-                ? `${t(PROFILE_CONFIG.localizedName, locale)} です `
-                : locale === 'zh'
-                  ? `你好，我是${t(PROFILE_CONFIG.localizedName, locale)} `
-                  : `Hi, I'm ${t(PROFILE_CONFIG.localizedName, locale)} `}
-              <span className="wave-hand" role="img" aria-label="wave">
-                👋
-              </span>
+              {locale === 'ja' ? (
+                <>
+                  {t(PROFILE_CONFIG.localizedName, locale)}{' '}
+                  <span className="editorial-italic">です</span>
+                </>
+              ) : locale === 'zh' ? (
+                <>
+                  你好，我是 {t(PROFILE_CONFIG.localizedName, locale)}
+                </>
+              ) : (
+                <>
+                  {t(PROFILE_CONFIG.localizedName, locale)}
+                  <span className="hero-period">.</span>
+                </>
+              )}
             </h1>
+
+            <p className="hero-subtitle-meta">
+              {t(PROFILE_CONFIG.universityLocalized, locale)}
+              <span className="meta-sep" aria-hidden="true">
+                ·
+              </span>
+              {locale === 'ja'
+                ? 'LLM推論解析 / ローカルプロファイリング / 分散システム'
+                : locale === 'zh'
+                  ? 'LLM 推理分析 / 本地追踪调试 / 分布式系统'
+                  : 'LLM inference physics, local profiling & reliable systems'}
+            </p>
 
             <p className="hero-tagline">
               {locale === 'ja'
-                ? '九州大学大学院 修士課程。壊れにくいLLM基盤・ハイブリッド検索・ガードレールを、検証できる形でフルスタックに作っています。'
+                ? 'GPUデータシートの厳密計算ツール、ブラウザ完結のトレース差分アナライザ、制約事項まで明記した小さな実験リポジトリを作っています。'
                 : locale === 'zh'
-                  ? '九州大学硕士在读。做能跑测试、能复现、能直接点开试玩的大模型系统——多智能体编排、混合检索 RAG 与亚毫秒安全护栏。'
-                  : 'M.S. student at Kyushu University. I build reliable LLM systems you can actually test and poke at — async agent DAGs, hybrid RAG, and sub-ms guardrails.'}
+                  ? '把大模型推理里容易含糊的显存、延迟和故障问题，做成零假数据、能直接在浏览器里验证的小工具。'
+                  : 'I build small, inspectable tools you can run in your browser — analytical KV-cache math, local-first trace diffing, and honest offline experiments.'}
             </p>
 
             <div className="hero-actions">
@@ -95,7 +114,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               <button type="button" className="pill-btn mono" onClick={handleCopyHandle}>
                 {copied ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copied ? (locale === 'zh' ? '已复制' : locale === 'ja' ? 'コピー済' : 'Copied') : `@${PROFILE_CONFIG.githubHandle}`}</span>
+                <span>
+                  {copied
+                    ? locale === 'zh'
+                      ? '已复制'
+                      : locale === 'ja'
+                        ? 'コピー済'
+                        : 'Copied'
+                    : `@${PROFILE_CONFIG.githubHandle}`}
+                </span>
               </button>
 
               <button
@@ -129,21 +156,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* Quiet hairline metric row — clickable jump to systems */}
-        <div className="metric-strip" aria-label="Measured benchmark summary">
+        {/* Quiet hairline metric row */}
+        <div className="metric-strip" aria-label="Selected figures">
           {PROFILE_CONFIG.verifiedTelemetry.map((card) => (
-            <a key={card.id} href="#systems" className="metric-cell">
+            <a
+              key={card.id}
+              href={card.id === 'mla-compression' ? '#kv-calculator' : '#systems'}
+              className="metric-cell"
+            >
               <div className="metric-num mono">{card.value}</div>
               <div className="metric-lbl">{t(card.label, locale)}</div>
+              <div className="metric-src mono">{card.sourceProject}</div>
             </a>
           ))}
         </div>
         <p className="metric-footnote">
           {locale === 'ja'
-            ? '※ ベンチマークはオフラインの模擬実行器／自作評価セット／テンプレート生成データによる測定値です。各リポジトリREADMEに制約事項を明記しています。'
+            ? 'kv-lab は公開仕様値からの厳密な解析計算、trace-diff は実JSONのローカル解析。システム実験群（aegis-flow / prism-rag / sentinel-eval）は模擬障害・小規模評価セットによる計測で、各READMEに限界を明記しています。'
             : locale === 'zh'
-              ? '注：以上指标来自本地确定性模拟执行器 / 自建小语料 / 模板样本评测，各仓库 README 均已如实标注方法与局限。'
-              : 'Note: Benchmarks run on offline simulated executors, a small curated corpus, and template-generated payloads — limitations are documented in each README.'}
+              ? 'kv-lab 为公开参数解析计算，trace-diff 为本地真实 JSON 解析；系统实验仓库（aegis-flow / prism-rag / sentinel-eval）基于模拟故障与自建小样本集，各 README 均已如实写明局限。'
+              : 'kv-lab uses exact analytical math from published specs and trace-diff parses real JSON locally. The three systems lab repos use simulated faults, a small curated corpus, and template payloads — trade-offs are documented in each README.'}
         </p>
       </div>
     </section>

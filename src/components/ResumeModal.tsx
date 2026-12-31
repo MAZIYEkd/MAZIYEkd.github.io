@@ -26,7 +26,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
       }}
       role="dialog"
       aria-modal="true"
-      aria-label="Printable 1-Page A4 Engineering Resume"
+      aria-label="Printable 1-Page A4 Resume"
     >
       <div style={{ width: '100%', maxWidth: '860px' }}>
         {/* Screen-Only Toolbar (Hidden automatically during window.print()) */}
@@ -41,7 +41,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
             padding: '12px 16px',
             marginBottom: '12px',
             borderRadius: '11px',
-            background: 'var(--bg-elevated)',
+            background: 'var(--bg-subtle)',
             border: '1px solid var(--border-strong)',
           }}
         >
@@ -82,24 +82,23 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
 
         {/* Print-Perfect 1-Page A4 Sheet */}
         <article className="resume-sheet-a4">
-          {/* Header */}
           <header
             style={{
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'flex-start',
-              borderBottom: '2px solid #0f172a',
-              paddingBottom: '7px',
-              marginBottom: '8px',
+              borderBottom: '2px solid #0a0a0a',
+              paddingBottom: '6px',
+              marginBottom: '7px',
               gap: '12px',
             }}
           >
             <div>
               <h1>{t(PROFILE_CONFIG.localizedName, locale)}</h1>
-              <div style={{ fontSize: '10pt', fontWeight: 600, color: '#1e293b', marginTop: '2px' }}>
-                {t(PROFILE_CONFIG.roleTitle, locale)} · {t(PROFILE_CONFIG.availabilityPill, locale)}
+              <div style={{ fontSize: '9.5pt', fontWeight: 600, color: '#27272a', marginTop: '2px' }}>
+                {t(PROFILE_CONFIG.roleTitle, locale)}
               </div>
-              <div style={{ fontSize: '8.7pt', color: '#334155', marginTop: '2px' }}>
+              <div style={{ fontSize: '8.4pt', color: '#52525b', marginTop: '1px' }}>
                 {t(PROFILE_CONFIG.universityLocalized, locale)}
               </div>
             </div>
@@ -108,9 +107,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               className="mono"
               style={{
                 textAlign: 'right',
-                fontSize: '8.2pt',
+                fontSize: '7.9pt',
                 lineHeight: 1.45,
-                color: '#1e293b',
+                color: '#27272a',
               }}
             >
               {PROFILE_CONFIG.email ? <div>{PROFILE_CONFIG.email}</div> : null}
@@ -120,14 +119,63 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
             </div>
           </header>
 
-          {/* Engineering Summary */}
+          {/* Summary */}
           <section>
             <div className="resume-sec-title">
               {t(UI_COPY.resumeModal.sections.summary, locale)}
             </div>
-            <p style={{ margin: '0 0 6px', color: '#1e293b' }}>
+            <p style={{ margin: '0 0 5px', fontSize: '8.2pt', color: '#27272a', lineHeight: 1.4 }}>
               {t(PROFILE_CONFIG.trilingualBio, locale)}
             </p>
+          </section>
+
+          {/* Featured Original Tools (Top 2 Flagship Projects) */}
+          <section>
+            <div className="resume-sec-title">
+              {t(UI_COPY.resumeModal.sections.featured, locale)}
+            </div>
+            {PROFILE_CONFIG.featuredTools.map((tool) => (
+              <div key={tool.id} style={{ marginBottom: '5px' }}>
+                <div className="resume-item-head">
+                  <span>
+                    {tool.name} — {t(tool.category, locale)}
+                  </span>
+                  <span className="mono" style={{ fontSize: '7.7pt', fontWeight: 500, color: '#52525b' }}>
+                    {tool.studioUrl.replace('https://', '')}
+                  </span>
+                </div>
+                <ul className="resume-bullets" style={{ marginBottom: '3px' }}>
+                  {tool.verifiedBullets[locale].map((b, i) => (
+                    <li key={i}>{b}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+
+          {/* Systems Lab */}
+          <section>
+            <div className="resume-sec-title">
+              {t(UI_COPY.resumeModal.sections.flagship, locale)}
+            </div>
+            {PROFILE_CONFIG.flagshipProjects.map((proj) => (
+              <div key={proj.id} style={{ marginBottom: '4px' }}>
+                <div className="resume-item-head">
+                  <span>
+                    {proj.name} — {t(proj.category, locale)}{' '}
+                    <span style={{ fontWeight: 500, fontSize: '7.7pt', color: '#52525b' }}>
+                      ({t(proj.methodologyTag, locale)})
+                    </span>
+                  </span>
+                  <span className="mono" style={{ fontSize: '7.6pt', fontWeight: 500, color: '#52525b' }}>
+                    {proj.studioUrl.replace('https://', '')}
+                  </span>
+                </div>
+                <ul className="resume-bullets" style={{ marginBottom: '2px' }}>
+                  <li>{proj.verifiedBullets[locale].join(' ')}</li>
+                </ul>
+              </div>
+            ))}
           </section>
 
           {/* Education */}
@@ -140,42 +188,13 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 {t(PROFILE_CONFIG.timeline[0].org, locale)} —{' '}
                 {t(PROFILE_CONFIG.timeline[0].role, locale)}
               </span>
-              <span className="mono" style={{ fontSize: '8.4pt', fontWeight: 600 }}>
-                {PROFILE_CONFIG.timeline[0].period} | {t(PROFILE_CONFIG.timeline[0].location, locale)}
+              <span className="mono" style={{ fontSize: '8pt', fontWeight: 500, color: '#52525b' }}>
+                {PROFILE_CONFIG.timeline[0].period} · {t(PROFILE_CONFIG.timeline[0].location, locale)}
               </span>
             </div>
-            <ul className="resume-bullets">
-              {PROFILE_CONFIG.timeline[0].bullets[locale].map((b, i) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
           </section>
 
-          {/* Flagship AI Infrastructure Projects */}
-          <section>
-            <div className="resume-sec-title">
-              {t(UI_COPY.resumeModal.sections.flagship, locale)}
-            </div>
-            {PROFILE_CONFIG.flagshipProjects.map((proj) => (
-              <div key={proj.id} style={{ marginBottom: '6px' }}>
-                <div className="resume-item-head">
-                  <span>
-                    {proj.name} — {t(proj.category, locale)}
-                  </span>
-                  <span className="mono" style={{ fontSize: '8pt', fontWeight: 500, color: '#334155' }}>
-                    {proj.studioUrl.replace('https://', '')}
-                  </span>
-                </div>
-                <ul className="resume-bullets" style={{ marginBottom: '4px' }}>
-                  {proj.verifiedBullets[locale].map((b, i) => (
-                    <li key={i}>{b}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
-
-          {/* Industry Workshop */}
+          {/* Workshop */}
           <section>
             <div className="resume-sec-title">
               {t(UI_COPY.resumeModal.sections.industry, locale)}
@@ -185,7 +204,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
                 {t(PROFILE_CONFIG.timeline[1].org, locale)} —{' '}
                 {t(PROFILE_CONFIG.timeline[1].role, locale)}
               </span>
-              <span className="mono" style={{ fontSize: '8.2pt', fontWeight: 500 }}>
+              <span className="mono" style={{ fontSize: '7.7pt', fontWeight: 500, color: '#52525b' }}>
                 github.com/{PROFILE_CONFIG.githubHandle}/tokyogas_workshop_F
               </span>
             </div>
@@ -201,7 +220,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
             <div className="resume-sec-title">
               {t(UI_COPY.resumeModal.sections.skills, locale)}
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 14px', fontSize: '8.6pt' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3px 14px', fontSize: '8.1pt' }}>
               {PROFILE_CONFIG.skillMatrix.map((grp) => (
                 <div key={grp.id}>
                   <strong>{t(grp.category, locale)}:</strong> {grp.items.join(', ')}
@@ -209,7 +228,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
               ))}
               <div style={{ gridColumn: '1 / -1', marginTop: '2px' }}>
                 <strong>
-                  {locale === 'ja' ? '言語スキル' : locale === 'zh' ? '语言能力' : 'Languages'}:
+                  {locale === 'ja' ? '言語' : locale === 'zh' ? '语言' : 'Languages'}:
                 </strong>{' '}
                 {PROFILE_CONFIG.spokenLanguages
                   .map((l) => `${t(l.label, locale)} (${t(l.level, locale)})`)

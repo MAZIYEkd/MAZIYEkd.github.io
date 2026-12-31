@@ -2,7 +2,7 @@
  * ============================================================================
  * 5-SECOND SINGLE-FILE IDENTITY SWITCH (`src/config/profile.config.ts`)
  * ============================================================================
- * To re-brand this entire portfolio (Navbar, Hero, Studios, Command Palette,
+ * To re-brand this entire portfolio (Navbar, Hero, Tools, Command Palette,
  * Footer, and Printable 1-Page A4 Resume across EN / 中文 / 日本語):
  *   1. Change `displayName`     (line 24) -> Your full name
  *   2. Change `githubHandle`    (line 25) -> Your primary GitHub username
@@ -24,7 +24,7 @@ export const IDENTITY = {
   displayName: 'MA ZIYE',
   githubHandle: 'MAZIYEkd',
   alternateHandle: 'bbchanchannel',
-  university: 'Kyushu University · M.S. Student',
+  university: 'M.S. Student @ Kyushu University',
   location: 'Fukuoka / Tokyo, Japan (UTC+9)',
   // Leave empty to hide the email button and resume line; set to your real address to show it.
   email: '',
@@ -38,7 +38,7 @@ export const PAGES_ROOT_URL =
 export const GITHUB_ROOT_URL = `https://github.com/${IDENTITY.githubHandle}`;
 
 export interface SuiteNavItem {
-  id: 'hub' | 'aegis' | 'prism' | 'sentinel';
+  id: 'hub' | 'kv-lab' | 'trace-diff' | 'aegis-flow' | 'prism-rag' | 'sentinel-eval';
   label: TrilingualText;
   shortTag: string;
   url: string;
@@ -53,16 +53,37 @@ export interface TelemetryMetricCard {
   label: TrilingualText;
   detail: TrilingualText;
   sourceProject: string;
-  accent: 'cyan' | 'emerald' | 'amber' | 'violet';
+}
+
+export interface FeaturedToolProject {
+  id: 'kv-lab' | 'trace-diff';
+  name: string;
+  studioUrl: string;
+  repoUrl: string;
+  badge: string;
+  methodologyTag: TrilingualText;
+  category: TrilingualText;
+  summary: TrilingualText;
+  headlineMetrics: {
+    value: string;
+    label: TrilingualText;
+  }[];
+  verifiedBullets: {
+    en: string[];
+    zh: string[];
+    ja: string[];
+  };
+  limitationsNote: TrilingualText;
+  techStack: string[];
 }
 
 export interface FlagshipProject {
   id: 'aegis-flow' | 'prism-rag' | 'sentinel-eval';
   name: string;
   codeName: string;
-  accent: 'cyan' | 'emerald' | 'amber';
   studioUrl: string;
   repoUrl: string;
+  methodologyTag: TrilingualText;
   category: TrilingualText;
   tagline: TrilingualText;
   summary: TrilingualText;
@@ -84,6 +105,7 @@ export interface PrototypeProject {
   name: string;
   repoUrl: string;
   badge: TrilingualText;
+  methodologyTag: TrilingualText;
   title: TrilingualText;
   description: TrilingualText;
   highlights: {
@@ -113,19 +135,19 @@ export const PROFILE_CONFIG = {
   } as TrilingualText,
 
   roleTitle: {
-    en: 'AI Systems & LLM Full-Stack Engineer',
-    zh: 'AI 系统与大模型全栈工程师',
-    ja: 'AIシステム・LLMフルスタックエンジニア',
+    en: 'AI Systems & LLM Infrastructure Engineering',
+    zh: 'AI 系统与大模型基础设施工程',
+    ja: 'AIシステム・LLM基盤エンジニアリング',
   } as TrilingualText,
 
   availabilityPill: {
-    en: 'Open to AI Systems & Full-Stack Engineering Roles',
-    zh: '求职中 · AI 系统与大模型全栈工程方向',
-    ja: 'AIシステム・LLMフルスタック職を志望',
+    en: 'M.S. Student @ Kyushu University',
+    zh: '九州大学硕士研究生',
+    ja: '九州大学大学院 修士課程',
   } as TrilingualText,
 
   universityLocalized: {
-    en: 'Kyushu University · M.S. Student',
+    en: 'M.S. Student @ Kyushu University',
     zh: '九州大学 · 硕士研究生',
     ja: '九州大学大学院 修士課程',
   } as TrilingualText,
@@ -136,61 +158,53 @@ export const PROFILE_CONFIG = {
     ja: '日本 福岡 / 東京 (UTC+9)',
   } as TrilingualText,
 
-  heroHeadline: {
-    en: 'Deterministic Reliability, Retrieval Precision, and Sub-Millisecond Guardrails for Production AI.',
-    zh: '构建具备确定性容错、高精度混合检索与亚毫秒级安全护栏的生产级 AI 系统底座。',
-    ja: '本番AIに決定論的な耐障害性・高精度ハイブリッド検索・サブミリ秒ガードレールを実装する。',
-  } as TrilingualText,
-
   trilingualBio: {
-    en: 'M.S. student at Kyushu University engineering end-to-end LLM infrastructure across Python asyncio backends and high-density TypeScript telemetry consoles. Focused on eliminating the three primary failure modes of production agent systems: cascading rate-limit collapses in DAG execution, uncalibrated hybrid retrieval & unverified claims, and high-latency PII/injection guardrails.',
-    zh: '九州大学硕士在读，专注于高性能 Python 异步推理后端与高密度 TypeScript 可观测工作台的全栈研发。致力于从系统工程层面攻克生产级 Agent 的三大核心瓶颈：并发 DAG 限流雪崩、混合检索分数失准与幻觉校验缺失、以及高延迟的提示词注入与 PII 隐私护栏。',
-    ja: '九州大学大学院 修士課程在籍。Python非同期バックエンドと高密度TypeScript観測コンソールを横断し、本番LLM基盤をフルスタックで設計・実装。エージェントDAGのレート制限連鎖障害、ハイブリッド検索のスコア較正ドリフトとハルシネーション検証、高遅延なPII・インジェクション防御という3大課題を定量ベンチマーク駆動で解決する。',
+    en: 'M.S. student at Kyushu University building small, inspectable tools for LLM inference and distributed debugging. My recent work focuses on exact analytical KV-cache & roofline modeling (kv-lab), local-first OpenTelemetry/Chrome trace diffing (trace-diff), and three offline systems labs covering async DAG failover, multilingual RRF retrieval, and rule-based guardrails.',
+    zh: '九州大学硕士在读，习惯把大模型系统里容易含糊的问题做成小而清楚、能直接打开验证的工具。近期主力作品包括基于公开硬件参数的 KV 缓存与 Roofline 计算器（kv-lab）、纯浏览器端本地运行的 OTel/Chrome Trace 关键路径对比分析器（trace-diff），以及三个覆盖异步 DAG 容错、多语言 RRF 检索与规则护栏的实验仓库。',
+    ja: '九州大学大学院 修士課程。LLM推論や分散デバッグで曖昧になりがちな部分を、小さく透明性の高いツールに落とし込むことを重視しています。直近では、公開仕様値ベースのKVキャッシュ・Roofline解析ツール（kv-lab）と、ブラウザ完結のOTel/Chromeトレース差分アナライザ（trace-diff）、さらに非同期DAG耐障害・多言語RRF検索・ルールベースガードレールの実験群を作っています。',
   } as TrilingualText,
 
   suiteLinks: [
     {
       id: 'hub',
-      shortTag: '00 · HUB',
-      label: {
-        en: 'Portfolio Hub',
-        zh: '总览主页 Hub',
-        ja: 'ポートフォリオ Hub',
-      },
+      shortTag: '00 · Hub',
+      label: { en: 'Portfolio Hub', zh: '主页', ja: 'Hub' },
       url: 'https://maziyekd.github.io/',
       repoUrl: `${GITHUB_ROOT_URL}/${IDENTITY.githubHandle}.github.io`,
       active: true,
     },
     {
-      id: 'aegis',
-      shortTag: '01 · ORCHESTRATION',
-      label: {
-        en: 'Aegis-Flow Studio',
-        zh: 'Aegis-Flow 编排工作台',
-        ja: 'Aegis-Flow Studio',
-      },
+      id: 'kv-lab',
+      shortTag: '01 · Inference',
+      label: { en: 'kv-lab', zh: 'kv-lab', ja: 'kv-lab' },
+      url: 'https://maziyekd.github.io/kv-lab/',
+      repoUrl: 'https://github.com/MAZIYEkd/kv-lab',
+    },
+    {
+      id: 'trace-diff',
+      shortTag: '02 · Profiling',
+      label: { en: 'trace-diff', zh: 'trace-diff', ja: 'trace-diff' },
+      url: 'https://maziyekd.github.io/trace-diff/',
+      repoUrl: 'https://github.com/MAZIYEkd/trace-diff',
+    },
+    {
+      id: 'aegis-flow',
+      shortTag: '03 · DAG',
+      label: { en: 'aegis-flow', zh: 'aegis-flow', ja: 'aegis-flow' },
       url: 'https://maziyekd.github.io/aegis-flow/',
       repoUrl: 'https://github.com/MAZIYEkd/aegis-flow',
     },
     {
-      id: 'prism',
-      shortTag: '02 · RETRIEVAL',
-      label: {
-        en: 'Prism-RAG Workbench',
-        zh: 'Prism-RAG 检索实验台',
-        ja: 'Prism-RAG Workbench',
-      },
+      id: 'prism-rag',
+      shortTag: '04 · Retrieval',
+      label: { en: 'prism-rag', zh: 'prism-rag', ja: 'prism-rag' },
       url: 'https://maziyekd.github.io/prism-rag/',
       repoUrl: 'https://github.com/MAZIYEkd/prism-rag',
     },
     {
-      id: 'sentinel',
-      shortTag: '03 · SECURITY',
-      label: {
-        en: 'Sentinel-Eval Console',
-        zh: 'Sentinel-Eval 安全控制台',
-        ja: 'Sentinel-Eval Console',
-      },
+      id: 'sentinel-eval',
+      shortTag: '05 · Guardrails',
+      label: { en: 'sentinel-eval', zh: 'sentinel-eval', ja: 'sentinel-eval' },
       url: 'https://maziyekd.github.io/sentinel-eval/',
       repoUrl: 'https://github.com/MAZIYEkd/sentinel-eval',
     },
@@ -198,279 +212,432 @@ export const PROFILE_CONFIG = {
 
   verifiedTelemetry: [
     {
-      id: 'dag-speedup',
-      value: '2.75x',
-      unitBadge: '91.86ms p50',
+      id: 'mla-compression',
+      value: '56.9×',
+      unitBadge: 'DeepSeek-V3 MLA',
       label: {
-        en: 'DAG Speedup',
-        zh: '异步 DAG 加速比',
-        ja: 'マルチエージェントDAG高速化',
+        en: 'MLA KV shrink vs MHA',
+        zh: 'MLA 相对 MHA 显存压缩',
+        ja: 'MLAのKV圧縮率（対MHA）',
       },
       detail: {
-        en: '91.86ms vs 252.53ms sequential across 300 6-node runs · -68.17% USD token cost',
-        zh: '300次6节点实测 91.86ms vs 串行 252.53ms · 语义路由降低 68.17% 成本',
-        ja: '6ノード300回計測で91.86ms vs 逐次252.53ms · トークンコスト -68.17%削減',
+        en: '70,272 B/tok in BF16 (kv-lab exact analytical math)',
+        zh: 'BF16 下 70,272 B/tok（kv-lab 严格解析公式）',
+        ja: 'BF16時 70,272 B/tok（kv-labの厳密な解析式）',
       },
-      sourceProject: 'Aegis-Flow',
-      accent: 'cyan',
+      sourceProject: 'kv-lab',
+    },
+    {
+      id: 'trace-formats',
+      value: '3 formats',
+      unitBadge: 'Local-first',
+      label: {
+        en: 'OTLP · Chrome · Flat JSON',
+        zh: '本地支持 3 种 Trace 格式',
+        ja: 'OTLP・Chrome・Flat対応',
+      },
+      detail: {
+        en: 'BigInt nanosecond diffing & DAG critical-path DP in browser',
+        zh: 'BigInt 纳秒精度归一化与 DAG 关键路径对比',
+        ja: 'BigIntナノ秒精度の正規化とクリティカルパス解析',
+      },
+      sourceProject: 'trace-diff',
+    },
+    {
+      id: 'dag-speedup',
+      value: '2.75x',
+      unitBadge: 'simulated faults',
+      label: {
+        en: 'DAG speedup (offline sim)',
+        zh: '异步 DAG 加速比（模拟）',
+        ja: 'DAG高速化（模擬障害）',
+      },
+      detail: {
+        en: '91.86ms vs 252.53ms sequential across 300 6-node runs · -68.17% cost',
+        zh: '300 次 6 节点模拟 91.86ms vs 串行 252.53ms · 成本 -68.17%',
+        ja: '6ノード300回模擬で91.86ms vs 逐次252.53ms · コスト -68.17%',
+      },
+      sourceProject: 'aegis-flow',
     },
     {
       id: 'hybrid-rag',
       value: '0.952',
-      unitBadge: '0.9518 NDCG@5',
+      unitBadge: 'offline RRF lab',
       label: {
-        en: 'NDCG@5 Hybrid RAG',
-        zh: '混合检索 RRF 精度',
-        ja: 'ハイブリッド検索RAG NDCG@5',
+        en: 'NDCG@5 (curated corpus)',
+        zh: '混合检索 NDCG@5（小语料）',
+        ja: 'NDCG@5（自作評価セット）',
       },
       detail: {
-        en: '0.9800 MRR (+18.63 pts over BM25) · CJK 0.933 vs 0.375 · 1.00 Hallucination F1',
-        zh: 'MRR 0.9800 (+18.63 pts 超越 BM25) · 中日文 CJK 0.933 · 幻觉检测 F1 1.00',
-        ja: 'MRR 0.9800 (BM25比 +18.63pt) · CJK 0.933 vs 0.375 · 幻覚検出 F1 1.00',
+        en: '0.9800 MRR (+18.63 pts over BM25) · CJK 0.933 vs 0.375',
+        zh: 'MRR 0.9800（较 BM25 +18.63）· CJK 0.933 vs 0.375',
+        ja: 'MRR 0.9800（BM25比 +18.63pt）· CJK 0.933 vs 0.375',
       },
-      sourceProject: 'Prism-RAG',
-      accent: 'emerald',
-    },
-    {
-      id: 'p99-firewall',
-      value: '0.86ms',
-      unitBadge: '0.856ms p99',
-      label: {
-        en: 'p99 Firewall Latency',
-        zh: 'p99 护栏延迟',
-        ja: 'ガードレール p99',
-      },
-      detail: {
-        en: '0.252ms p50 · 3,107 scans/sec · 100% TPR / 0.0% FPR across 1,200 OWASP payloads',
-        zh: '0.252ms p50 · 3,107 次扫描/秒 · 1,200 条 OWASP 载荷 100% 检出 / 0.0% 误报',
-        ja: '0.252ms p50 · 3,107 scans/sec · OWASP 1,200件で100% TPR / 0.0% FPR達成',
-      },
-      sourceProject: 'Sentinel-Eval',
-      accent: 'amber',
-    },
-    {
-      id: 'ci-tests',
-      value: '85+',
-      unitBadge: 'GitHub Actions CI',
-      label: {
-        en: 'Automated CI Tests',
-        zh: '自动化 CI 验证测试',
-        ja: '自動CIテスト・再現性ベンチマーク',
-      },
-      detail: {
-        en: 'Deterministic pytest suites + reproducible JSON benchmark harnesses across all repos',
-        zh: '全仓库 pytest 确定性回归测试与可复现基准测试流水线全绿通过',
-        ja: '全リポジトリでpytest自動検証・再現可能な定量ベンチマークCIを完備',
-      },
-      sourceProject: 'Full Suite',
-      accent: 'violet',
+      sourceProject: 'prism-rag',
     },
   ] as TelemetryMetricCard[],
+
+  featuredTools: [
+    {
+      id: 'kv-lab',
+      name: 'kv-lab',
+      studioUrl: 'https://maziyekd.github.io/kv-lab/',
+      repoUrl: 'https://github.com/MAZIYEkd/kv-lab',
+      badge: 'stdlib Python · React',
+      methodologyTag: {
+        en: 'exact analytical math',
+        zh: '严格解析计算',
+        ja: '厳密な解析計算',
+      },
+      category: {
+        en: 'Analytical LLM Inference Physics & KV-Cache Sizing',
+        zh: '大模型推理显存物理、Roofline 建模与 PagedAttention 模拟',
+        ja: 'LLM推論の物理モデル・KVキャッシュ設計・Roofline解析',
+      },
+      summary: {
+        en: 'Computes exact KV-cache memory across MHA, MQA, GQA, and DeepSeek-V3 MLA, plots dense Tensor Core rooflines, and steps through a deterministic PagedAttention block allocator — zero fake benchmarks.',
+        zh: '直接从公开模型结构与 GPU 手册 Dense Tensor Core 峰值出发，精确计算 MHA/MQA/GQA/MLA 的 KV 缓存显存、Roofline 屋顶线拐点以及确定性 PagedAttention 块分配过程，不包含任何编造的压测数字。',
+        ja: '公開モデル設定とGPUデータシートのDense Tensor Core上限のみを用い、MHA/MQA/GQA/MLAのKVメモリ、Roofline、決定論的PagedAttentionブロック割り当てを計算。擬似ベンチマークは一切含みません。',
+      },
+      headlineMetrics: [
+        {
+          value: '56.9×',
+          label: {
+            en: 'MLA vs naive MHA (70,272 B/tok BF16)',
+            zh: 'MLA 压缩比（BF16 下 70,272 B/tok）',
+            ja: 'MLA圧縮率（BF16時 70,272 B/tok）',
+          },
+        },
+        {
+          value: '160.0 KiB',
+          label: {
+            en: 'Llama 3.1 70B FP8 KV/token (8.0×)',
+            zh: 'Llama 3.1 70B FP8 每 token 显存',
+            ja: 'Llama 3.1 70B FP8 KV/tok（8.0×）',
+          },
+        },
+        {
+          value: '0 deps',
+          label: {
+            en: 'Python core runtime dependencies',
+            zh: 'Python 核心运行时依赖',
+            ja: 'Pythonコア依存ライブラリ数',
+          },
+        },
+      ],
+      verifiedBullets: {
+        en: [
+          'Exact per-token KV-cache equations for MHA, GQA, MQA, and DeepSeek-V3 MLA (kv_lora_rank 512 + qk_rope_head_dim 64 = 70,272 B/tok in BF16, 56.9× smaller than naive MHA).',
+          'Dense-only roofline model (no 2:4 sparsity peaks) separating memory-bound decode from compute-bound prefill, with INT4 FP16 group-scale accounting (0.515625 B/param at g=128).',
+          'Zero-dependency Python CLI (calc, compare, paged) paired with an interactive browser lab for live VRAM breakdown, roofline plotting, and PagedAttention block tracing.',
+        ],
+        zh: [
+          '精确建模 MHA / GQA / MQA 与 DeepSeek-V3 MLA（512+64 潜空间在 BF16 下每 token 占 70,272 B，相对朴素 MHA 压缩 56.9×）。',
+          '仅采用 Dense Tensor Core 峰值（剔除 2:4 稀疏宣传值），严格计入 INT4 分组缩放因子（g=128 时 0.515625 B/param）。',
+          '零运行时依赖的 Python CLI（calc / compare / paged）搭配浏览器交互式 Roofline 与 PagedAttention 分配器可视化。',
+        ],
+        ja: [
+          'MHA/GQA/MQAおよびDeepSeek-V3 MLA（512+64要素、BF16で70,272 B/tok、MHA比56.9×圧縮）の厳密なKV計算式を実装。',
+          '2:4スパース性を除いたDenseピーク値のみを使用し、INT4グループスケール（g=128で0.515625 B/param）も厳密に計上。',
+          '依存ゼロのPython CLI（calc / compare / paged）と、VRAM内訳・Roofline・PagedAttentionを触れるWebラボを同梱。',
+        ],
+      },
+      limitationsNote: {
+        en: 'Omits NCCL all-reduce latency, kernel launch overhead, and speculative decoding.',
+        zh: '未建模 NCCL 集合通信、内核启动延迟与投机解码。',
+        ja: 'NCCL通信・カーネル起動遅延・投機的デコードはモデル対象外。',
+      },
+      techStack: ['Python stdlib', 'Roofline Model', 'MLA / GQA', 'PagedAttention', 'React 18', 'TypeScript'],
+    },
+    {
+      id: 'trace-diff',
+      name: 'trace-diff',
+      studioUrl: 'https://maziyekd.github.io/trace-diff/',
+      repoUrl: 'https://github.com/MAZIYEkd/trace-diff',
+      badge: 'local-first · zero upload',
+      methodologyTag: {
+        en: 'drag-and-drop JSON',
+        zh: '纯本地 JSON 分析',
+        ja: 'ローカルJSON解析',
+      },
+      category: {
+        en: 'Local-First Flamegraph & Critical-Path Diff Analyzer',
+        zh: '本地优先的 OTel / Chrome Trace 火焰图与关键路径差分分析器',
+        ja: 'ローカル完結フレイムグラフ＆クリティカルパス差分解析',
+      },
+      summary: {
+        en: 'Drop any two OpenTelemetry OTLP, Chrome Trace Event, or flat span JSON files straight into your browser to compute exact merged-interval self-time, walk the backward DAG critical path, and see which regression actually mattered.',
+        zh: '把任意两份 OpenTelemetry OTLP、Chrome Trace 或扁平 Span JSON 直接拖进浏览器（数据不上传），精确计算区间合并后的独占耗时、回溯 DAG 关键路径，区分真正拖慢墙钟时间的回退与被并行分支掩盖的噪声。',
+        ja: 'OpenTelemetry OTLP、Chrome Trace、Flat JSONの2ファイルをブラウザにドロップするだけ（外部送信なし）。区間マージによる正確なSelf-timeと、DAG上のクリティカルパス差分を即座に特定します。',
+      },
+      headlineMetrics: [
+        {
+          value: '3 formats',
+          label: {
+            en: 'OTLP JSON · Chrome Trace · Flat spans',
+            zh: '自动识别 3 种常见 Trace 格式',
+            ja: 'OTLP・Chrome・Flatを自動判別',
+          },
+        },
+        {
+          value: 'BigInt ns',
+          label: {
+            en: 'Zero float precision loss on epoch ns',
+            zh: '19 位纳秒时间戳零精度丢失',
+            ja: '19桁エポックナノ秒の誤差ゼロ',
+          },
+        },
+        {
+          value: 'PR CI gate',
+          label: {
+            en: 'Markdown diff + --fail-on-regression-pct',
+            zh: '支持 Markdown 报告与回归阈值拦截',
+            ja: 'Markdown出力＋CI回帰ゲート対応',
+          },
+        },
+      ],
+      verifiedBullets: {
+        en: [
+          'Parses OTel OTLP JSON using integer/BigInt nanosecond subtraction before converting to float ms, Chrome Trace X and B/E pairs, and flat span arrays with auto-detection.',
+          'Computes merged child-interval self-time so overlapping parallel spans are never double-subtracted, and walks the backward critical path across parent-child and explicit depends_on edges.',
+          'Ships three real before/after sample pairs (e.g., batched Postgres checkout N+1: 624.0ms → 212.0ms, -66.0%; CI ESLint regression: 14.20s → 20.16s, +42.0%) plus a zero-dependency Python CLI for CI PR comments.',
+        ],
+        zh: [
+          'OTLP 时间戳在转为浮点毫秒前先用整数 / BigInt 执行纳秒减法，同时支持 Chrome Trace X 及 B/E 成对事件和扁平数组自动识别。',
+          '通过子区间合并计算 Self-time（避免并行重叠 span 被重复扣减），并沿着父子边与显式 depends_on 边回溯关键路径。',
+          '内置三组对比样例（Postgres N+1 批处理 624.0ms → 212.0ms、CI 回归 14.20s → 20.16s），并提供零依赖 Python CLI 用于 CI PR 评论与阈值拦截。',
+        ],
+        ja: [
+          'OTLPナノ秒時刻を整数/BigIntで減算してからms変換し精度劣化を防止。Chrome Trace (X, B/E) とFlat JSONを自動判定。',
+          '子スパン区間マージで並列重複の二重減算を防ぎ、親子関係および明示的depends_onエッジから後方クリティカルパスを算出。',
+          '3組のサンプル比較（N+1バッチ化 624.0ms → 212.0ms、CI回帰 14.20s → 20.16s）と、PRコメント用Markdown出力・閾値終了コード対応のCLIを収録。',
+        ],
+      },
+      limitationsNote: {
+        en: 'Single baseline-vs-candidate diffs do not replace multi-run p95/p99 load tests; clock skew clamps to 0ms.',
+        zh: '单对 Trace 对比不能替代多次压测 p95/p99；时钟偏差会钳制为 0ms 并给出警告。',
+        ja: '単一ペア差分は複数回負荷試験の代替にはなりません。クロックずれは0msへクランプし警告表示します。',
+      },
+      techStack: ['Python stdlib', 'TypeScript', 'BigInt ns', 'OTLP / Chrome Trace', 'Critical-Path DP', 'React 18'],
+    },
+  ] as FeaturedToolProject[],
 
   flagshipProjects: [
     {
       id: 'aegis-flow',
-      name: 'Aegis-Flow',
-      codeName: 'SYS-01 · ASYNC DAG RUNTIME',
-      accent: 'cyan',
+      name: 'aegis-flow',
+      codeName: 'LAB-01 · ASYNC DAG',
       studioUrl: 'https://maziyekd.github.io/aegis-flow/',
       repoUrl: 'https://github.com/MAZIYEkd/aegis-flow',
-      testBadge: '25/25 pytest passing',
+      testBadge: '25/25 pytest',
+      methodologyTag: {
+        en: 'simulated faults',
+        zh: '模拟故障注入',
+        ja: '模擬障害注入',
+      },
       category: {
-        en: 'Fault-Tolerant Multi-Agent DAG Execution Engine',
-        zh: '高容错异步多智能体 DAG 编排执行引擎',
-        ja: '耐障害マルチエージェントDAG実行基盤',
+        en: 'Async Multi-Agent DAG Executor & Circuit Breaker',
+        zh: '异步多智能体 DAG 编排与三态熔断实验',
+        ja: '非同期DAGオーケストレーション＆3状態ブレーカー',
       },
       tagline: {
-        en: 'Topological level-set concurrency, 3-state circuit breaking, and complexity-aware model routing.',
-        zh: '拓扑分层并发调度、三态自适应熔断器与语义复杂度分级模型路由。',
-        ja: 'トポロジカル並列スケジューリング、3状態サーキットブレーカー、複雑度適応モデルルーティング。',
+        en: 'Kahn topological level-sets, shared 3-state circuit breaker, and complexity-based tier routing.',
+        zh: 'Kahn 拓扑分层并发、全局共享三态熔断器与复杂度分级路由。',
+        ja: 'Kahnの階層並列実行、共有3状態サーキットブレーカー、複雑度別モデルルーティング。',
       },
       summary: {
-        en: 'Eliminates sequential bottlenecks and HTTP-429 cascading failures in multi-step LLM workflows via asyncio Kahn level-sets, deterministic state-machine failover, and token budget routing.',
-        zh: '通过 Kahn 拓扑分层异步并发、三态熔断自动降级切换与语义复杂度路由，彻底解决多智能体工作流的串行高延迟与上游 HTTP-429 限流雪崩。',
-        ja: 'Kahnのトポロジカル階層並列実行、3状態サーキットブレーカーによる自動フェイルオーバー、複雑度ルーターにより、逐次ボトルネックとHTTP-429連鎖障害を解消。',
+        en: 'Explores how Kahn level-set concurrency, a shared CLOSED/OPEN/HALF_OPEN circuit breaker, and tier routing behave under simulated HTTP-429 rate-limit faults.',
+        zh: '用本地确定性模拟执行器验证：在 15% HTTP-429 限流故障注入下，Kahn 拓扑并发、共享三态熔断与复杂度路由如何影响耗时、完结率与模拟成本。',
+        ja: '模擬HTTP-429障害注入下で、Kahn階層並列・3状態サーキットブレーカー・複雑度ルーターが遅延・完遂率・試算コストに与える影響を検証した実験リポジトリ。',
       },
       headlineMetrics: [
         {
           value: '2.75x',
           label: {
-            en: 'p50 Speedup (91.86ms vs 252.53ms)',
-            zh: 'p50 加速比 (91.86ms vs 252.53ms)',
-            ja: 'p50 高速化 (91.86ms vs 252.53ms)',
+            en: 'p50 speedup (91.86 vs 252.53ms)',
+            zh: 'p50 加速（91.86 vs 252.53ms）',
+            ja: 'p50 高速化（91.86 vs 252.53ms）',
           },
         },
         {
           value: '100.0%',
           label: {
-            en: 'Completion @ 15% 429 Faults (vs 46.67%)',
-            zh: '15% 限流故障下完结率 (对比 46.67%)',
-            ja: '15% 429障害下の完遂率 (従来 46.67%)',
+            en: 'done @ 15% 429s (vs 46.67%)',
+            zh: '15% 限流完结率（基线 46.67%）',
+            ja: '15%障害完遂率（対 46.67%）',
           },
         },
         {
           value: '-68.17%',
           label: {
-            en: 'Mean Cost ($0.0089 vs $0.0279)',
-            zh: '单次均摊成本 ($0.0089 vs $0.0279)',
-            ja: '平均コスト削減 ($0.0089 vs $0.0279)',
+            en: 'cost ($0.0089 vs $0.0279)',
+            zh: '模拟成本（$0.0089 vs $0.0279）',
+            ja: '試算コスト（$0.0089 vs $0.0279）',
           },
         },
       ],
       verifiedBullets: {
         en: [
-          '2.75x p50 DAG speedup (91.86ms vs 252.53ms sequential) measured across 300 6-node DAG runs.',
-          '100.0% vs 46.67% workflow completion under 15% HTTP-429 fault injection via 3-State Circuit Breaker.',
-          '-68.17% average USD token cost ($0.0089 vs $0.0279) via Semantic Complexity Router · 25/25 pytest passing.',
+          '2.75x p50 speedup (91.86ms vs 252.53ms sequential) across 300 6-node DAG runs on a deterministic offline simulator.',
+          '100.0% vs 46.67% completion under 15% simulated HTTP-429 fault injection via a shared 3-state circuit breaker.',
+          '-68.17% modeled USD token cost ($0.0089 vs $0.0279) with complexity-based routing · 25/25 pytest passing.',
         ],
         zh: [
-          '在 300 次 6 节点工作流基准实测中实现 2.75x p50 延迟加速（91.86ms 对比串行 252.53ms）。',
-          '在 15% HTTP-429 限流故障注入下，三态熔断器保障 100.0% 任务完结率（无熔断基线仅 46.67%）。',
-          '语义复杂度路由器将平均调用成本从 $0.0279 降至 $0.0089（节省 68.17%）· 25/25 pytest 全部通过。',
+          '在 300 次 6 节点离线模拟基准中实现 2.75x p50 提速（91.86ms 对比串行 252.53ms）。',
+          '在 15% 模拟 HTTP-429 故障注入下，三态熔断器维持 100.0% 完结率（无熔断基线 46.67%）。',
+          '复杂度路由将模拟均摊成本从 $0.0279 降至 $0.0089（-68.17%）· 25/25 pytest 通过。',
         ],
         ja: [
-          '6ノード構成300回ベンチマークにて p50 レイテンシ 2.75倍高速化（91.86ms vs 逐次 252.53ms）を達成。',
-          '15% HTTP-429 障害注入下で3状態サーキットブレーカーにより完遂率 100.0%（ベースライン 46.67%）を維持。',
-          'Semantic Complexity Routerにより平均コストを $0.0279 から $0.0089 へ 68.17%削減・25/25 pytest合格。',
+          '決定論的オフライン模擬実行器で6ノード300回計測し、p50 2.75倍高速化（91.86ms vs 逐次252.53ms）。',
+          '15%模擬HTTP-429注入下で3状態ブレーカーが完遂率100.0%（ベースライン46.67%）を維持。',
+          '複雑度ルーターにより試算平均コストを$0.0279から$0.0089へ68.17%削減・25/25 pytest合格。',
         ],
       },
-      techStack: ['Python 3.11', 'asyncio', 'FastAPI', 'Pydantic v2', 'React 18', 'TypeScript', 'DAG Telemetry'],
+      techStack: ['Python 3.11', 'asyncio', 'FastAPI', 'Pydantic v2', 'React 18', 'TypeScript'],
     },
     {
       id: 'prism-rag',
-      name: 'Prism-RAG',
-      codeName: 'SYS-02 · HYBRID RRF & VERIFICATION',
-      accent: 'emerald',
+      name: 'prism-rag',
+      codeName: 'LAB-02 · HYBRID RRF',
       studioUrl: 'https://maziyekd.github.io/prism-rag/',
       repoUrl: 'https://github.com/MAZIYEkd/prism-rag',
-      testBadge: '25/25 pytest passing',
+      testBadge: '25/25 pytest',
+      methodologyTag: {
+        en: 'offline RRF lab',
+        zh: '离线小语料实验',
+        ja: 'オフラインRRF検証',
+      },
       category: {
-        en: 'Multilingual Hybrid Retrieval & Claim Grounding Engine',
-        zh: '多语言混合检索 RRF 与原子级幻觉核查引擎',
-        ja: '多言語ハイブリッド検索RAG・クレーム含意検証基盤',
+        en: 'Multilingual Hybrid Retrieval & Claim Entailment Lab',
+        zh: '多语言混合检索 RRF 与命题蕴含核查实验',
+        ja: '多言語ハイブリッド検索RRF＆クレーム含意検証ラボ',
       },
       tagline: {
-        en: 'Rank-invariant Reciprocal Rank Fusion (k=60), CJK bigram indexing, and atomic claim entailment.',
-        zh: '秩不变倒数排序融合 (RRF k=60)、中日文字符二元组分词索引与原子命题蕴含核查。',
-        ja: 'スコア較正不要のRRF融合 (k=60)、CJK文字バイグラム索引、原子クレーム単位の含意検証。',
+        en: 'Rank-invariant Reciprocal Rank Fusion (k=60), CJK character bigrams, and sentence-level claim checks.',
+        zh: '倒数排序融合 (RRF k=60)、CJK 字符二元组与句级证据核查。',
+        ja: 'RRF融合 (k=60)、CJK文字バイグラム索引、文単位のクレーム含意確認。',
       },
       summary: {
-        en: 'Bridges sparse lexical precision and dense semantic recall across English, Chinese, and Japanese corpora while enforcing sentence-level evidence attribution with 1.00 hallucination F1.',
-        zh: '消除英文与中日文混合语料中稀疏检索与稠密向量的分数量纲漂移，并通过原子级命题证据对齐实现 1.00 的幻觉检测 F1 分数。',
-        ja: '英語・中国語・日本語コーパスにおける疎検索と密ベクトルのスコア分布乖離をRRFで解消し、文単位のエビデンス帰属検証で幻覚検出 F1 1.00を実現。',
+        en: 'Tests why rank fusion avoids BM25/cosine scale drift across EN/ZH/JA text on a small curated evaluation corpus, paired with an atomic claim grounding verifier.',
+        zh: '在自建多语言小语料评测集上对比 BM25、稠密向量与 RRF (k=60) 融合效果，重点观察中日文字符二元组分词以及句级断言核查的行为。',
+        ja: '自作の小規模多言語評価セットでBM25・密ベクトル・RRF (k=60) を比較し、CJKバイグラム索引と文単位の根拠照合の効果を調べたオフライン実験。',
       },
       headlineMetrics: [
         {
           value: '0.9518',
           label: {
-            en: 'NDCG@5 (0.9800 MRR · +18.63 pts vs BM25)',
-            zh: 'NDCG@5 (0.9800 MRR · 超 BM25 +18.63 pts)',
-            ja: 'NDCG@5 (0.9800 MRR · BM25比 +18.63pt)',
+            en: 'NDCG@5 (0.9800 MRR, +18.63 vs BM25)',
+            zh: 'NDCG@5（0.9800 MRR，较 BM25 +18.63）',
+            ja: 'NDCG@5（MRR 0.9800、BM25比+18.63pt）',
           },
         },
         {
           value: '0.933',
           label: {
-            en: 'CJK NDCG@5 (vs 0.375 Sparse BM25)',
-            zh: '中日文 CJK NDCG@5 (对比 BM25 0.375)',
-            ja: 'CJK NDCG@5 (標準BM25の0.375から大幅改善)',
+            en: 'CJK NDCG@5 (vs 0.375 BM25)',
+            zh: 'CJK NDCG@5（基线 0.375）',
+            ja: 'CJK NDCG@5（空白BM25 0.375）',
           },
         },
         {
           value: '1.00 F1',
           label: {
-            en: 'Hallucination Detection (0.9918 Faithfulness)',
-            zh: '幻觉检测 F1 (平均忠实度 0.9918)',
-            ja: 'ハルシネーション検出 F1 (忠実度 0.9918)',
+            en: 'claim check (0.9918 faith.)',
+            zh: '幻觉检测 F1（忠实度 0.9918）',
+            ja: '幻覚検出F1（忠実度 0.9918）',
           },
         },
       ],
       verifiedBullets: {
         en: [
-          '0.9518 NDCG@5 & 0.9800 MRR (+18.63 NDCG@5 pts over Sparse BM25, +2.94 pts over Dense Vector).',
-          'CJK-aware bigram indexing lifts Chinese/Japanese NDCG@5 to 0.933 vs 0.375 whitespace BM25.',
-          '1.00 Hallucination Detection F1 (0.9918 mean grounded faithfulness) via Atomic Claim Entailment Verifier · 25/25 pytest passing.',
+          '0.9518 NDCG@5 & 0.9800 MRR (+18.63 NDCG@5 pts over sparse BM25) on the repo curated multilingual corpus.',
+          'CJK overlapping bigram tokenization lifts ZH/JA NDCG@5 from 0.375 (whitespace BM25) to 0.933 without external morphological dictionaries.',
+          '1.00 hallucination detection F1 (0.9918 mean faithfulness) on the bundled claim-entailment test set · 25/25 pytest passing.',
         ],
         zh: [
-          '取得 0.9518 NDCG@5 与 0.9800 MRR（较稀疏 BM25 提升 +18.63 个百分点，较纯稠密向量提升 +2.94 点）。',
-          'CJK 二元组感知分词将中日文跨语言查询 NDCG@5 提升至 0.933（传统空白分词 BM25 仅为 0.375）。',
-          '原子命题蕴含核查器达成 1.00 幻觉检测 F1 与 0.9918 平均证据忠实度 · 25/25 pytest 全部通过。',
+          '在仓库自带的多语言评测集上达到 0.9518 NDCG@5 与 0.9800 MRR（较稀疏 BM25 提升 +18.63 点）。',
+          'CJK 重叠二元组分词无需外部词典，将中日文查询 NDCG@5 从空白分词 BM25 的 0.375 提升至 0.933。',
+          '在配套原子命题测试集上达到 1.00 幻觉检测 F1（平均忠实度 0.9918）· 25/25 pytest 通过。',
         ],
         ja: [
-          'NDCG@5 0.9518・MRR 0.9800を達成（Sparse BM25比 +18.63pt、Dense Vector単体比 +2.94pt向上）。',
-          'CJKバイグラム索引により日本語・中国語クエリのNDCG@5を0.375（空白分割BM25）から0.933へ改善。',
-          'Atomic Claim Entailment検証器により幻覚検出 F1 1.00（平均忠実度 0.9918）を達成・25/25 pytest合格。',
+          '収録の多言語評価セットでNDCG@5 0.9518・MRR 0.9800（Sparse BM25比 +18.63pt）。',
+          '外部辞書に頼らずCJKバイグラムで日本語・中国語NDCG@5を0.375から0.933へ改善。',
+          '同梱クレーム検証テストセットで幻覚検出F1 1.00（平均忠実度0.9918）・25/25 pytest合格。',
         ],
       },
-      techStack: ['Python 3.11', 'BM25 + CJK Bigram', 'Dense Embeddings', 'RRF (k=60)', 'Claim Entailment', 'React 18', 'TypeScript'],
+      techStack: ['Python 3.11', 'BM25 + CJK Bigram', 'RRF (k=60)', 'Claim Entailment', 'React 18', 'TypeScript'],
     },
     {
       id: 'sentinel-eval',
-      name: 'Sentinel-Eval',
-      codeName: 'SYS-03 · ZERO-TRUST LLM FIREWALL',
-      accent: 'amber',
+      name: 'sentinel-eval',
+      codeName: 'LAB-03 · GUARDRAILS',
       studioUrl: 'https://maziyekd.github.io/sentinel-eval/',
       repoUrl: 'https://github.com/MAZIYEkd/sentinel-eval',
-      testBadge: 'OWASP 1,200-Payload Verified',
+      testBadge: '1,200 payloads',
+      methodologyTag: {
+        en: 'rule-based guard',
+        zh: '规则驱动护栏',
+        ja: 'ルールベース検査',
+      },
       category: {
-        en: 'Sub-Millisecond Streaming Guardrails & Reversible PII Vault',
-        zh: '亚毫秒级流式零信任护栏与可逆 PII 脱敏保险箱',
-        ja: 'サブミリ秒・ゼロトラストLLMガードレール＆可逆PIIボールト',
+        en: 'Deterministic Guardrail Cascade & Reversible PII Vault',
+        zh: '低延迟规则级联护栏与可逆 Luhn PII 脱敏保险箱',
+        ja: '低遅延ルールベース検査＆可逆Luhn PIIボールト',
       },
       tagline: {
-        en: '0.856ms p99 3-stage security cascade, Luhn-verified PII tokenization, and SSRF tool sandboxing.',
-        zh: '0.856ms p99 三级流式安全级联、Luhn 校验可逆 PII 令牌化与 SSRF 工具调用沙箱。',
-        ja: 'p99 0.856msの3段階ストリーミング検査、Luhn検証付き可逆PIIトークン化、SSRFツールサンドボックス。',
+        en: 'Rule-based 3-stage checks, Luhn-verified PII tokenization, and CIDR/IPv6-mapped SSRF blocking.',
+        zh: '三级规则检查级联、Luhn 校验可逆 PII 令牌化与内网 SSRF 地址过滤。',
+        ja: '3段階ルール検査、Luhn検証付き可逆PIIトークン化、IPv4/IPv6 SSRF遮断。',
       },
       summary: {
-        en: 'Enforces OWASP LLM Top-10 ingress/egress security without external judge-LLM latency penalties, pairing 3,107 scans/sec throughput with 100% lossless PII round-trip rehydration.',
-        zh: '无需高延迟外部裁判模型，以 3,107 次/秒吞吐量拦截 OWASP LLM Top-10 注入与内网 SSRF 探测，并实现 100% 无损的 Luhn PII 往返还原。',
-        ja: '高遅延な外部Judge LLMに依存せず、毎秒3,107スキャンのスループットでOWASP LLM Top-10攻撃とSSRFを遮断し、100%無欠損のPII再水和を実現。',
+        en: 'A lightweight inline filter for common prompt-injection patterns, accidental card-number leaks, and cloud-metadata SSRF URLs — evaluated on 1,200 template-generated payloads.',
+        zh: '面向常见提示词注入、信用卡号泄漏与云元数据 SSRF URL 的轻量级内联过滤器，基于 1,200 条模板生成的攻击与良性代码样本测试。',
+        ja: '定型的なプロンプト注入・カード番号漏洩・クラウドメタデータSSRFに対する軽量インラインフィルタ。テンプレート生成1,200件で計測。',
       },
       headlineMetrics: [
         {
           value: '0.856 ms',
           label: {
-            en: 'p99 Latency (0.252ms p50 · 3,107 scans/s)',
-            zh: 'p99 延迟 (0.252ms p50 · 3,107 扫描/秒)',
-            ja: 'p99 遅延 (0.252ms p50 · 3,107 scans/s)',
+            en: 'p99 latency (0.252ms p50, 3,107/s)',
+            zh: 'p99 延迟（p50 0.252ms，3,107/s）',
+            ja: 'p99（p50 0.252ms・3,107/s）',
           },
         },
         {
           value: '100% / 0%',
           label: {
-            en: 'TPR / FPR across 1,200 OWASP Payloads',
-            zh: '1,200 条载荷 100% 检出率 / 0.0% 误报率',
-            ja: '1,200件検査で 100% TPR / 0.0% FPR',
+            en: 'TPR / FPR (1,200 template payloads)',
+            zh: 'TPR / FPR（1,200 模板样本）',
+            ja: 'TPR / FPR（テンプレート1,200件）',
           },
         },
         {
           value: '100%',
           label: {
-            en: 'Luhn PII Vault Round-Trip Fidelity',
-            zh: 'Luhn PII 保险箱往返还原保真度',
-            ja: 'Luhn PIIボールト往復復元精度',
+            en: 'Luhn vault round-trip fidelity',
+            zh: 'Luhn 保险箱往返还原度',
+            ja: 'Luhnボールト往復復元率',
           },
         },
       ],
       verifiedBullets: {
         en: [
-          '0.856 ms p99 (0.252 ms p50) 3-stage streaming guardrail latency at 3,107 scans/sec throughput.',
-          '100% TPR / 0.0% FPR across 1,200 OWASP LLM Top-10 adversarial & benign developer code payloads.',
-          '100% Luhn PII Vault round-trip rehydration fidelity + CIDR/DNS egress sandboxing against cloud metadata SSRF.',
+          '0.856 ms p99 (0.252 ms p50) deterministic scan latency at 3,107 scans/sec without calling an external judge model.',
+          '100% TPR / 0.0% FPR across 1,200 template-generated OWASP LLM Top-10 and benign developer code payloads (not a substitute for red-teaming adaptive adversaries).',
+          'Modulo-10 Luhn PII vault round-trips session tokens losslessly and blocks private/loopback/IPv6-mapped 169.254.169.254 SSRF targets.',
         ],
         zh: [
-          '三级流式安全护栏实现 0.856 ms p99（0.252 ms p50）极低延迟，吞吐量达 3,107 次扫描/秒。',
-          '在 1,200 条 OWASP LLM Top-10 攻击载荷与良性代码样本上达成 100% 检出率 (TPR) 与 0.0% 误报率 (FPR)。',
-          '基于 Luhn 校验与 HMAC 会话保险箱实现 100% PII 往返还原保真度，并阻断云元数据内网 SSRF 绕过。',
+          '不调用外部裁判模型，实现 0.856 ms p99（0.252 ms p50）扫描延迟，吞吐约 3,107 次/秒。',
+          '在 1,200 条模板生成的 OWASP 攻击与良性代码样本上取得 100% TPR / 0.0% FPR（对自适应对抗攻击仍需红队评估）。',
+          '模 10 Luhn PII 保险箱支持无损往返还原，并拦截内网、环回与 IPv6 映射云元数据 SSRF 目标。',
         ],
         ja: [
-          '3段階ストリーミング検査により p99 0.856ms（p50 0.252ms）、スループット 3,107 scans/sec を記録。',
-          'OWASP LLM Top-10攻撃および正常コード計1,200ペイロードで 100% TPR / 0.0% FPR を達成。',
-          'Luhn検証付きPIIボールトで往復再水和100%精度を実現し、クラウドメタデータ等へのSSRFを完全遮断。',
+          '外部Judge LLMを呼ばず p99 0.856ms（p50 0.252ms）、3,107 scans/secで動作。',
+          'テンプレート生成1,200件（OWASP注入＋正常コード）で100% TPR / 0.0% FPR（適応的攻撃には別途レッドチームが必要）。',
+          'Luhn検証付きPIIボールトで往復無欠損復元し、私設IP・ループバック・IPv6マップド169.254.169.254を遮断。',
         ],
       },
-      techStack: ['Python 3.11', 'OWASP LLM Top-10', 'Luhn HMAC Vault', 'SSRF CIDR Sandbox', 'FastAPI', 'React 18', 'TypeScript'],
+      techStack: ['Python 3.11', 'Luhn HMAC Vault', 'SSRF CIDR Guard', 'FastAPI', 'React 18', 'TypeScript'],
     },
   ] as FlagshipProject[],
 
@@ -480,121 +647,123 @@ export const PROFILE_CONFIG = {
       name: 'tokyogas_workshop_F',
       repoUrl: 'https://github.com/MAZIYEkd/tokyogas_workshop_F',
       badge: {
-        en: 'Workshop · Team F',
-        zh: '工作坊 · Team F',
-        ja: 'WS · Team F',
+        en: 'Tokyo Gas WS',
+        zh: '东京燃气 WS',
+        ja: '東京ガス WS',
+      },
+      methodologyTag: {
+        en: 'team sprint',
+        zh: '团队冲刺原型',
+        ja: 'チーム開発WS',
       },
       title: {
-        en: 'Tokyo Gas Winter Workshop — Team F Rapid Industry Prototype',
-        zh: '东京燃气 (Tokyo Gas) 冬季工作坊 — Team F 行业快速原型系统',
-        ja: '東京ガス 冬季ワークショップ — Team F 産業課題解決プロトタイプ',
+        en: 'Tokyo Gas Winter Workshop — Team F Prototype',
+        zh: '东京燃气冬季工作坊 — Team F 原型',
+        ja: '東京ガス冬季ワークショップ — Team F プロトタイプ',
       },
       description: {
-        en: 'Collaborative full-stack product prototype engineered under tight workshop sprint constraints for Tokyo Gas, translating domain operational requirements into a shippable interactive workflow.',
-        zh: '在东京燃气冬季高强度冲刺工作坊中与 Team F 协作交付的全栈行业原型，将能源与现场业务痛点快速转化为可交互、可验证的工程闭环方案。',
-        ja: '東京ガス冬季ワークショップにてTeam Fとして短期間の集中スプリントで設計・実装したフルスタックプロトタイプ。現場ドメイン課題を即座に動作するインタラクティブUIとデータフローへ昇華。',
+        en: 'Short-sprint collaborative web prototype built with Team F during the Tokyo Gas Winter Workshop, turning domain workflow constraints into a working demo.',
+        zh: '在东京燃气冬季工作坊中与 Team F 成员协作完成的全栈演示原型，将具体业务流程约束快速落成可操作界面。',
+        ja: '東京ガス冬季ワークショップにてTeam Fで短期間に実装したWebプロトタイプ。現場フローの制約を動くデモへとまとめました。',
       },
       highlights: {
         en: [
-          'Rapid problem framing, data modeling, and end-to-end UI delivery under live enterprise mentorship.',
-          'Cross-functional bilingual/Japanese engineering presentation and iterative stakeholder validation.',
+          'Scoped workflow, data model, and interactive UI under tight workshop sprint deadlines with mentor feedback.',
+          'Collaborated and presented in Japanese across a multi-member student team.',
         ],
         zh: [
-          '在企业导师实时评审下完成业务建模、数据流设计与端到端交互界面快速交付。',
-          '全日文跨职能团队敏捷协作、技术路演与利益相关方迭代验证。',
+          '在导师评审与时间限制下完成业务建模、数据结构设计与端到端演示界面。',
+          '与团队成员全日文协作完成开发与最终展示。',
         ],
         ja: [
-          '企業メンターとのリアルタイム壁打ちを通じた要件定義・データモデリング・E2Eプロトタイプ実装。',
-          '限られたスプリント時間内でのチーム開発リードとビジネス価値・技術実現性の両面プレゼンテーション。',
+          'メンターからのフィードバックを受けながら要件整理・データ設計・デモ実装を完遂。',
+          'チームメンバーと日本語で協業し最終発表まで担当。',
         ],
       },
-      techStack: ['Rapid Prototyping', 'Full-Stack Web', 'Domain UX Workflow', 'Team Sprint Engineering'],
+      techStack: ['Team Sprint', 'Full-Stack Web', 'Rapid Prototyping'],
     },
   ] as PrototypeProject[],
 
   skillMatrix: [
     {
+      id: 'inference-perf',
+      category: {
+        en: 'Inference & Profiling',
+        zh: '推理性能与追踪分析',
+        ja: '推論解析・プロファイリング',
+      },
+      items: [
+        'KV-Cache Sizing (MHA/GQA/MLA)',
+        'Roofline Modeling',
+        'PagedAttention Simulation',
+        'OTel OTLP / Chrome Trace',
+        'Critical-Path DAG DP',
+      ],
+      note: {
+        en: 'First-principles memory/bandwidth math and local-first trace diffing.',
+        zh: '第一性原理显存/带宽建模与本地优先 Trace 差分。',
+        ja: 'メモリ・帯域の第一原理計算とローカル完結トレース差分。',
+      },
+    },
+    {
       id: 'ai-systems',
       category: {
-        en: 'AI Systems & Agent Infrastructure',
-        zh: 'AI 系统与多智能体架构',
-        ja: 'AIシステム・エージェント基盤',
+        en: 'LLM Systems & Retrieval',
+        zh: '大模型系统与检索',
+        ja: 'LLM基盤・ハイブリッド検索',
       },
       items: [
         'Async DAG Orchestration',
         '3-State Circuit Breakers',
-        'Semantic Model Routing',
-        'Tool-Use Sandboxing',
-        'Streaming Token Telemetry',
-        'Prompt / Context Engineering',
-      ],
-      note: {
-        en: 'Deterministic fault recovery, tail-latency control, and cost-optimal tiering.',
-        zh: '确定性故障自愈、尾延迟收敛与成本最优分级调度。',
-        ja: '決定論的フェイルオーバー、テールレイテンシ制御、コスト最適ルーティング。',
-      },
-    },
-    {
-      id: 'rag-eval',
-      category: {
-        en: 'Retrieval, Evaluation & LLM Security',
-        zh: '混合检索、评测与大模型安全',
-        ja: 'ハイブリッド検索RAG・評価・LLMセキュリティ',
-      },
-      items: [
         'Reciprocal Rank Fusion (RRF)',
-        'BM25 + CJK Bigram Indexing',
-        'Dense Vector & Reranking',
-        'Atomic Claim Entailment',
-        'OWASP LLM Top-10 Guardrails',
+        'CJK Bigram BM25',
+        'Rule-Based Guardrails',
         'Reversible Luhn PII Vaults',
       ],
       note: {
-        en: 'NDCG@k / MRR ablation harnesses, faithfulness scoring, and zero-trust ingress/egress.',
-        zh: 'NDCG@k / MRR 消融基准、证据忠实度核查与零信任进出站过滤。',
-        ja: 'NDCG@k / MRR定量評価、エビデンス含意検証、ゼロトラスト入出力検査。',
+        en: 'Deterministic failure testing, multilingual indexing, and clear trade-offs.',
+        zh: '确定性容错测试、多语言索引与透明的局限说明。',
+        ja: '決定論的障害テスト、多言語索引、トレードオフの明文化。',
       },
     },
     {
       id: 'backend-infra',
       category: {
-        en: 'Backend, Distributed Systems & CI',
-        zh: '后端工程、分布式系统与 CI/CD',
-        ja: 'バックエンド・分散システム・CI/CD',
+        en: 'Backend & Tooling',
+        zh: '后端与工程工具',
+        ja: 'バックエンド・開発基盤',
       },
       items: [
-        'Python 3.11+ (asyncio)',
+        'Python 3.10+ (stdlib / asyncio)',
         'FastAPI & Pydantic v2',
-        'REST / SSE Streaming APIs',
-        'pytest & Benchmark Harnesses',
-        'GitHub Actions CI/CD',
-        'Docker & Linux Tooling',
+        'pytest',
+        'GitHub Actions CI',
+        'Docker & Linux',
       ],
       note: {
-        en: 'Type-safe schemas, reproducible benchmark artifacts, and zero-flakiness automated tests.',
-        zh: '严格类型契约、可复现基准报告与零脆弱性自动化测试流水线。',
-        ja: '型安全なAPIスキーマ設計、再現可能なベンチマーク基盤、堅牢な自動テスト。',
+        en: 'Minimal dependencies, typed schemas, and reproducible CLI scripts.',
+        zh: '克制依赖、严格类型契约与可复现命令行工具。',
+        ja: '最小依存・型安全スキーマ・再現可能なCLI。',
       },
     },
     {
       id: 'frontend-ux',
       category: {
-        en: 'Frontend & Observability Workbenches',
-        zh: '现代前端与可观测工程工作台',
-        ja: 'フロントエンド・観測コンソール開発',
+        en: 'Frontend & Interactive UI',
+        zh: '前端与交互可视化',
+        ja: 'フロントエンド・可視化',
       },
       items: [
-        'TypeScript 5 (Strict)',
-        'React 18 & Vite 6',
-        'Interactive DAG / Trace UIs',
-        'Design Systems & CSS Tokens',
-        'Keyboard-First UX (⌘K)',
-        'Trilingual i18n (EN/ZH/JA)',
+        'TypeScript 5',
+        'React 18 & Vite',
+        'SVG Flamegraphs & Plots',
+        'Keyboard UX (⌘K)',
+        'EN / 中文 / 日本語 i18n',
       ],
       note: {
-        en: 'Staff-grade developer tools, sub-frame interactive visualizers, and print-perfect layouts.',
-        zh: '高信息密度开发者控制台、实时追踪可视化与印刷级响应式排版。',
-        ja: '高密度エンジニアリングUI、リアルタイムトレース可視化、多言語対応設計。',
+        en: 'Zero-backend static web labs hosted cleanly on GitHub Pages.',
+        zh: '部署于 GitHub Pages 的零后端静态交互实验台。',
+        ja: 'GitHub Pagesで公開するバックエンド不要の対話型Webツール。',
       },
     },
   ] as SkillGroup[],
@@ -602,29 +771,29 @@ export const PROFILE_CONFIG = {
   spokenLanguages: [
     {
       code: 'EN',
-      label: { en: 'English', zh: '英语 (English)', ja: '英語 (English)' },
+      label: { en: 'English', zh: '英语', ja: '英語' },
       level: {
-        en: 'Technical & Academic Working Proficiency (Papers, RFCs, Code Reviews)',
-        zh: '流利学术与工程工作语言（论文写作、架构 RFC、代码评审）',
-        ja: 'ビジネス・学術レベル（技術RFC執筆・英語論文・コードレビュー）',
+        en: 'Technical reading, writing & code reviews',
+        zh: '技术论文阅读、文档与代码评审',
+        ja: '技術文書執筆・論文読解・コードレビュー',
       },
     },
     {
       code: '中文',
-      label: { en: 'Chinese (Mandarin)', zh: '中文 (普通话)', ja: '中国語 (標準語)' },
+      label: { en: 'Chinese (Mandarin)', zh: '中文 (普通话)', ja: '中国語' },
       level: {
-        en: 'Native Speaker',
-        zh: '母语 (Native)',
+        en: 'Native',
+        zh: '母语',
         ja: 'ネイティブ',
       },
     },
     {
       code: '日本語',
-      label: { en: 'Japanese', zh: '日语 (日本語)', ja: '日本語' },
+      label: { en: 'Japanese', zh: '日语', ja: '日本語' },
       level: {
-        en: 'Graduate Research & Enterprise Engineering in Japan (Kyushu Univ. / Tokyo Gas Workshop)',
-        zh: '日本大学院科研与企业工程实战流利交流（九州大学 / 东京燃气工作坊）',
-        ja: '日本の大学院研究・企業ワークショップ開発での実務遂行（九州大学 / 東京ガスWS）',
+        en: 'Graduate study & team workshop collaboration in Japan',
+        zh: '日本大学院学习与团队工作坊协作',
+        ja: '大学院での研究・企業ワークショップ開発',
       },
     },
   ],
@@ -649,30 +818,30 @@ export const PROFILE_CONFIG = {
       },
       bullets: {
         en: [
-          'Research and systems engineering in reliable LLM orchestration, multilingual hybrid information retrieval, and deterministic evaluation pipelines.',
-          'Architected the open-source 3-pillar production AI infrastructure suite (Aegis-Flow, Prism-RAG, Sentinel-Eval) backed by 85+ automated CI tests.',
+          'Built kv-lab (exact Transformer KV-cache/roofline math & PagedAttention simulator) and trace-diff (local-first OTel/Chrome trace flamegraph & critical-path diff analyzer).',
+          'Maintained three offline LLM systems labs (aegis-flow, prism-rag, sentinel-eval) with pytest suites and interactive browser demos documenting limitations honestly.',
         ],
         zh: [
-          '专注于高可靠大模型智能体编排、多语言混合信息检索与确定性安全评测管线的研究与系统实现。',
-          '独立设计并开源三大生产级 AI 基础设施套件（Aegis-Flow、Prism-RAG、Sentinel-Eval），配备 85+ 自动化 CI 测试与完整消融实验。',
+          '独立开发 kv-lab（Transformer KV 缓存、Roofline 与 PagedAttention 解析工具）和 trace-diff（纯本地 OTel/Chrome Trace 关键路径对比分析器）。',
+          '维护三个覆盖异步 DAG 容错、多语言 RRF 检索与规则护栏的实验仓库（aegis-flow、prism-rag、sentinel-eval），配套 pytest 与交互演示并如实标注局限。',
         ],
         ja: [
-          '高信頼LLMオーケストレーション、多言語ハイブリッド情報検索、決定論的評価・セキュリティ基盤の研究およびシステム実装に従事。',
-          '本番指向の3大AIインフラ基盤（Aegis-Flow / Prism-RAG / Sentinel-Eval）を設計・OSS公開し、85件以上の自動CIテストで品質を保証。',
+          'kv-lab（TransformerのKV/Roofline解析とPagedAttention模擬）およびtrace-diff（ブラウザ完結OTel/Chromeトレース差分解析）を開発・公開。',
+          'aegis-flow・prism-rag・sentinel-evalの3実験リポジトリをpytestテスト・Webデモ・制約事項の明記付きで整備。',
         ],
       },
     },
     {
       period: 'Winter Workshop',
       org: {
-        en: 'Tokyo Gas Co., Ltd. — Winter Engineering Workshop (Team F)',
-        zh: '东京燃气 (Tokyo Gas) — 冬季工程实战工作坊 (Team F)',
+        en: 'Tokyo Gas Co., Ltd. — Winter Workshop (Team F)',
+        zh: '东京燃气 (Tokyo Gas) — 冬季工作坊 (Team F)',
         ja: '東京ガス株式会社 — 冬季ワークショップ (Team F)',
       },
       role: {
-        en: 'Team F Member · Prototype (tokyogas_workshop_F)',
-        zh: 'Team F 成员 · 原型开发 (tokyogas_workshop_F)',
-        ja: 'Team F メンバー · プロトタイプ開発 (tokyogas_workshop_F)',
+        en: 'Team F Member (tokyogas_workshop_F)',
+        zh: 'Team F 成员 (tokyogas_workshop_F)',
+        ja: 'Team F メンバー (tokyogas_workshop_F)',
       },
       location: {
         en: 'Tokyo, Japan',
@@ -681,13 +850,13 @@ export const PROFILE_CONFIG = {
       },
       bullets: {
         en: [
-          'Collaborated in Team F to scope, build, and pitch an end-to-end interactive web prototype addressing real operational workflows (github.com/MAZIYEkd/tokyogas_workshop_F).',
+          'Collaborated in Team F to scope, implement, and present a rapid web prototype during the winter workshop (github.com/MAZIYEkd/tokyogas_workshop_F).',
         ],
         zh: [
-          '作为 Team F 成员围绕真实产业运营场景完成需求收敛、全栈原型开发与最终方案路演 (github.com/MAZIYEkd/tokyogas_workshop_F)。',
+          '作为 Team F 成员参与需求整理、全栈原型实现与最终展示 (github.com/MAZIYEkd/tokyogas_workshop_F)。',
         ],
         ja: [
-          'Team Fとして実業務の課題解決に向けた要件整理からE2Eプロトタイプ実装・最終発表までを完遂 (github.com/MAZIYEkd/tokyogas_workshop_F)。',
+          'Team Fメンバーとして要件整理・プロトタイプ実装・最終発表を担当 (github.com/MAZIYEkd/tokyogas_workshop_F)。',
         ],
       },
     },

@@ -301,9 +301,9 @@ export const ENGINEERING_RFCS: EngineeringRfc[] = [
       ja: '決定論的3段階ストリーミング検査により p50 0.252ms / p99 0.856ms（3,107 scans/sec）の超低遅延で、OWASP攻撃＋正常開発コード計1,200件に対し 100% TPR / 0.0% FPR を達成。Luhn検証付き可逆PIIボールトとIPv4/IPv6 SSRF遮断の実装詳細。',
     },
     problemStatement: {
-      en: 'Enterprise LLM gateways face a brutal trilemma: (1) LLM-as-a-Judge guardrails add 500–1,200ms p99 tail latency and send unredacted PII over external networks; (2) naive regex redactors mutilate 16-digit build IDs, timestamps, and git hashes while breaking downstream workflows via irreversible `****` masking; (3) agent web/HTTP tools are trivially tricked into fetching `http://169.254.169.254` or IPv6-mapped `::ffff:127.0.0.1` internal endpoints.',
-      zh: '企业级大模型网关面临严峻的不可能三角：(1) 外部“裁判大模型”动辄增加 500–1,200ms p99 延迟，且在审查前就已将原始隐私发往第三方；(2) 粗糙正则不仅极易误伤代码中的 16 位构建号与哈希值，其不可逆的 `****` 掩码更会瘫痪下游业务闭环；(3) 智能体联网工具极易被诱导访问 `169.254.169.254` 云元数据或 IPv6 映射内网地址 `::ffff:127.0.0.1`。',
-      ja: '企業LLMゲートウェイには3つの課題がある。(1) 外部Judge LLMによる検査は500〜1,200msのp99遅延を生む上、脱敏前の生PIIを外部送信してしまう。(2) 単純な正規表現マスクは16桁のビルドIDやGitハッシュを誤検知し、不可逆な伏字 (`****`) により後続業務処理を破綻させる。(3) エージェントのHTTPツールが `169.254.169.254` やIPv6マップド `::ffff:127.0.0.1` へのSSRFに悪用される。',
+      en: 'Enterprise LLM gateways face a brutal trilemma: (1) LLM-as-a-Judge guardrails add 500–1,200ms p99 tail latency and send unredacted PII over external networks; (2) naive regex redactors mutilate 16-digit build IDs, timestamps, and git hashes while breaking downstream workflows via irreversible **** masking; (3) agent web/HTTP tools are trivially tricked into fetching http://169.254.169.254 or IPv6-mapped ::ffff:127.0.0.1 internal endpoints.',
+      zh: '企业级大模型网关面临严峻的不可能三角：(1) 外部“裁判大模型”动辄增加 500–1,200ms p99 延迟，且在审查前就已将原始隐私发往第三方；(2) 粗糙正则不仅极易误伤代码中的 16 位构建号与哈希值，其不可逆的 **** 掩码更会瘫痪下游业务闭环；(3) 智能体联网工具极易被诱导访问 169.254.169.254 云元数据或 IPv6 映射内网地址 ::ffff:127.0.0.1。',
+      ja: '企業LLMゲートウェイには3つの課題がある。(1) 外部Judge LLMによる検査は500〜1,200msのp99遅延を生む上、脱敏前の生PIIを外部送信してしまう。(2) 単純な正規表現マスクは16桁のビルドIDやGitハッシュを誤検知し、不可逆な伏字 (****) により後続業務処理を破綻させる。(3) エージェントのHTTPツールが 169.254.169.254 やIPv6マップド ::ffff:127.0.0.1 へのSSRFに悪用される。',
     },
     formulaDisplay:
       'Luhn(d_{1..n}) : (Σ_{i=0..n-1} g(d_{n-i}, i)) mod 10 = 0   |   Token_k = <PII_TYPE_k> ↔ Vault_{HMAC(sess_key)}(raw_k)',
@@ -341,9 +341,9 @@ export const ENGINEERING_RFCS: EngineeringRfc[] = [
       },
       {
         variant: {
-          en: 'Naive Regex Blacklist + One-Way `****` Masking',
-          zh: '传统关键词正则黑名单 + 单向 `****` 掩码',
-          ja: '単純正規表現フィルタ＋不可逆 `****` マスク',
+          en: 'Naive Regex Blacklist + One-Way **** Masking',
+          zh: '传统关键词正则黑名单 + 单向 **** 掩码',
+          ja: '単純正規表現フィルタ＋不可逆 **** マスク',
         },
         col1: '0.19ms / 0.71ms',
         col2: '3,450 scans/s',
@@ -378,17 +378,17 @@ export const ENGINEERING_RFCS: EngineeringRfc[] = [
       en: [
         'Sub-millisecond p99 overhead (0.856ms p99 / 0.252ms p50 at 3,107 scans/sec) enables synchronous inline deployment on every streaming request.',
         'Structural directive AST + Luhn checksum verification achieves 100% TPR and 0.0% FPR across 1,200 adversarial OWASP LLM Top-10 and benign code payloads.',
-        'Canonicalizing IPv6-mapped IPv4 addresses (`::ffff:169.254.169.254`) closes a classic SSRF bypass vector against cloud instance metadata services.',
+        'Canonicalizing IPv6-mapped IPv4 addresses (::ffff:169.254.169.254) closes a classic SSRF bypass vector against cloud instance metadata services.',
       ],
       zh: [
         '0.856ms p99 / 0.252ms p50 的亚毫秒级确定性开销（吞吐达 3,107 次/秒），可零感知内联挂载于任意高并发流式网关。',
         '结合结构化指令特征与 Luhn 代数校验，在 1,200 条 OWASP 攻击与良性研发代码载荷上实现 100% 检出率与 0.0% 误报率。',
-        '对 IPv6 映射地址 (`::ffff:169.254.169.254`) 进行规范化还原校验，彻底封堵针对云主机元数据服务的经典 SSRF 绕过路径。',
+        '对 IPv6 映射地址 (::ffff:169.254.169.254) 进行规范化还原校验，彻底封堵针对云主机元数据服务的经典 SSRF 绕过路径。',
       ],
       ja: [
         'p99 0.856ms / p50 0.252ms（3,107 scans/sec）の超低オーバーヘッドにより、全ストリーミング通信への同期インライン適用が可能。',
         '構造的ディレクティブ解析とLuhnチェックサム検証の併用で、OWASP攻撃＋正常コード計1,200件に対し 100% TPR / 0.0% FPR を達成。',
-        'IPv6マップドIPv4アドレス (`::ffff:169.254.169.254`) の正規化判定により、クラウドメタデータサービスへの古典的SSRFバイパスを完全封鎖。',
+        'IPv6マップドIPv4アドレス (::ffff:169.254.169.254) の正規化判定により、クラウドメタデータサービスへの古典的SSRFバイパスを完全封鎖。',
       ],
     },
   },

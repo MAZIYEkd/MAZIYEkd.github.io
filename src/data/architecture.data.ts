@@ -379,13 +379,13 @@ export const ARCHITECTURE_STAGES: ArchitectureStage[] = [
     repoUrl: 'https://github.com/MAZIYEkd/prism-rag',
     rationale: {
       en: 'Decomposes synthesized answers into atomic factual claims verified against retrieved spans (0.9918 faithfulness, 1.00 F1), then rehydrates authorized session PII placeholders (<PII_CC_01>) with 100% lossless accuracy.',
-      zh: '在向客户端交付前，将生成文本拆解为原子事实命题并逐条对齐检索证据片段（平均忠实度 0.9918，幻觉检测 F1 1.00），最后在授权会话边界内以 100% 保真度还原 `<PII_CC_01>` 脱敏占位符。',
-      ja: '生成回答を原子クレーム単位に分解して検索スパンとの含意関係を検証（平均忠実度 0.9918、幻覚検出 F1 1.00）。最後に認可済みセッション境界内で `<PII_CC_01>` トークンを100%無欠損で復元。',
+      zh: '在向客户端交付前，将生成文本拆解为原子事实命题并逐条对齐检索证据片段（平均忠实度 0.9918，幻觉检测 F1 1.00），最后在授权会话边界内以 100% 保真度还原 <PII_CC_01> 脱敏占位符。',
+      ja: '生成回答を原子クレーム単位に分解して検索スパンとの含意関係を検証（平均忠実度 0.9918、幻覚検出 F1 1.00）。最後に認可済みセッション境界内で <PII_CC_01> トークンを100%無欠損で復元。',
     },
     naiveFailure: {
-      en: 'Unverified RAG pipelines silently emit plausible unsupported numbers, while one-way masking (`****`) breaks downstream enterprise workflows that require exact customer identifiers back.',
-      zh: '缺乏出站核查的 RAG 往往会编造看似合理的虚假数字；而不可逆的 `****` 掩码则会破坏企业工单与账单系统对精确客户标识的下游闭环处理。',
-      ja: '未検証RAGはもっともらしい未根拠数値を出力し、不可逆な伏字マスク (`****`) は正確な顧客識別子を必要とする業務システムの後続処理を破綻させる。',
+      en: 'Unverified RAG pipelines silently emit plausible unsupported numbers, while one-way masking (****) breaks downstream enterprise workflows that require exact customer identifiers back.',
+      zh: '缺乏出站核查的 RAG 往往会编造看似合理的虚假数字；而不可逆的 **** 掩码则会破坏企业工单与账单系统对精确客户标识的下游闭环处理。',
+      ja: '未検証RAGはもっともらしい未根拠数値を出力し、不可逆な伏字マスク (****) は正確な顧客識別子を必要とする業務システムの後続処理を破綻させる。',
     },
     modules: [
       {

@@ -4,6 +4,7 @@ import type { EngineeringRfc } from './data/rfcs.data';
 import { SuiteNavbar } from './components/SuiteNavbar';
 import { HeroSection } from './components/HeroSection';
 import { FlagshipSystemsSection } from './components/FlagshipSystemsSection';
+import { MiniKvWidget } from './components/MiniKvWidget';
 import { ArchitectureBlueprint } from './components/ArchitectureBlueprint';
 import { PipelineSimulator } from './components/PipelineSimulator';
 import { RfcSection } from './components/RfcSection';
@@ -23,9 +24,9 @@ export const App: React.FC = () => {
     return 'en';
   });
 
-  // New storage key ensures returning visitors immediately land on the fresh white theme
+  // Fresh storage key ensures returning visitors immediately get pure white #FFFFFF
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    const saved = window.localStorage.getItem('maziye_theme_v2');
+    const saved = window.localStorage.getItem('maziye_theme_v3');
     return saved === 'dark' ? 'dark' : 'light';
   });
 
@@ -35,7 +36,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    window.localStorage.setItem('maziye_theme_v2', theme);
+    window.localStorage.setItem('maziye_theme_v3', theme);
   }, [theme]);
 
   useEffect(() => {
@@ -81,9 +82,11 @@ export const App: React.FC = () => {
 
           <FlagshipSystemsSection locale={locale} />
 
-          <ArchitectureBlueprint locale={locale} />
+          <MiniKvWidget locale={locale} />
 
           <PipelineSimulator locale={locale} />
+
+          <ArchitectureBlueprint locale={locale} />
 
           <RfcSection locale={locale} onSelectRfc={setActiveRfc} />
 
@@ -108,10 +111,10 @@ export const App: React.FC = () => {
             </span>
             <span className="footer-note">
               {locale === 'ja'
-                ? 'ヒント：⌘K でコマンドパレット、下のドックで素早く移動できます。'
+                ? '⌘K で検索、下のドックで移動できます。'
                 : locale === 'zh'
-                  ? '小提示：按 ⌘K 打开快捷命令，底部 Dock 可一键跳转。'
-                  : 'Tip: press ⌘K to jump anywhere, or hover the dock below.'}
+                  ? '按 ⌘K 快捷跳转，或点击底部 Dock。'
+                  : 'Press ⌘K to jump anywhere, or use the dock below.'}
             </span>
           </div>
         </footer>

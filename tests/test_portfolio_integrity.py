@@ -1,6 +1,6 @@
 """
 Automated integrity and regression tests for MAZIYEkd.github.io
-(The Master Trilingual AI Systems & Full-Stack Engineering Portfolio Hub).
+(The Master Trilingual Design-Engineering Portfolio Hub).
 """
 
 from pathlib import Path
@@ -30,19 +30,24 @@ def test_single_file_identity_switch_contract() -> None:
         "displayName: 'MA ZIYE'",
         "githubHandle: 'MAZIYEkd'",
         "alternateHandle: 'bbchanchannel'",
-        "Kyushu University",
+        "M.S. Student @ Kyushu University",
         "Fukuoka / Tokyo, Japan (UTC+9)",
+        "email: ''",
     ]:
         assert token in full, f"Missing required identity token: {token}"
 
 
-def test_cross_suite_navigation_and_repo_urls() -> None:
+def test_cross_suite_navigation_and_all_six_urls() -> None:
     profile = _read("src/config/profile.config.ts")
     expected_urls = [
         "https://maziyekd.github.io/",
+        "https://maziyekd.github.io/kv-lab/",
+        "https://maziyekd.github.io/trace-diff/",
         "https://maziyekd.github.io/aegis-flow/",
         "https://maziyekd.github.io/prism-rag/",
         "https://maziyekd.github.io/sentinel-eval/",
+        "https://github.com/MAZIYEkd/kv-lab",
+        "https://github.com/MAZIYEkd/trace-diff",
         "https://github.com/MAZIYEkd/aegis-flow",
         "https://github.com/MAZIYEkd/prism-rag",
         "https://github.com/MAZIYEkd/sentinel-eval",
@@ -52,7 +57,29 @@ def test_cross_suite_navigation_and_repo_urls() -> None:
         assert url in profile, f"Missing cross-suite URL: {url}"
 
 
-def test_verified_benchmark_metrics_embedded() -> None:
+def test_featured_tools_and_mini_kv_widget_present() -> None:
+    app = _read("src/App.tsx")
+    assert "MiniKvWidget" in app
+    assert "maziye_theme_v3" in app
+
+    mini_kv = _read("src/components/MiniKvWidget.tsx")
+    for token in [
+        "llama-3.1-8b",
+        "llama-3.1-70b",
+        "qwen-2.5-72b",
+        "deepseek-v3-mla",
+        "https://maziyekd.github.io/kv-lab/",
+        "512",
+        "64",
+    ]:
+        assert token in mini_kv, f"Missing MiniKvWidget token: {token}"
+
+    schematics = _read("src/components/ProjectVisuals.tsx")
+    assert "id === 'kv-lab'" in schematics
+    assert "id === 'trace-diff'" in schematics
+
+
+def test_verified_benchmark_and_analytical_figures_embedded() -> None:
     combined = (
         _read("src/config/profile.config.ts")
         + "\n"
@@ -61,6 +88,12 @@ def test_verified_benchmark_metrics_embedded() -> None:
         + _read("src/data/rfcs.data.ts")
     )
     required_numbers = [
+        "56.9×",
+        "70,272",
+        "160.0 KiB",
+        "BigInt",
+        "624.0ms",
+        "212.0ms",
         "2.75x",
         "91.86",
         "252.53",
@@ -81,25 +114,31 @@ def test_verified_benchmark_metrics_embedded() -> None:
         "1,200",
     ]
     for metric in required_numbers:
-        assert metric in combined, f"Missing verified suite benchmark figure: {metric}"
+        assert metric in combined, f"Missing expected figure: {metric}"
 
 
-def test_idiomatic_trilingual_japanese_and_chinese_copy() -> None:
+def test_clean_honest_trilingual_copy_and_no_ai_buzzwords() -> None:
     combined = (
         _read("src/config/profile.config.ts")
         + "\n"
         + _read("src/data/ui.i18n.ts")
+        + "\n"
+        + _read("src/components/HeroSection.tsx")
     )
     for phrase in [
-        "AIシステム・LLMフルスタックエンジニア",
         "九州大学大学院",
-        "マルチエージェントDAG",
-        "ハイブリッド検索RAG",
-        "ゼロトラストLLMガードレール",
         "職務経歴書",
-        "AI 系统与大模型全栈工程师",
+        "主力ツール",
+        "主打工具",
+        "simulated faults",
+        "offline RRF lab",
+        "rule-based guard",
+        "team sprint",
     ]:
-        assert phrase in combined, f"Missing idiomatic trilingual phrase: {phrase}"
+        assert phrase in combined, f"Missing expected trilingual/honest phrase: {phrase}"
+
+    for banned in ["staff-grade", "staff-level", "Staff Architecture", "enterprise-grade", "revolutionary", "production-hardened"]:
+        assert banned.lower() not in combined.lower(), f"Found banned hype buzzword: {banned}"
 
 
 def test_rfcs_simulator_and_print_resume_features() -> None:
@@ -107,6 +146,7 @@ def test_rfcs_simulator_and_print_resume_features() -> None:
     assert "RFC-001: Hybrid RRF k=60 vs Score Calibration Drift" in rfcs
     assert "RFC-002: 3-State Circuit Breaking in Async Agent DAGs" in rfcs
     assert "RFC-003: Sub-Millisecond Reversible PII Vaults & SSRF Tool Sandboxing" in rfcs
+    assert "`****`" not in rfcs
 
     sim = _read("src/data/simulator.data.ts")
     for sc_id in ["tech-arch", "injection-attack", "pii-enterprise", "high-concurrency"]:
@@ -115,6 +155,11 @@ def test_rfcs_simulator_and_print_resume_features() -> None:
     css = _read("src/styles/index.css")
     assert "@media print" in css
     assert "size: A4 portrait" in css
+    assert "--bg: #ffffff" in css
+
+    resume = _read("src/components/ResumeModal.tsx")
+    assert "featuredTools" in resume
+    assert "flagshipProjects" in resume
 
 
 def test_github_workflows_present() -> None:

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import {
   BookOpen,
+  Calculator,
   Command,
   FileText,
   FolderGit2,
@@ -8,7 +9,6 @@ import {
   Home,
   Moon,
   Sun,
-  Workflow,
 } from 'lucide-react';
 import { PROFILE_CONFIG, type Locale } from '../config/profile.config';
 
@@ -30,10 +30,6 @@ interface DockAction {
   dividerBefore?: boolean;
 }
 
-/**
- * macOS-style magnifying Dock inspired by Magic UI Dock (magicuidesign/portfolio)
- * and Rauno Freiberg's interaction design experiments. Pure CSS + pointer distance math.
- */
 export const FloatingDock: React.FC<FloatingDockProps> = ({
   locale,
   theme,
@@ -48,44 +44,44 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
     {
       id: 'home',
       label: locale === 'ja' ? 'トップ' : locale === 'zh' ? '顶部' : 'Home',
-      icon: <Home size={18} strokeWidth={1.75} />,
+      icon: <Home size={18} strokeWidth={1.7} />,
       onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
     },
     {
       id: 'projects',
       label: locale === 'ja' ? 'プロジェクト' : locale === 'zh' ? '项目' : 'Projects',
-      icon: <FolderGit2 size={18} strokeWidth={1.75} />,
+      icon: <FolderGit2 size={18} strokeWidth={1.7} />,
       onClick: () => document.getElementById('systems')?.scrollIntoView({ behavior: 'smooth' }),
     },
     {
-      id: 'playground',
-      label: locale === 'ja' ? '試す' : locale === 'zh' ? '试玩' : 'Playground',
-      icon: <Workflow size={18} strokeWidth={1.75} />,
-      onClick: () => document.getElementById('live-simulator')?.scrollIntoView({ behavior: 'smooth' }),
+      id: 'kv-calc',
+      label: locale === 'ja' ? 'KV計算機' : locale === 'zh' ? 'KV 计算器' : 'KV Calculator',
+      icon: <Calculator size={18} strokeWidth={1.7} />,
+      onClick: () => document.getElementById('kv-calculator')?.scrollIntoView({ behavior: 'smooth' }),
     },
     {
       id: 'notes',
       label: locale === 'ja' ? '設計ノート' : locale === 'zh' ? '笔记' : 'Notes',
-      icon: <BookOpen size={18} strokeWidth={1.75} />,
+      icon: <BookOpen size={18} strokeWidth={1.7} />,
       onClick: () => document.getElementById('engineering-rfcs')?.scrollIntoView({ behavior: 'smooth' }),
     },
     {
       id: 'resume',
       label: locale === 'ja' ? '職務経歴書' : locale === 'zh' ? '简历' : 'Resume',
-      icon: <FileText size={18} strokeWidth={1.75} />,
+      icon: <FileText size={18} strokeWidth={1.7} />,
       onClick: onOpenResume,
       dividerBefore: true,
     },
     {
       id: 'cmdk',
       label: locale === 'ja' ? '検索 (⌘K)' : locale === 'zh' ? '命令 (⌘K)' : 'Search (⌘K)',
-      icon: <Command size={18} strokeWidth={1.75} />,
+      icon: <Command size={18} strokeWidth={1.7} />,
       onClick: onOpenCommandPalette,
     },
     {
       id: 'github',
       label: 'GitHub',
-      icon: <Github size={18} strokeWidth={1.75} />,
+      icon: <Github size={18} strokeWidth={1.7} />,
       href: PROFILE_CONFIG.githubProfileUrl,
       external: true,
     },
@@ -103,7 +99,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
             : locale === 'zh'
               ? '浅色'
               : 'Light',
-      icon: theme === 'light' ? <Moon size={18} strokeWidth={1.75} /> : <Sun size={18} strokeWidth={1.75} />,
+      icon: theme === 'light' ? <Moon size={18} strokeWidth={1.7} /> : <Sun size={18} strokeWidth={1.7} />,
       onClick: onToggleTheme,
       dividerBefore: true,
     },
@@ -111,8 +107,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
 
   const getScale = (elIndex: number, total: number): number => {
     if (mouseX === null || !dockRef.current) return 1;
-    const dockEl = dockRef.current;
-    const buttons = dockEl.querySelectorAll<HTMLElement>('[data-dock-item]');
+    const buttons = dockRef.current.querySelectorAll<HTMLElement>('[data-dock-item]');
     const target = buttons[elIndex];
     if (!target || total === 0) return 1;
     const rect = target.getBoundingClientRect();
@@ -121,7 +116,6 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
     const maxDist = 110;
     if (dist >= maxDist) return 1;
     const normalized = 1 - dist / maxDist;
-    // Smooth cosine falloff like macOS dock magnification
     return 1 + 0.42 * (Math.cos((1 - normalized) * Math.PI) * 0.5 + 0.5);
   };
 
