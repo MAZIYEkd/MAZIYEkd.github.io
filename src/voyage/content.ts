@@ -21,6 +21,8 @@ export interface Station {
   how?: Record<Lang, string[]>;
   limits?: T;
   links?: { label: T; url: string }[];
+  /** One line per project, shown at the end. `to` is the station it leads back to. */
+  recap?: { to: string; line: T }[];
 }
 
 const GH = 'https://github.com/MAZIYEkd';
@@ -327,15 +329,24 @@ export const STATIONS: Station[] = [
     nav: { zh: '天亮', ja: '夜明け', en: 'Dawn' },
     sign: '',
     name: 'MA ZIYE',
-    head: {
-      zh: '天亮了，靠岸。',
-      ja: '夜が明けて、岸に着きました。',
-      en: 'Daylight, and the shore.',
+    head: { zh: '五个项目，\u200b每个都能细聊。', ja: '5 つとも、\u200b詳しくお話しできます。', en: 'Five projects I can walk you through.' },
+    body: {
+      zh: '我是九州大学的硕士生，做大模型推理和调试方面的工具。',
+      ja: '九州大学大学院の修士課程で、LLM の推論とデバッグに使うツールを作っています。',
+      en: 'I am a master’s student at Kyushu University, building tools for LLM inference and debugging.',
     },
-    body: { zh: '六个项目到这里就看完了。代码、评测脚本和结果都在 GitHub 上。', ja: '6 つのプロジェクトはここまでです。コード、評価スクリプト、結果はすべて GitHub にあります。', en: 'That was all six projects. The code, the evaluation scripts and the results are on GitHub.' },
+    recap: [
+      { to: 'kv-lab', line: { zh: '算推理要占多少显存，71 项模型配置核对一致', ja: '推論に必要なメモリを計算。モデル設定 71 項目が一致', en: 'Sizes inference memory. 71\u00a0of\u00a071 model settings match' } },
+      { to: 'trace-diff', line: { zh: '找出哪一步变慢了，复算 125,014 个耗时值无误', ja: '遅くなった箇所を特定。所要時間 125,014 件を検算済み', en: 'Finds what got slower. 125,014 timings rechecked' } },
+      { to: 'aegis-flow', line: { zh: '模拟三成调用被限流，完成率 84.4%，单纯重试 42.9%', ja: '3 割が制限される模擬環境で完走率 84.4%、再試行のみは 42.9%', en: 'Survives rate limits. 84.4% finish, 42.9% with plain retry (simulated)' } },
+      { to: 'prism-rag', line: { zh: '多语言检索，SciFact 上 BM25 的 NDCG@10 为 0.835', ja: '多言語検索。SciFact での BM25 の NDCG@10 は 0.835', en: 'Multilingual search. BM25 NDCG@10 is 0.835 on SciFact' } },
+      { to: 'sentinel-eval', line: { zh: '拦提示词注入，52,002\u00a0条普通指令零误拦，人写的攻击拦下 18.7%', ja: '注入攻撃を検出。通常の指示 52,002\u00a0件で誤検知 0、人が書いた攻撃は 18.7%', en: 'Prompt-injection filter. Stops 18.7% of human-written attacks, 0 of 52,002 plain requests' } },
+    ],
+    hint: { zh: '防波堤上的五盏灯也能点，会带你回到对应的项目', ja: '防波堤の 5 つの灯りからも、各プロジェクトに戻れます', en: 'The five lamps on the breakwater lead back to the projects too' },
     links: [
+      { label: { zh: '看简历', ja: '職務経歴書を見る', en: 'View resume' }, url: './console/index.html#resume' },
       { label: { zh: 'GitHub 主页', ja: 'GitHub', en: 'GitHub' }, url: GH },
-      { label: { zh: '文字版与简历', ja: 'テキスト版・職務経歴書', en: 'Text version and resume' }, url: './console/index.html' },
+      { label: { zh: '文字版', ja: 'テキスト版', en: 'Text version' }, url: './console/index.html' },
     ],
   },
 ];

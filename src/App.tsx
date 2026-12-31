@@ -42,7 +42,7 @@ export const App: React.FC = () => {
   const [theme, setTheme] = useState<'dark' | 'light'>(savedTheme);
 
   const [isCmdOpen, setIsCmdOpen] = useState(false);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(() => window.location.hash === '#resume');
   const [activeRfc, setActiveRfc] = useState<EngineeringRfc | null>(null);
 
   useEffect(() => {
