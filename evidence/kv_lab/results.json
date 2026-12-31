@@ -1,7 +1,7 @@
 {
  "date": "2026-12-31",
  "repo": "https://github.com/MAZIYEkd/kv-lab",
- "repo_commit": "e3fa4298d72541b42019061af3c7fe063661bf3c",
+ "repo_commit": "9c725fbe92ec1abba3521322b95986b5426766f5",
  "repo_source_modified": false,
  "headline": {
   "models": 9,
@@ -11,7 +11,7 @@
   "fields_checked": 71,
   "fields_different": 0,
   "kv_bytes_per_token_equal": 9,
-  "largest_parameter_count_difference_pct": -0.81,
+  "largest_parameter_count_difference_pct": -0.1,
   "gpus": 6,
   "gpus_with_a_source": 4,
   "gpu_fields_checked": 19,
@@ -76,8 +76,8 @@
    "kv_bytes_per_token_bf16": 262144,
    "kv_bytes_equal": true,
    "params_from_dimensions_b": 32.764,
-   "params_kv_lab_b": 32.5,
-   "params_difference_pct": -0.81,
+   "params_kv_lab_b": 32.76,
+   "params_difference_pct": -0.01,
    "second_source": {
     "url": "https://raw.githubusercontent.com/NVIDIA/Megatron-LM/9df4f8dbdc6969e5b3c007b6a64aa7a1a529cc1f/examples/rl/model_configs/qwen_2p5_32b.sh",
     "fields_checked": 5,
@@ -847,18 +847,18 @@
   "note": "Added after the first look at physics.py.",
   "batch_1": {
    "from_expert_sizes": 0.056,
-   "kv_lab": 0.0847,
-   "kv_lab_over_by_pct": 51.3
+   "kv_lab": 0.0551,
+   "kv_lab_over_by_pct": -1.5
   },
   "batch_8": {
    "from_expert_sizes": 0.2441,
-   "kv_lab": 0.2671,
-   "kv_lab_over_by_pct": 9.4
+   "kv_lab": 0.2434,
+   "kv_lab_over_by_pct": -0.3
   },
   "batch_64": {
    "from_expert_sizes": 0.8723,
-   "kv_lab": 0.8761,
-   "kv_lab_over_by_pct": 0.4
+   "kv_lab": 0.8721,
+   "kv_lab_over_by_pct": -0.0
   }
  },
  "sources": [

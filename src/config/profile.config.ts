@@ -154,13 +154,13 @@ export const PROFILE_CONFIG = {
       },
     },
     {
-      value: '3',
+      value: '150 / 153',
       project: 'trace-diff',
       href: '#systems',
       label: {
-        en: 'trace formats it can read: OTLP, Chrome Trace, flat JSON',
-        zh: '种 trace 格式可以读取：OTLP、Chrome Trace、扁平 JSON',
-        ja: '種類のトレース形式に対応（OTLP、Chrome Trace、単純な JSON 配列）',
+        en: 'public trace files analysed. The other 3 are cut off midway',
+        zh: '份公开 trace 文件能跑完分析，另外 3 份本身不完整',
+        ja: '件の公開トレースを解析できました。残り 3 件は途中で切れたファイルです',
       },
     },
     {
@@ -304,22 +304,25 @@ export const PROFILE_CONFIG = {
         },
       ],
       limits: {
-        en: 'It compares one run with one other run, so it cannot show variance or replace a load test. The three sample pairs are made-up examples written for this project, not recordings of a real system. If there is a wait between two steps joined by depends_on, the critical path leaves it out.',
-        zh: '只比较两次运行，看不出波动，代替不了压测。自带的三组样例是为演示编写的，不是真实系统的记录。用 depends_on 连接的两步之间如果有等待，关键路径会漏掉这段时间。',
-        ja: '1 回ずつの実行を比べるだけなので、ばらつきは分からず、負荷試験の代わりにはなりません。付属の 3 組のサンプルはデモ用に作ったもので、実際のシステムの記録ではありません。depends_on でつないだ処理の間に待ち時間があると、その分がクリティカルパスから抜けます。',
+        en: 'It compares one run with one other run, so it cannot show variance or replace a load test. The three sample pairs are made-up examples written for this project, not recordings of a real system. If a child step starts before its parent, the critical path may count it only from the parent’s start.',
+        zh: '只比较两次运行，看不出波动，代替不了压测。自带的三组样例是为演示编写的，不是真实系统的记录。子步骤如果比父步骤先开始，关键路径可能从父步骤的起点才算起。',
+        ja: '1 回ずつの実行を比べるだけなので、ばらつきは分からず、負荷試験の代わりにはなりません。付属の 3 組のサンプルはデモ用に作ったもので、実際のシステムの記録ではありません。子の処理が親より先に始まると、クリティカルパスは親の開始時刻から数えることがあります。',
       },
       resumeBullets: {
         en: [
           'Reads OTLP JSON, Chrome Trace and flat JSON. Merges overlapping child spans before computing self-time, then follows the critical path backwards through parent and depends_on links.',
           'A Python command line that uses only the standard library, writes a Markdown report and can fail a CI build. The browser version sends no files anywhere. The three sample pairs are made-up examples.',
+          'Ran it on 153 public traces from Lighthouse, Catapult, Chrome DevTools, Jaeger and others. Fixed the crashes that turned up, from 128 to 150 files analysed, and cut the largest one, 437,413 spans, from 133 s to 9 s.',
         ],
         zh: [
           '支持 OTLP JSON、Chrome Trace 和扁平 JSON。先合并重叠的子 span 再算自身耗时，然后沿父子关系和 depends_on 往回找关键路径。',
           'Python 命令行只用标准库，能输出 Markdown 报告，也能让 CI 构建失败。浏览器版不上传文件。自带的三组样例是为演示编写的。',
+          '用 Lighthouse、Catapult、Chrome DevTools、Jaeger 等项目的 153 份公开 trace 测试，修好暴露出的崩溃，能分析的文件从 128 份增加到 150 份。最大的一份有 437,413 个 span，耗时从 133 秒降到 9 秒。',
         ],
         ja: [
           'OTLP JSON、Chrome Trace、単純な JSON 配列に対応。重なった子スパンをまとめてから自己時間を計算し、親子関係と depends_on をたどってクリティカルパスを後ろから求めます。',
           'Python のコマンドラインは標準ライブラリだけで動き、Markdown の報告を出力し、CI のビルドを失敗にすることもできます。ブラウザ版はファイルを送信しません。付属のサンプル 3 組はデモ用に作ったものです。',
+          'Lighthouse、Catapult、Chrome DevTools、Jaeger などの公開トレース 153 件で試し、見つかった不具合を修正。解析できるファイルは 128 件から 150 件に増え、最大のトレース（437,413 span）は 133 秒から 9 秒に短縮しました。',
         ],
       },
       techStack: ['Python', 'OTLP', 'Chrome Trace', 'React', 'TypeScript'],

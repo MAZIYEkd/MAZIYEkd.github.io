@@ -1,7 +1,7 @@
 {
  "date": "2026-12-31",
  "repo": "https://github.com/MAZIYEkd/trace-diff",
- "repo_commit": "8bf1b6b0c94f7ad0bad7964a0093c8bc081e3255",
+ "repo_commit": "3a07730de30be955d3cb9687f525083c66b7fbcb",
  "repo_source_modified": false,
  "random_trees_nested": {
   "trees": 2000,
@@ -19,19 +19,17 @@
  "random_trees_overhanging_children": {
   "trees": 2000,
   "spans": 31482,
-  "crashes": {
-   "ValueError: min() iterable argument is empty": 24
-  },
-  "self_time_checks": 62652,
+  "crashes": {},
+  "self_time_checks": 62964,
   "self_time_mismatches": 0,
   "wall_mismatches": 0,
-  "critical_path_checks": 3976,
-  "critical_path_equals_wall": 1034,
-  "critical_path_equals_time_with_any_span_running": 1250,
+  "critical_path_checks": 4000,
+  "critical_path_equals_wall": 2958,
+  "critical_path_equals_time_with_any_span_running": 4000,
   "critical_path_rule_breaks": {
-   "gap or overlap": 2942,
-   "sum differs from wall": 2942,
-   "left a span before its start": 1762
+   "gap or overlap": 1042,
+   "sum differs from wall": 1042,
+   "left a span before its start": 1170
   },
   "examples": [
    {
@@ -197,27 +195,27 @@
  },
  "random_trees_with_depends_on": {
   "trees_with_an_edge": 2000,
-  "critical_path_equals_wall": 1245,
-  "path_shorter_than_wall": 755,
+  "critical_path_equals_wall": 2000,
+  "path_shorter_than_wall": 0,
   "path_longer_than_wall": 0,
-  "smallest_share_of_wall": 0.097
+  "smallest_share_of_wall": 1.0
  },
  "minimal_cases": {
   "gap before a depends_on predecessor is lost": {
    "expected": "critical path 100 ms",
-   "got": "3 spans, wall 100 ms, critical path 80 ms"
+   "got": "3 spans, wall 100 ms, critical path 100 ms"
   },
   "two Chrome events that share an id": {
    "expected": "2 spans, wall 3 ms",
-   "got": "1 spans, wall 1 ms, critical path 1 ms"
+   "got": "2 spans, wall 3 ms, critical path 2 ms"
   },
   "zero-length span after everything else": {
    "expected": "2 spans, wall 5 ms",
-   "got": "ValueError: min() iterable argument is empty"
+   "got": "2 spans, wall 5 ms, critical path 1 ms"
   },
   "1,100 levels of nesting": {
    "expected": "critical path 2200 ms",
-   "got": "RecursionError: maximum recursion depth exceeded"
+   "got": "1100 spans, wall 2200 ms, critical path 2200 ms"
   }
  },
  "nanosecond_precision": {
@@ -260,34 +258,32 @@
   "files_listed": 193,
   "in_scope": 176,
   "by_status": {
-   "parsed": 128,
-   "failed": 25,
-   "no_duration_events": 23
+   "parsed": 150,
+   "no_duration_events": 23,
+   "failed": 3
   },
   "by_format": {
    "otlp": {
-    "parsed": 31,
-    "failed": 5
+    "parsed": 36
    },
    "chrome": {
-    "parsed": 97,
+    "parsed": 114,
     "no_duration_events": 23,
-    "failed": 20
+    "failed": 3
    }
   },
   "failure_reasons": {
-   "ValueError": 22,
    "not strict JSON": 3
   },
-  "spans_total": 1810764,
+  "spans_total": 2081971,
   "agreement_all_parsed_files": {
-   "span_count": 96,
-   "wall": 116,
-   "sum_self": 82,
-   "out_of": 128
+   "span_count": 114,
+   "wall": 134,
+   "sum_self": 122,
+   "out_of": 150
   },
   "files_with_unclosed_begin_events": {
-   "files": 27,
+   "files": 35,
    "note": "The tool closes these spans at the end of the trace and warns; this script leaves them out. Not comparable, not counted as an error."
   },
   "files_in_which_spans_were_dropped_because_ids_repeat": [
@@ -295,79 +291,41 @@
     "path": "packages/jaeger-ui/src/utils/fixtures/otlp2jaeger-in.json",
     "events_kept": 1,
     "events_in_file": 2
-   },
-   {
-    "path": "tracing/test_data/big_trace.json",
-    "events_kept": 522,
-    "events_in_file": 933
-   },
-   {
-    "path": "tracing/test_data/fuchsia_trace.json.gz",
-    "events_kept": 65818,
-    "events_in_file": 66373
-   },
-   {
-    "path": "tracing/test_data/fuchsia_with_images.json",
-    "events_kept": 17782,
-    "events_in_file": 18127
-   },
-   {
-    "path": "tracing/test_data/huge_trace.json",
-    "events_kept": 49230,
-    "events_in_file": 53223
-   },
-   {
-    "path": "tracing/test_data/main_thread_has_unclosed_slices.json",
-    "events_kept": 1643,
-    "events_in_file": 1684
-   },
-   {
-    "path": "core/test/fixtures/traces/tracingstarted-after-navstart.json",
-    "events_kept": 2161,
-    "events_in_file": 2189
-   },
-   {
-    "path": "front_end/panels/timeline/fixtures/traces/forced-reflow.json.gz",
-    "events_kept": 344479,
-    "events_in_file": 344480
    }
   ],
   "same_spans_in_both_readers": {
    "otlp": {
-    "files": 30,
-    "wall_agrees": 30,
-    "sum_self_agrees": 30,
+    "files": 35,
+    "wall_agrees": 35,
+    "sum_self_agrees": 35,
     "sum_self_difference_pct_where_it_differs": null
    },
    "chrome": {
-    "files": 66,
-    "wall_agrees": 65,
-    "sum_self_agrees": 50,
-    "sum_self_difference_pct_where_it_differs": {
-     "median": 0.38,
-     "max": 180.0
-    }
+    "files": 79,
+    "wall_agrees": 79,
+    "sum_self_agrees": 79,
+    "sum_self_difference_pct_where_it_differs": null
    }
   },
   "critical_path_share_of_wall": {
    "note": "Reported, not judged. Time in which nothing runs, or that no parent link explains, is not on the path.",
    "otlp": {
-    "files": 31,
-    "equal_to_wall": 20,
+    "files": 36,
+    "equal_to_wall": 30,
     "median_pct_of_wall": 100.0,
     "median_pct_of_time_with_any_span_running": 100.0
    },
    "chrome": {
-    "files": 96,
-    "equal_to_wall": 26,
-    "median_pct_of_wall": 1.87,
-    "median_pct_of_time_with_any_span_running": 10.19
+    "files": 113,
+    "equal_to_wall": 28,
+    "median_pct_of_wall": 41.83,
+    "median_pct_of_time_with_any_span_running": 100.0
    },
    "chrome_without_speedscope": {
-    "files": 72,
-    "equal_to_wall": 4,
-    "median_pct_of_wall": 0.01,
-    "median_pct_of_time_with_any_span_running": 0.2
+    "files": 88,
+    "equal_to_wall": 5,
+    "median_pct_of_wall": 29.19,
+    "median_pct_of_time_with_any_span_running": 100.0
    }
   },
   "largest_parsed": {
@@ -376,8 +334,8 @@
    "bytes": 128427091,
    "spans": 437413,
    "json_load": "not included",
-   "parse_s": 2.826,
-   "analyze_s": 129.727,
+   "parse_s": 4.408,
+   "analyze_s": 4.432,
    "note": "Run once more on its own."
   },
   "files": [
@@ -397,7 +355,7 @@
     "critical_path_ms": 1000.0,
     "idle_ms": 0,
     "parse_s": 0.0,
-    "analyze_s": 0.0,
+    "analyze_s": 0.001,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -435,7 +393,7 @@
     "critical_path_ms": 15080.701963,
     "idle_ms": 0,
     "parse_s": 0.0,
-    "analyze_s": 0.002,
+    "analyze_s": 0.001,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -458,7 +416,7 @@
     "oracle_sum_self_ms": 1010.652067,
     "critical_path_ms": 693.999329,
     "idle_ms": 0,
-    "parse_s": 0.0,
+    "parse_s": 0.001,
     "analyze_s": 0.0,
     "warnings": 0,
     "agree": {
@@ -570,9 +528,22 @@
     "format": "otlp",
     "oracle_spans": 10,
     "oracle_notes": {},
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 10,
+    "wall_ms": 9.0,
+    "oracle_wall_ms": 9.0,
+    "sum_self_ms": 0.0,
+    "oracle_sum_self_ms": 0.0,
+    "critical_path_ms": 0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "jaegertracing/jaeger",
@@ -581,9 +552,22 @@
     "format": "otlp",
     "oracle_spans": 22,
     "oracle_notes": {},
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 22,
+    "wall_ms": 62.0,
+    "oracle_wall_ms": 62.0,
+    "sum_self_ms": 0.0,
+    "oracle_sum_self_ms": 0.0,
+    "critical_path_ms": 0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "jaegertracing/jaeger",
@@ -592,9 +576,22 @@
     "format": "otlp",
     "oracle_spans": 23,
     "oracle_notes": {},
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 23,
+    "wall_ms": 26.0,
+    "oracle_wall_ms": 26.0,
+    "sum_self_ms": 0.0,
+    "oracle_sum_self_ms": 0.0,
+    "critical_path_ms": 0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "jaegertracing/jaeger",
@@ -603,9 +600,22 @@
     "format": "otlp",
     "oracle_spans": 20,
     "oracle_notes": {},
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 20,
+    "wall_ms": 19.0,
+    "oracle_wall_ms": 19.0,
+    "sum_self_ms": 0.0,
+    "oracle_sum_self_ms": 0.0,
+    "critical_path_ms": 0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "jaegertracing/jaeger",
@@ -614,9 +624,22 @@
     "format": "otlp",
     "oracle_spans": 17,
     "oracle_notes": {},
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 17,
+    "wall_ms": 16.0,
+    "oracle_wall_ms": 16.0,
+    "sum_self_ms": 0.0,
+    "oracle_sum_self_ms": 0.0,
+    "critical_path_ms": 0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "jaegertracing/jaeger",
@@ -739,7 +762,7 @@
     "critical_path_ms": 28476.745,
     "idle_ms": 0,
     "parse_s": 0.0,
-    "analyze_s": 0.0,
+    "analyze_s": 0.001,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -760,7 +783,7 @@
     "oracle_wall_ms": 1000.0,
     "sum_self_ms": 598.0,
     "oracle_sum_self_ms": 598.0,
-    "critical_path_ms": 520.0,
+    "critical_path_ms": 590.0,
     "idle_ms": 410.0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -906,7 +929,7 @@
     "oracle_wall_ms": 85.769472,
     "sum_self_ms": 104.867328,
     "oracle_sum_self_ms": 104.867328,
-    "critical_path_ms": 75.887872,
+    "critical_path_ms": 85.769472,
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -930,7 +953,7 @@
     "oracle_wall_ms": 85.769472,
     "sum_self_ms": 104.867328,
     "oracle_sum_self_ms": 104.867328,
-    "critical_path_ms": 75.887872,
+    "critical_path_ms": 85.769472,
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -954,7 +977,7 @@
     "oracle_wall_ms": 85.769472,
     "sum_self_ms": 104.867328,
     "oracle_sum_self_ms": 104.867328,
-    "critical_path_ms": 75.887872,
+    "critical_path_ms": 85.769472,
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -978,7 +1001,7 @@
     "oracle_wall_ms": 85.769472,
     "sum_self_ms": 104.867328,
     "oracle_sum_self_ms": 104.867328,
-    "critical_path_ms": 75.887872,
+    "critical_path_ms": 85.769472,
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1050,7 +1073,7 @@
     "oracle_wall_ms": 85.769472,
     "sum_self_ms": 104.867328,
     "oracle_sum_self_ms": 104.867328,
-    "critical_path_ms": 75.887872,
+    "critical_path_ms": 85.769472,
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1074,7 +1097,7 @@
     "oracle_wall_ms": 85.769472,
     "sum_self_ms": 104.867328,
     "oracle_sum_self_ms": 104.867328,
-    "critical_path_ms": 75.887872,
+    "critical_path_ms": 85.769472,
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1098,10 +1121,10 @@
     "oracle_wall_ms": 85.769472,
     "sum_self_ms": 104.867328,
     "oracle_sum_self_ms": 104.867328,
-    "critical_path_ms": 75.887872,
+    "critical_path_ms": 85.769472,
     "idle_ms": 0,
     "parse_s": 0.0,
-    "analyze_s": 0.0,
+    "analyze_s": 0.008,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -1122,7 +1145,7 @@
     "oracle_wall_ms": 85.769472,
     "sum_self_ms": 104.867328,
     "oracle_sum_self_ms": 104.867328,
-    "critical_path_ms": 75.887872,
+    "critical_path_ms": 85.769472,
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1146,7 +1169,7 @@
     "oracle_wall_ms": 85.769472,
     "sum_self_ms": 104.867328,
     "oracle_sum_self_ms": 104.867328,
-    "critical_path_ms": 75.887872,
+    "critical_path_ms": 85.769472,
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1194,7 +1217,7 @@
     "oracle_wall_ms": 85.769472,
     "sum_self_ms": 104.867328,
     "oracle_sum_self_ms": 104.867328,
-    "critical_path_ms": 75.887872,
+    "critical_path_ms": 85.769472,
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1218,7 +1241,7 @@
     "oracle_wall_ms": 3.731,
     "sum_self_ms": 1.02,
     "oracle_sum_self_ms": 1.02,
-    "critical_path_ms": 0.531,
+    "critical_path_ms": 0.651,
     "idle_ms": 3.08,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1242,7 +1265,7 @@
     "oracle_wall_ms": 4.33,
     "sum_self_ms": 2.017,
     "oracle_sum_self_ms": 2.017,
-    "critical_path_ms": 1.13,
+    "critical_path_ms": 1.25,
     "idle_ms": 3.08,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1314,7 +1337,7 @@
     "oracle_wall_ms": 210.0,
     "sum_self_ms": 30.0,
     "oracle_sum_self_ms": 30.0,
-    "critical_path_ms": 10.0,
+    "critical_path_ms": 30.0,
     "idle_ms": 180.0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1338,12 +1361,12 @@
     "spans": 39830,
     "wall_ms": 40532.526,
     "oracle_wall_ms": 40532.526,
-    "sum_self_ms": 20372.425072,
+    "sum_self_ms": 20372.425,
     "oracle_sum_self_ms": 20372.425,
-    "critical_path_ms": 0.02,
+    "critical_path_ms": 20226.149,
     "idle_ms": 20306.377,
-    "parse_s": 0.145,
-    "analyze_s": 1.313,
+    "parse_s": 0.263,
+    "analyze_s": 0.439,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -1364,12 +1387,12 @@
     "spans": 39830,
     "wall_ms": 40532.526,
     "oracle_wall_ms": 40532.526,
-    "sum_self_ms": 20372.425072,
+    "sum_self_ms": 20372.425,
     "oracle_sum_self_ms": 20372.425,
-    "critical_path_ms": 0.02,
+    "critical_path_ms": 20226.149,
     "idle_ms": 20306.377,
-    "parse_s": 0.159,
-    "analyze_s": 1.308,
+    "parse_s": 0.252,
+    "analyze_s": 0.434,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -1435,7 +1458,7 @@
     "oracle_wall_ms": 0.052,
     "sum_self_ms": 0.012,
     "oracle_sum_self_ms": 0.012,
-    "critical_path_ms": 0.002,
+    "critical_path_ms": 0.012,
     "idle_ms": 0.04,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1533,7 +1556,7 @@
     "spans": 4,
     "wall_ms": 0.014,
     "oracle_wall_ms": 0.014,
-    "sum_self_ms": 0.02,
+    "sum_self_ms": 0.014,
     "oracle_sum_self_ms": 0.014,
     "critical_path_ms": 0.014,
     "idle_ms": 0,
@@ -1543,7 +1566,7 @@
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -1675,9 +1698,22 @@
     "format": "chrome",
     "oracle_spans": 8,
     "oracle_notes": {},
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "Unrecognized trace format. Expected OpenTelemetry OTLP JSON ('resourceSpans'), C"
+    "status": "parsed",
+    "spans": 8,
+    "wall_ms": 0.001,
+    "oracle_wall_ms": 0.001,
+    "sum_self_ms": 0.008,
+    "oracle_sum_self_ms": 0.008,
+    "critical_path_ms": 0.001,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "jlfwong/speedscope",
@@ -1692,7 +1728,7 @@
     "oracle_wall_ms": 0.01,
     "sum_self_ms": 0.009,
     "oracle_sum_self_ms": 0.009,
-    "critical_path_ms": 0.006,
+    "critical_path_ms": 0.009,
     "idle_ms": 0.001,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -1772,7 +1808,7 @@
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
-    "warnings": 4,
+    "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
@@ -1950,19 +1986,19 @@
     },
     "status": "parsed",
     "spans": 2,
-    "wall_ms": 0.014,
+    "wall_ms": 0.005,
     "oracle_wall_ms": 0.005,
-    "sum_self_ms": 0.014,
+    "sum_self_ms": 0.005,
     "oracle_sum_self_ms": 0.005,
-    "critical_path_ms": 0.014,
+    "critical_path_ms": 0.005,
     "idle_ms": 0,
     "parse_s": 0.0,
     "analyze_s": 0.0,
     "warnings": 2,
     "agree": {
      "span_count": true,
-     "wall": false,
-     "sum_self": false
+     "wall": true,
+     "sum_self": true
     }
    },
    {
@@ -2098,7 +2134,7 @@
     "oracle_wall_ms": 0.23,
     "sum_self_ms": 0.18,
     "oracle_sum_self_ms": 0.18,
-    "critical_path_ms": 0.13,
+    "critical_path_ms": 0.18,
     "idle_ms": 0.05,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -2120,17 +2156,17 @@
     "spans": 82178,
     "wall_ms": 15731.353,
     "oracle_wall_ms": 15731.353,
-    "sum_self_ms": 7035.358018,
+    "sum_self_ms": 6793.746,
     "oracle_sum_self_ms": 6793.746,
-    "critical_path_ms": 0.059,
+    "critical_path_ms": 4483.801,
     "idle_ms": 11247.552,
-    "parse_s": 0.37,
-    "analyze_s": 3.159,
+    "parse_s": 0.597,
+    "analyze_s": 0.846,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -2141,20 +2177,20 @@
     "oracle_spans": 933,
     "oracle_notes": {},
     "status": "parsed",
-    "spans": 522,
+    "spans": 933,
     "wall_ms": 3616.893,
     "oracle_wall_ms": 3616.893,
-    "sum_self_ms": 1108.823,
+    "sum_self_ms": 1061.022,
     "oracle_sum_self_ms": 1061.022,
-    "critical_path_ms": 12.74,
-    "idle_ms": 3010.879,
-    "parse_s": 0.003,
-    "analyze_s": 0.001,
-    "warnings": 411,
+    "critical_path_ms": 751.049,
+    "idle_ms": 2865.844,
+    "parse_s": 0.005,
+    "analyze_s": 0.005,
+    "warnings": 1,
     "agree": {
-     "span_count": false,
+     "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -2196,9 +2232,9 @@
     "oracle_wall_ms": 8581.699,
     "sum_self_ms": 5647.535,
     "oracle_sum_self_ms": 777.96,
-    "critical_path_ms": 4960.013,
+    "critical_path_ms": 5454.129,
     "idle_ms": 3135.161,
-    "parse_s": 0.005,
+    "parse_s": 0.008,
     "analyze_s": 0.007,
     "warnings": 3,
     "agree": {
@@ -2221,12 +2257,12 @@
     "spans": 30256,
     "wall_ms": 11913.498,
     "oracle_wall_ms": 11913.478,
-    "sum_self_ms": 11089.602001,
+    "sum_self_ms": 11089.602,
     "oracle_sum_self_ms": 3309.056,
-    "critical_path_ms": 8492.63,
+    "critical_path_ms": 8725.834,
     "idle_ms": 3187.664,
-    "parse_s": 0.2,
-    "analyze_s": 0.522,
+    "parse_s": 0.266,
+    "analyze_s": 0.208,
     "warnings": 8,
     "agree": {
      "span_count": false,
@@ -2247,7 +2283,7 @@
     "oracle_wall_ms": 3.731,
     "sum_self_ms": 1.02,
     "oracle_sum_self_ms": 1.02,
-    "critical_path_ms": 0.531,
+    "critical_path_ms": 0.651,
     "idle_ms": 3.08,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -2266,20 +2302,20 @@
     "oracle_spans": 66373,
     "oracle_notes": {},
     "status": "parsed",
-    "spans": 65818,
+    "spans": 66373,
     "wall_ms": 2552.647203,
     "oracle_wall_ms": 2552.647204,
-    "sum_self_ms": 943.580388,
+    "sum_self_ms": 816.496426,
     "oracle_sum_self_ms": 816.496383,
-    "critical_path_ms": 0.025656,
-    "idle_ms": 2006.005581,
-    "parse_s": 0.257,
-    "analyze_s": 2.482,
-    "warnings": 555,
+    "critical_path_ms": 546.641603,
+    "idle_ms": 2006.0056,
+    "parse_s": 0.521,
+    "analyze_s": 0.756,
+    "warnings": 1,
     "agree": {
-     "span_count": false,
+     "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -2290,20 +2326,20 @@
     "oracle_spans": 18127,
     "oracle_notes": {},
     "status": "parsed",
-    "spans": 17782,
+    "spans": 18127,
     "wall_ms": 29992.29932,
     "oracle_wall_ms": 29992.299319,
-    "sum_self_ms": 5974.985469,
+    "sum_self_ms": 5971.119978,
     "oracle_sum_self_ms": 5971.117797,
-    "critical_path_ms": 0.008476,
-    "idle_ms": 25441.714429,
-    "parse_s": 0.061,
-    "analyze_s": 0.091,
-    "warnings": 345,
+    "critical_path_ms": 4550.584878,
+    "idle_ms": 25441.714442,
+    "parse_s": 0.095,
+    "analyze_s": 0.143,
+    "warnings": 1,
     "agree": {
-     "span_count": false,
+     "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -2341,16 +2377,16 @@
      "b_without_e": 1
     },
     "status": "parsed",
-    "spans": 49230,
+    "spans": 53223,
     "wall_ms": 42530.648,
     "oracle_wall_ms": 42530.648,
-    "sum_self_ms": 47110.216,
+    "sum_self_ms": 46571.449,
     "oracle_sum_self_ms": 25375.261,
-    "critical_path_ms": 35929.853,
+    "critical_path_ms": 36807.68,
     "idle_ms": 5722.968,
-    "parse_s": 0.245,
-    "analyze_s": 3.569,
-    "warnings": 3995,
+    "parse_s": 0.374,
+    "analyze_s": 0.645,
+    "warnings": 3,
     "agree": {
      "span_count": false,
      "wall": true,
@@ -2370,7 +2406,7 @@
     "oracle_wall_ms": 0.107,
     "sum_self_ms": 0.038,
     "oracle_sum_self_ms": 0.038,
-    "critical_path_ms": 0.002,
+    "critical_path_ms": 0.038,
     "idle_ms": 0.069,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -2410,9 +2446,22 @@
      "e_without_b": 1,
      "b_without_e": 1
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 56051,
+    "wall_ms": 4159.154,
+    "oracle_wall_ms": 4159.154,
+    "sum_self_ms": 5970.191,
+    "oracle_sum_self_ms": 2393.281,
+    "critical_path_ms": 3892.565,
+    "idle_ms": 266.589,
+    "parse_s": 0.459,
+    "analyze_s": 0.554,
+    "warnings": 2,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
    },
    {
     "repo": "catapult-project/catapult",
@@ -2424,16 +2473,16 @@
      "b_without_e": 4
     },
     "status": "parsed",
-    "spans": 1643,
+    "spans": 1684,
     "wall_ms": 5051.809,
     "oracle_wall_ms": 5003.01,
-    "sum_self_ms": 20073.294,
+    "sum_self_ms": 17393.011,
     "oracle_sum_self_ms": 7537.025,
     "critical_path_ms": 5051.809,
     "idle_ms": 0,
-    "parse_s": 0.005,
-    "analyze_s": 0.054,
-    "warnings": 45,
+    "parse_s": 0.009,
+    "analyze_s": 0.006,
+    "warnings": 5,
     "agree": {
      "span_count": false,
      "wall": false,
@@ -2462,10 +2511,10 @@
     "oracle_wall_ms": 17916.445,
     "sum_self_ms": 864.841,
     "oracle_sum_self_ms": 864.841,
-    "critical_path_ms": 1.669,
-    "idle_ms": 17078.624979,
-    "parse_s": 0.021,
-    "analyze_s": 0.059,
+    "critical_path_ms": 837.82,
+    "idle_ms": 17078.625,
+    "parse_s": 0.04,
+    "analyze_s": 0.058,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -2486,7 +2535,7 @@
     "oracle_wall_ms": 0.003021,
     "sum_self_ms": 0.00202,
     "oracle_sum_self_ms": 0.00202,
-    "critical_path_ms": 4e-06,
+    "critical_path_ms": 0.00202,
     "idle_ms": 0.001001,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -2530,9 +2579,22 @@
     "oracle_notes": {
      "x_without_dur": 18
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 39553,
+    "wall_ms": 3560.336,
+    "oracle_wall_ms": 3560.336,
+    "sum_self_ms": 3767.994,
+    "oracle_sum_self_ms": 3767.994,
+    "critical_path_ms": 2055.11,
+    "idle_ms": 1505.204,
+    "parse_s": 0.279,
+    "analyze_s": 0.322,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "catapult-project/catapult",
@@ -2589,10 +2651,10 @@
     "oracle_wall_ms": 3643.347,
     "sum_self_ms": 899.431,
     "oracle_sum_self_ms": 899.431,
-    "critical_path_ms": 0.003,
+    "critical_path_ms": 556.966,
     "idle_ms": 3086.381,
-    "parse_s": 0.075,
-    "analyze_s": 0.089,
+    "parse_s": 0.077,
+    "analyze_s": 0.076,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -2611,9 +2673,9 @@
     "spans": 12,
     "wall_ms": 0.052,
     "oracle_wall_ms": 0.052,
-    "sum_self_ms": 0.076,
+    "sum_self_ms": 0.066,
     "oracle_sum_self_ms": 0.066,
-    "critical_path_ms": 0.01,
+    "critical_path_ms": 0.046,
     "idle_ms": 0.006,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -2621,7 +2683,7 @@
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -2637,7 +2699,7 @@
     "oracle_wall_ms": 0.022,
     "sum_self_ms": 0.127,
     "oracle_sum_self_ms": 0.127,
-    "critical_path_ms": 0.008,
+    "critical_path_ms": 0.015,
     "idle_ms": 0.007,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -2661,10 +2723,10 @@
     "oracle_wall_ms": 45384.185,
     "sum_self_ms": 2878.828,
     "oracle_sum_self_ms": 2878.828,
-    "critical_path_ms": 2.018,
+    "critical_path_ms": 2266.97,
     "idle_ms": 43117.215,
-    "parse_s": 0.214,
-    "analyze_s": 0.389,
+    "parse_s": 0.509,
+    "analyze_s": 0.673,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -2685,10 +2747,10 @@
     "oracle_wall_ms": 37356.469,
     "sum_self_ms": 2160.805,
     "oracle_sum_self_ms": 2160.805,
-    "critical_path_ms": 0.006,
+    "critical_path_ms": 2157.949,
     "idle_ms": 35198.52,
-    "parse_s": 0.009,
-    "analyze_s": 0.007,
+    "parse_s": 0.012,
+    "analyze_s": 0.016,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -2709,10 +2771,10 @@
     "oracle_wall_ms": 8243.954,
     "sum_self_ms": 6023.627,
     "oracle_sum_self_ms": 6023.627,
-    "critical_path_ms": 0.025,
+    "critical_path_ms": 5259.963,
     "idle_ms": 2983.991,
-    "parse_s": 0.103,
-    "analyze_s": 0.438,
+    "parse_s": 0.16,
+    "analyze_s": 0.331,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -2734,12 +2796,12 @@
     "spans": 40524,
     "wall_ms": 9927.582,
     "oracle_wall_ms": 9927.582,
-    "sum_self_ms": 5297.924,
+    "sum_self_ms": 4716.73,
     "oracle_sum_self_ms": 4714.228,
-    "critical_path_ms": 2.502,
+    "critical_path_ms": 2949.209,
     "idle_ms": 6978.373,
-    "parse_s": 0.214,
-    "analyze_s": 0.674,
+    "parse_s": 0.248,
+    "analyze_s": 0.368,
     "warnings": 1,
     "agree": {
      "span_count": false,
@@ -2767,12 +2829,12 @@
     "spans": 656,
     "wall_ms": 4425.7,
     "oracle_wall_ms": 4425.7,
-    "sum_self_ms": 4425.700051,
+    "sum_self_ms": 4425.7,
     "oracle_sum_self_ms": 4425.7,
-    "critical_path_ms": 79.503593,
-    "idle_ms": 0.0,
-    "parse_s": 0.002,
-    "analyze_s": 0.003,
+    "critical_path_ms": 4425.7,
+    "idle_ms": 0,
+    "parse_s": 0.003,
+    "analyze_s": 0.004,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -2793,7 +2855,7 @@
     "oracle_wall_ms": 0.107,
     "sum_self_ms": 0.038,
     "oracle_sum_self_ms": 0.038,
-    "critical_path_ms": 0.002,
+    "critical_path_ms": 0.038,
     "idle_ms": 0.069,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -2815,17 +2877,17 @@
     "spans": 1305,
     "wall_ms": 2267.407,
     "oracle_wall_ms": 2267.407,
-    "sum_self_ms": 524.628,
+    "sum_self_ms": 483.645,
     "oracle_sum_self_ms": 483.645,
-    "critical_path_ms": 0.077,
+    "critical_path_ms": 441.906,
     "idle_ms": 1825.501,
-    "parse_s": 0.004,
-    "analyze_s": 0.003,
+    "parse_s": 0.006,
+    "analyze_s": 0.008,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -2837,9 +2899,22 @@
     "oracle_notes": {
      "x_without_dur": 1
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 8609,
+    "wall_ms": 13530.487,
+    "oracle_wall_ms": 13530.487,
+    "sum_self_ms": 5010.007,
+    "oracle_sum_self_ms": 5010.007,
+    "critical_path_ms": 2393.457,
+    "idle_ms": 11136.843,
+    "parse_s": 0.042,
+    "analyze_s": 0.036,
+    "warnings": 1,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "catapult-project/catapult",
@@ -2850,9 +2925,22 @@
     "oracle_notes": {
      "x_without_dur": 4
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 3618,
+    "wall_ms": 1126.423,
+    "oracle_wall_ms": 1126.423,
+    "sum_self_ms": 165.202,
+    "oracle_sum_self_ms": 165.202,
+    "critical_path_ms": 140.089,
+    "idle_ms": 976.857,
+    "parse_s": 0.016,
+    "analyze_s": 0.022,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "catapult-project/catapult",
@@ -2867,10 +2955,10 @@
     "oracle_wall_ms": 1935.3,
     "sum_self_ms": 7.442,
     "oracle_sum_self_ms": 7.442,
-    "critical_path_ms": 0.042,
+    "critical_path_ms": 7.442,
     "idle_ms": 1927.858,
-    "parse_s": 0.004,
-    "analyze_s": 0.003,
+    "parse_s": 0.005,
+    "analyze_s": 0.006,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -2889,17 +2977,17 @@
     "spans": 3241,
     "wall_ms": 1652.495,
     "oracle_wall_ms": 1652.495,
-    "sum_self_ms": 517.645,
+    "sum_self_ms": 502.785,
     "oracle_sum_self_ms": 502.785,
-    "critical_path_ms": 0.031,
+    "critical_path_ms": 361.603,
     "idle_ms": 1290.892,
-    "parse_s": 0.008,
-    "analyze_s": 0.009,
+    "parse_s": 0.021,
+    "analyze_s": 0.014,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -2913,17 +3001,17 @@
     "spans": 30997,
     "wall_ms": 5107.866,
     "oracle_wall_ms": 5107.866,
-    "sum_self_ms": 1852.57,
+    "sum_self_ms": 1850.888,
     "oracle_sum_self_ms": 1850.888,
-    "critical_path_ms": 0.027,
+    "critical_path_ms": 1506.296,
     "idle_ms": 3601.57,
-    "parse_s": 0.114,
-    "analyze_s": 0.716,
+    "parse_s": 0.198,
+    "analyze_s": 0.275,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -2937,17 +3025,17 @@
     "spans": 13791,
     "wall_ms": 2354.929,
     "oracle_wall_ms": 2354.929,
-    "sum_self_ms": 1600.969,
+    "sum_self_ms": 1600.622,
     "oracle_sum_self_ms": 1600.622,
-    "critical_path_ms": 0.012,
+    "critical_path_ms": 985.101,
     "idle_ms": 1369.828,
-    "parse_s": 0.075,
-    "analyze_s": 0.208,
+    "parse_s": 0.072,
+    "analyze_s": 0.066,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -2959,9 +3047,22 @@
     "oracle_notes": {
      "b_without_e": 1
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 4380,
+    "wall_ms": 3537.107,
+    "oracle_wall_ms": 3537.105,
+    "sum_self_ms": 2273.447,
+    "oracle_sum_self_ms": 2273.447,
+    "critical_path_ms": 2228.627,
+    "idle_ms": 1308.478,
+    "parse_s": 0.018,
+    "analyze_s": 0.021,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "GoogleChrome/lighthouse",
@@ -2976,12 +3077,12 @@
     "spans": 437413,
     "wall_ms": 45015.05,
     "oracle_wall_ms": 45015.047,
-    "sum_self_ms": 21472.311998,
+    "sum_self_ms": 21321.281,
     "oracle_sum_self_ms": 21314.883,
-    "critical_path_ms": 1.2,
+    "critical_path_ms": 13009.211,
     "idle_ms": 32005.839,
-    "parse_s": 2.631,
-    "analyze_s": 130.608,
+    "parse_s": 4.5,
+    "analyze_s": 4.671,
     "warnings": 12,
     "agree": {
      "span_count": false,
@@ -3002,17 +3103,17 @@
     "spans": 4869,
     "wall_ms": 13654.597,
     "oracle_wall_ms": 13654.597,
-    "sum_self_ms": 794.45,
+    "sum_self_ms": 792.462,
     "oracle_sum_self_ms": 792.455,
-    "critical_path_ms": 0.023,
+    "critical_path_ms": 731.32,
     "idle_ms": 12923.277,
-    "parse_s": 0.012,
-    "analyze_s": 0.025,
+    "parse_s": 0.022,
+    "analyze_s": 0.023,
     "warnings": 1,
     "agree": {
      "span_count": false,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -3028,12 +3129,12 @@
     "spans": 13510,
     "wall_ms": 4970.756,
     "oracle_wall_ms": 4970.756,
-    "sum_self_ms": 1270.229,
+    "sum_self_ms": 1264.728,
     "oracle_sum_self_ms": 1262.61,
-    "critical_path_ms": 103.807,
+    "critical_path_ms": 970.829,
     "idle_ms": 3999.927,
-    "parse_s": 0.037,
-    "analyze_s": 0.171,
+    "parse_s": 0.087,
+    "analyze_s": 0.071,
     "warnings": 3,
     "agree": {
      "span_count": false,
@@ -3052,17 +3153,17 @@
     "spans": 12491,
     "wall_ms": 5589.912,
     "oracle_wall_ms": 5589.912,
-    "sum_self_ms": 2514.719,
+    "sum_self_ms": 2514.565,
     "oracle_sum_self_ms": 2514.565,
-    "critical_path_ms": 0.022,
+    "critical_path_ms": 1762.054,
     "idle_ms": 3827.858,
-    "parse_s": 0.063,
-    "analyze_s": 0.11,
+    "parse_s": 0.058,
+    "analyze_s": 0.063,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -3076,17 +3177,17 @@
     "spans": 14564,
     "wall_ms": 3481.952,
     "oracle_wall_ms": 3481.952,
-    "sum_self_ms": 546.926,
+    "sum_self_ms": 544.883,
     "oracle_sum_self_ms": 544.883,
-    "critical_path_ms": 0.031,
+    "critical_path_ms": 414.65,
     "idle_ms": 3067.302,
-    "parse_s": 0.04,
-    "analyze_s": 0.149,
+    "parse_s": 0.092,
+    "analyze_s": 0.098,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -3126,12 +3227,12 @@
     "spans": 89135,
     "wall_ms": 11308.237,
     "oracle_wall_ms": 11308.237,
-    "sum_self_ms": 16361.487,
+    "sum_self_ms": 16359.094,
     "oracle_sum_self_ms": 5235.637,
-    "critical_path_ms": 11129.038,
+    "critical_path_ms": 11159.962,
     "idle_ms": 148.275,
-    "parse_s": 0.422,
-    "analyze_s": 6.039,
+    "parse_s": 0.776,
+    "analyze_s": 0.886,
     "warnings": 1,
     "agree": {
      "span_count": false,
@@ -3148,9 +3249,22 @@
     "oracle_notes": {
      "b_without_e": 2
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 32593,
+    "wall_ms": 16564.566,
+    "oracle_wall_ms": 16564.541,
+    "sum_self_ms": 3420.791,
+    "oracle_sum_self_ms": 3420.709,
+    "critical_path_ms": 2640.307,
+    "idle_ms": 13924.259,
+    "parse_s": 0.189,
+    "analyze_s": 0.234,
+    "warnings": 2,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
    },
    {
     "repo": "GoogleChrome/lighthouse",
@@ -3165,12 +3279,12 @@
     "spans": 2658,
     "wall_ms": 2349.125,
     "oracle_wall_ms": 2349.125,
-    "sum_self_ms": 88.798,
+    "sum_self_ms": 88.341,
     "oracle_sum_self_ms": 88.153,
-    "critical_path_ms": 0.188,
+    "critical_path_ms": 64.916,
     "idle_ms": 2284.209,
-    "parse_s": 0.007,
-    "analyze_s": 0.007,
+    "parse_s": 0.01,
+    "analyze_s": 0.012,
     "warnings": 1,
     "agree": {
      "span_count": false,
@@ -3189,17 +3303,17 @@
     "spans": 13420,
     "wall_ms": 2825.075,
     "oracle_wall_ms": 2825.075,
-    "sum_self_ms": 1331.595,
+    "sum_self_ms": 1330.33,
     "oracle_sum_self_ms": 1330.33,
-    "critical_path_ms": 0.015,
+    "critical_path_ms": 1167.973,
     "idle_ms": 1657.102,
-    "parse_s": 0.033,
-    "analyze_s": 0.185,
+    "parse_s": 0.077,
+    "analyze_s": 0.072,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -3217,10 +3331,10 @@
     "oracle_wall_ms": 2208.527,
     "sum_self_ms": 584.845,
     "oracle_sum_self_ms": 583.837,
-    "critical_path_ms": 1.995,
+    "critical_path_ms": 525.888,
     "idle_ms": 1682.642,
-    "parse_s": 0.004,
-    "analyze_s": 0.016,
+    "parse_s": 0.007,
+    "analyze_s": 0.009,
     "warnings": 3,
     "agree": {
      "span_count": false,
@@ -3239,17 +3353,17 @@
     "spans": 27458,
     "wall_ms": 3514.442,
     "oracle_wall_ms": 3514.442,
-    "sum_self_ms": 1996.704,
+    "sum_self_ms": 1990.405,
     "oracle_sum_self_ms": 1990.405,
-    "critical_path_ms": 0.012,
+    "critical_path_ms": 1310.542,
     "idle_ms": 2203.9,
-    "parse_s": 0.091,
-    "analyze_s": 0.564,
+    "parse_s": 0.267,
+    "analyze_s": 0.219,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -3282,10 +3396,10 @@
     "oracle_wall_ms": 4779.6,
     "sum_self_ms": 23308.215,
     "oracle_sum_self_ms": 2078.755,
-    "critical_path_ms": 2061.737,
+    "critical_path_ms": 2597.405,
     "idle_ms": 2182.195,
-    "parse_s": 0.039,
-    "analyze_s": 0.235,
+    "parse_s": 0.081,
+    "analyze_s": 0.072,
     "warnings": 12,
     "agree": {
      "span_count": false,
@@ -3311,9 +3425,22 @@
     "oracle_notes": {
      "x_without_dur": 2
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 2452,
+    "wall_ms": 4138.442,
+    "oracle_wall_ms": 4138.442,
+    "sum_self_ms": 393.738,
+    "oracle_sum_self_ms": 393.738,
+    "critical_path_ms": 393.738,
+    "idle_ms": 3608.222,
+    "parse_s": 0.01,
+    "analyze_s": 0.017,
+    "warnings": 1,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "GoogleChrome/lighthouse",
@@ -3328,7 +3455,7 @@
     "oracle_wall_ms": 5830.406,
     "sum_self_ms": 4219.89,
     "oracle_sum_self_ms": 4219.89,
-    "critical_path_ms": 1.417,
+    "critical_path_ms": 4219.89,
     "idle_ms": 1610.516,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -3360,10 +3487,10 @@
     "oracle_wall_ms": 1513.615,
     "sum_self_ms": 375.443,
     "oracle_sum_self_ms": 347.148,
-    "critical_path_ms": 28.295,
+    "critical_path_ms": 292.372,
     "idle_ms": 1221.243,
-    "parse_s": 0.007,
-    "analyze_s": 0.011,
+    "parse_s": 0.013,
+    "analyze_s": 0.017,
     "warnings": 1,
     "agree": {
      "span_count": false,
@@ -3390,9 +3517,9 @@
     "oracle_wall_ms": 5948.457,
     "sum_self_ms": 183.312,
     "oracle_sum_self_ms": 183.312,
-    "critical_path_ms": 2.821,
+    "critical_path_ms": 183.312,
     "idle_ms": 5765.145,
-    "parse_s": 0.0,
+    "parse_s": 0.001,
     "analyze_s": 0.001,
     "warnings": 0,
     "agree": {
@@ -3420,10 +3547,10 @@
     "oracle_wall_ms": 14059.289,
     "sum_self_ms": 550.422,
     "oracle_sum_self_ms": 550.422,
-    "critical_path_ms": 1.912,
+    "critical_path_ms": 550.422,
     "idle_ms": 13508.867,
     "parse_s": 0.0,
-    "analyze_s": 0.0,
+    "analyze_s": 0.001,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -3450,10 +3577,10 @@
     "oracle_wall_ms": 9482.987,
     "sum_self_ms": 455.263,
     "oracle_sum_self_ms": 455.263,
-    "critical_path_ms": 1.128,
+    "critical_path_ms": 455.263,
     "idle_ms": 9027.724,
     "parse_s": 0.0,
-    "analyze_s": 0.0,
+    "analyze_s": 0.001,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -3478,17 +3605,17 @@
     "spans": 176,
     "wall_ms": 7416.058,
     "oracle_wall_ms": 7416.058,
-    "sum_self_ms": 1459.813,
+    "sum_self_ms": 1451.356,
     "oracle_sum_self_ms": 1451.356,
-    "critical_path_ms": 2.001,
+    "critical_path_ms": 1443.612,
     "idle_ms": 5972.446,
-    "parse_s": 0.0,
+    "parse_s": 0.001,
     "analyze_s": 0.001,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -3500,9 +3627,22 @@
     "oracle_notes": {
      "x_without_dur": 8
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 7828,
+    "wall_ms": 3928.693,
+    "oracle_wall_ms": 3928.693,
+    "sum_self_ms": 2386.0,
+    "oracle_sum_self_ms": 2386.0,
+    "critical_path_ms": 1192.106,
+    "idle_ms": 2735.372,
+    "parse_s": 0.04,
+    "analyze_s": 0.033,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "GoogleChrome/lighthouse",
@@ -3513,9 +3653,22 @@
     "oracle_notes": {
      "x_without_dur": 3
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 1650,
+    "wall_ms": 1229.413,
+    "oracle_wall_ms": 1229.413,
+    "sum_self_ms": 326.381,
+    "oracle_sum_self_ms": 326.381,
+    "critical_path_ms": 204.946,
+    "idle_ms": 1023.784,
+    "parse_s": 0.007,
+    "analyze_s": 0.007,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "GoogleChrome/lighthouse",
@@ -3548,10 +3701,10 @@
     "oracle_wall_ms": 8197.758,
     "sum_self_ms": 5121.653,
     "oracle_sum_self_ms": 5121.653,
-    "critical_path_ms": 0.172,
+    "critical_path_ms": 3682.609,
     "idle_ms": 4515.149,
-    "parse_s": 0.019,
-    "analyze_s": 0.023,
+    "parse_s": 0.035,
+    "analyze_s": 0.045,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -3574,9 +3727,22 @@
     "oracle_notes": {
      "x_without_dur": 17
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 21677,
+    "wall_ms": 12544.394,
+    "oracle_wall_ms": 12544.394,
+    "sum_self_ms": 2233.81,
+    "oracle_sum_self_ms": 2233.81,
+    "critical_path_ms": 1514.706,
+    "idle_ms": 11029.463,
+    "parse_s": 0.111,
+    "analyze_s": 0.151,
+    "warnings": 1,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "GoogleChrome/lighthouse",
@@ -3587,9 +3753,22 @@
     "oracle_notes": {
      "x_without_dur": 13
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 8666,
+    "wall_ms": 2159.305,
+    "oracle_wall_ms": 2159.305,
+    "sum_self_ms": 1035.011,
+    "oracle_sum_self_ms": 1035.011,
+    "critical_path_ms": 615.967,
+    "idle_ms": 1541.69,
+    "parse_s": 0.045,
+    "analyze_s": 0.059,
+    "warnings": 1,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
    },
    {
     "repo": "GoogleChrome/lighthouse",
@@ -3604,7 +3783,7 @@
     "oracle_wall_ms": 4000.373,
     "sum_self_ms": 0.562,
     "oracle_sum_self_ms": 0.562,
-    "critical_path_ms": 0.373,
+    "critical_path_ms": 0.562,
     "idle_ms": 3999.811,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -3628,10 +3807,10 @@
     "oracle_wall_ms": 4745.449,
     "sum_self_ms": 1991.076,
     "oracle_sum_self_ms": 1991.076,
-    "critical_path_ms": 0.006,
+    "critical_path_ms": 1991.076,
     "idle_ms": 2754.373,
     "parse_s": 0.001,
-    "analyze_s": 0.001,
+    "analyze_s": 0.002,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -3652,7 +3831,7 @@
     "oracle_wall_ms": 1607.433,
     "sum_self_ms": 1104.14,
     "oracle_sum_self_ms": 1104.14,
-    "critical_path_ms": 1004.488,
+    "critical_path_ms": 1104.14,
     "idle_ms": 503.293,
     "parse_s": 0.0,
     "analyze_s": 0.0,
@@ -3671,20 +3850,20 @@
     "oracle_spans": 2189,
     "oracle_notes": {},
     "status": "parsed",
-    "spans": 2161,
+    "spans": 2189,
     "wall_ms": 649.095,
     "oracle_wall_ms": 649.095,
-    "sum_self_ms": 580.512,
+    "sum_self_ms": 555.466,
     "oracle_sum_self_ms": 555.466,
-    "critical_path_ms": 0.04,
-    "idle_ms": 194.704,
-    "parse_s": 0.007,
-    "analyze_s": 0.006,
-    "warnings": 28,
+    "critical_path_ms": 454.546,
+    "idle_ms": 194.549,
+    "parse_s": 0.009,
+    "analyze_s": 0.014,
+    "warnings": 1,
     "agree": {
-     "span_count": false,
+     "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -3700,12 +3879,12 @@
     "spans": 23457,
     "wall_ms": 2146.362,
     "oracle_wall_ms": 2146.215,
-    "sum_self_ms": 610.975042,
+    "sum_self_ms": 598.033,
     "oracle_sum_self_ms": 597.895,
-    "critical_path_ms": 0.138,
+    "critical_path_ms": 356.58,
     "idle_ms": 1789.782,
-    "parse_s": 0.096,
-    "analyze_s": 0.211,
+    "parse_s": 0.147,
+    "analyze_s": 0.153,
     "warnings": 2,
     "agree": {
      "span_count": false,
@@ -3726,12 +3905,12 @@
     "spans": 11245,
     "wall_ms": 3159.378,
     "oracle_wall_ms": 3159.349,
-    "sum_self_ms": 852.076,
+    "sum_self_ms": 844.15,
     "oracle_sum_self_ms": 844.127,
-    "critical_path_ms": 0.013,
+    "critical_path_ms": 611.251,
     "idle_ms": 2548.127,
-    "parse_s": 0.048,
-    "analyze_s": 0.117,
+    "parse_s": 0.104,
+    "analyze_s": 0.136,
     "warnings": 3,
     "agree": {
      "span_count": false,
@@ -3754,10 +3933,10 @@
     "oracle_wall_ms": 18949.351,
     "sum_self_ms": 43182.435,
     "oracle_sum_self_ms": 1517.5,
-    "critical_path_ms": 6052.347,
+    "critical_path_ms": 6892.005,
     "idle_ms": 12057.351,
-    "parse_s": 0.074,
-    "analyze_s": 0.478,
+    "parse_s": 0.1,
+    "analyze_s": 0.147,
     "warnings": 13,
     "agree": {
      "span_count": false,
@@ -3787,12 +3966,12 @@
     "spans": 26068,
     "wall_ms": 4996.428,
     "oracle_wall_ms": 4996.412,
-    "sum_self_ms": 1141.665,
+    "sum_self_ms": 1135.121,
     "oracle_sum_self_ms": 1135.086,
-    "critical_path_ms": 0.022,
+    "critical_path_ms": 737.55,
     "idle_ms": 4258.878,
-    "parse_s": 0.123,
-    "analyze_s": 0.371,
+    "parse_s": 0.316,
+    "analyze_s": 0.344,
     "warnings": 3,
     "agree": {
      "span_count": false,
@@ -3810,15 +3989,15 @@
      "b_without_e": 18
     },
     "status": "parsed",
-    "spans": 344479,
+    "spans": 344480,
     "wall_ms": 5894.245,
     "oracle_wall_ms": 5894.245,
-    "sum_self_ms": 16989.596955,
+    "sum_self_ms": 16901.624,
     "oracle_sum_self_ms": 16840.337,
-    "critical_path_ms": 2247.921,
+    "critical_path_ms": 4732.427,
     "idle_ms": 1161.818,
-    "parse_s": 2.725,
-    "analyze_s": 54.987,
+    "parse_s": 3.342,
+    "analyze_s": 4.695,
     "warnings": 19,
     "agree": {
      "span_count": false,
@@ -3837,17 +4016,17 @@
     "spans": 27984,
     "wall_ms": 5759.004,
     "oracle_wall_ms": 5759.004,
-    "sum_self_ms": 1996.503,
+    "sum_self_ms": 1996.292,
     "oracle_sum_self_ms": 1996.292,
-    "critical_path_ms": 0.004,
+    "critical_path_ms": 1274.878,
     "idle_ms": 4484.126,
-    "parse_s": 0.077,
-    "analyze_s": 0.47,
+    "parse_s": 0.139,
+    "analyze_s": 0.242,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -3861,17 +4040,17 @@
     "spans": 14564,
     "wall_ms": 3481.952,
     "oracle_wall_ms": 3481.952,
-    "sum_self_ms": 546.926,
+    "sum_self_ms": 544.883,
     "oracle_sum_self_ms": 544.883,
-    "critical_path_ms": 0.031,
+    "critical_path_ms": 414.65,
     "idle_ms": 3067.302,
-    "parse_s": 0.057,
-    "analyze_s": 0.156,
+    "parse_s": 0.074,
+    "analyze_s": 0.097,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    },
    {
@@ -3890,10 +4069,10 @@
     "oracle_wall_ms": 5713.23,
     "sum_self_ms": 5179.94,
     "oracle_sum_self_ms": 5179.066,
-    "critical_path_ms": 2.256,
+    "critical_path_ms": 2926.071,
     "idle_ms": 2787.159,
-    "parse_s": 0.017,
-    "analyze_s": 0.035,
+    "parse_s": 0.025,
+    "analyze_s": 0.026,
     "warnings": 1,
     "agree": {
      "span_count": false,
@@ -3910,9 +4089,22 @@
     "oracle_notes": {
      "b_without_e": 1
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 29308,
+    "wall_ms": 2243.082,
+    "oracle_wall_ms": 2243.067,
+    "sum_self_ms": 1661.241,
+    "oracle_sum_self_ms": 1661.241,
+    "critical_path_ms": 1056.026,
+    "idle_ms": 1187.041,
+    "parse_s": 0.17,
+    "analyze_s": 0.292,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": true
+    }
    },
    {
     "repo": "ChromeDevTools/devtools-frontend",
@@ -3930,9 +4122,9 @@
     "oracle_wall_ms": 2707.676,
     "sum_self_ms": 1136.55,
     "oracle_sum_self_ms": 1136.482,
-    "critical_path_ms": 0.068,
+    "critical_path_ms": 1089.885,
     "idle_ms": 1618.062,
-    "parse_s": 0.006,
+    "parse_s": 0.008,
     "analyze_s": 0.012,
     "warnings": 2,
     "agree": {
@@ -3950,9 +4142,22 @@
     "oracle_notes": {
      "b_without_e": 1
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 33110,
+    "wall_ms": 3450.471,
+    "oracle_wall_ms": 3450.424,
+    "sum_self_ms": 1096.733,
+    "oracle_sum_self_ms": 1096.733,
+    "critical_path_ms": 775.288,
+    "idle_ms": 2675.136,
+    "parse_s": 0.229,
+    "analyze_s": 0.335,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": true
+    }
    },
    {
     "repo": "ChromeDevTools/devtools-frontend",
@@ -3969,10 +4174,10 @@
     "oracle_wall_ms": 6197.536,
     "sum_self_ms": 99476.372,
     "oracle_sum_self_ms": 1695.839,
-    "critical_path_ms": 6179.176,
+    "critical_path_ms": 6196.059,
     "idle_ms": 1.581,
-    "parse_s": 0.139,
-    "analyze_s": 1.398,
+    "parse_s": 0.246,
+    "analyze_s": 0.292,
     "warnings": 51,
     "agree": {
      "span_count": false,
@@ -3993,10 +4198,10 @@
     "oracle_wall_ms": 3346.298,
     "sum_self_ms": 1191.408,
     "oracle_sum_self_ms": 1191.408,
-    "critical_path_ms": 0.008,
+    "critical_path_ms": 1139.89,
     "idle_ms": 2206.408,
-    "parse_s": 0.01,
-    "analyze_s": 0.019,
+    "parse_s": 0.02,
+    "analyze_s": 0.022,
     "warnings": 0,
     "agree": {
      "span_count": true,
@@ -4017,12 +4222,12 @@
     "spans": 55462,
     "wall_ms": 2333.897,
     "oracle_wall_ms": 2333.801,
-    "sum_self_ms": 2060.260003,
+    "sum_self_ms": 2002.051,
     "oracle_sum_self_ms": 957.483,
-    "critical_path_ms": 1044.188,
+    "critical_path_ms": 1357.06,
     "idle_ms": 976.837,
-    "parse_s": 0.372,
-    "analyze_s": 0.986,
+    "parse_s": 0.526,
+    "analyze_s": 0.684,
     "warnings": 14,
     "agree": {
      "span_count": false,
@@ -4045,10 +4250,10 @@
     "oracle_wall_ms": 5174.132,
     "sum_self_ms": 25221.5,
     "oracle_sum_self_ms": 188.919,
-    "critical_path_ms": 5011.409,
+    "critical_path_ms": 5105.05,
     "idle_ms": 69.087,
-    "parse_s": 0.003,
-    "analyze_s": 0.003,
+    "parse_s": 0.006,
+    "analyze_s": 0.005,
     "warnings": 6,
     "agree": {
      "span_count": false,
@@ -4065,9 +4270,22 @@
     "oracle_notes": {
      "b_without_e": 1
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 3538,
+    "wall_ms": 2093.935,
+    "oracle_wall_ms": 2093.86,
+    "sum_self_ms": 404.876,
+    "oracle_sum_self_ms": 404.876,
+    "critical_path_ms": 385.516,
+    "idle_ms": 1708.344,
+    "parse_s": 0.015,
+    "analyze_s": 0.017,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": true
+    }
    },
    {
     "repo": "ChromeDevTools/devtools-frontend",
@@ -4078,9 +4296,22 @@
     "oracle_notes": {
      "b_without_e": 2
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 6285,
+    "wall_ms": 7122.713,
+    "oracle_wall_ms": 7122.709,
+    "sum_self_ms": 495.757,
+    "oracle_sum_self_ms": 495.735,
+    "critical_path_ms": 438.273,
+    "idle_ms": 6684.44,
+    "parse_s": 0.026,
+    "analyze_s": 0.036,
+    "warnings": 2,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
    },
    {
     "repo": "ChromeDevTools/devtools-frontend",
@@ -4095,12 +4326,12 @@
     "spans": 8779,
     "wall_ms": 3161.636,
     "oracle_wall_ms": 3161.636,
-    "sum_self_ms": 2651.748,
+    "sum_self_ms": 2651.689,
     "oracle_sum_self_ms": 2651.675,
-    "critical_path_ms": 0.197,
+    "critical_path_ms": 2451.686,
     "idle_ms": 709.95,
-    "parse_s": 0.027,
-    "analyze_s": 0.055,
+    "parse_s": 0.041,
+    "analyze_s": 0.046,
     "warnings": 1,
     "agree": {
      "span_count": false,
@@ -4117,9 +4348,22 @@
     "oracle_notes": {
      "b_without_e": 1
     },
-    "status": "failed",
-    "reason": "ValueError",
-    "detail": "min() iterable argument is empty"
+    "status": "parsed",
+    "spans": 6415,
+    "wall_ms": 5114.927,
+    "oracle_wall_ms": 5114.896,
+    "sum_self_ms": 370.228,
+    "oracle_sum_self_ms": 370.228,
+    "critical_path_ms": 230.273,
+    "idle_ms": 4884.623,
+    "parse_s": 0.028,
+    "analyze_s": 0.035,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": true
+    }
    },
    {
     "repo": "ChromeDevTools/devtools-frontend",
@@ -4132,17 +4376,17 @@
     "spans": 74272,
     "wall_ms": 9050.107,
     "oracle_wall_ms": 9050.107,
-    "sum_self_ms": 2443.470002,
+    "sum_self_ms": 2434.11,
     "oracle_sum_self_ms": 2434.11,
-    "critical_path_ms": 0.039,
+    "critical_path_ms": 1739.66,
     "idle_ms": 7310.447,
-    "parse_s": 0.353,
-    "analyze_s": 2.409,
+    "parse_s": 0.68,
+    "analyze_s": 0.609,
     "warnings": 0,
     "agree": {
      "span_count": true,
      "wall": true,
-     "sum_self": false
+     "sum_self": true
     }
    }
   ]

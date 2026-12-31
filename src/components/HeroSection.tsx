@@ -127,10 +127,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </div>
         <p className="metric-footnote">
           {locale === 'ja'
-            ? 'kv-lab は公開仕様からの計算、aegis-flow はシミュレーション、prism-rag と sentinel-eval は公開データセットでの測定です（2026-12-31、既定の設定のまま）。'
+            ? 'kv-lab は公開仕様からの計算、aegis-flow はシミュレーション、prism-rag と sentinel-eval は公開データセットでの測定です（2026-12-31、既定の設定のまま）。trace-diff は初回の測定で見つかった不具合を直したあとの値です。'
             : locale === 'zh'
-              ? 'kv-lab 是根据公开规格算出来的，aegis-flow 是模拟结果，prism-rag 和 sentinel-eval 用公开数据集测得（2026-12-31，默认设置，没有调参）。'
-              : 'kv-lab is calculated from published specifications, aegis-flow is simulated, and prism-rag and sentinel-eval were measured on public datasets (2026-12-31, default settings, no tuning). '}
+              ? 'kv-lab 是根据公开规格算出来的，aegis-flow 是模拟结果，prism-rag 和 sentinel-eval 用公开数据集测得（2026-12-31，默认设置，没有调参）。trace-diff 是修好首次测试发现的问题后的结果。'
+              : 'kv-lab is calculated from published specifications, aegis-flow is simulated, and prism-rag and sentinel-eval were measured on public datasets (2026-12-31, default settings, no tuning). The trace-diff figure is from after I fixed the bugs its first run found. '}
           <a href={PROFILE_CONFIG.evidenceUrl} target="_blank" rel="noopener noreferrer" className="underline-link">
             {locale === 'ja'
               ? 'スクリプト、信頼区間、制約'
