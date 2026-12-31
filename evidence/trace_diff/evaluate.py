@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check trace-diff against an independent brute-force oracle and on public traces it was not written against.
 
-Usage (standard library only, Python >= 3.10, about five minutes on four cores plus a 400 MB download):
+Usage (standard library only, Python >= 3.10, under a minute on four cores plus a 400 MB download):
 
     git clone https://github.com/MAZIYEkd/trace-diff /tmp/trace-diff
     python3 -I evaluate.py --repo /tmp/trace-diff --data /tmp/trace_diff_data --out results.json
@@ -39,6 +39,10 @@ depends_on edges between siblings (required: the path adds up to the wall time) 
 inputs in MINIMAL_CASES. The limit per file was raised from 60 to 180 seconds, so that the largest files do not
 pass or fail with the load of the machine, and self time is also reported for the files on which both
 readers see the same spans. No other rule above was changed.
+
+The bugs found this way were then fixed in trace-diff, and the unchanged script was run again on the
+same inputs. results.json holds that second run, first_run.json the first. The files that exposed the
+bugs also confirm the fixes, so the second run is a regression check and not a test on unseen data.
 """
 from __future__ import annotations
 

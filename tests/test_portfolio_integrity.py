@@ -228,9 +228,11 @@ def test_headline_figures_sit_beside_their_comparison() -> None:
     assert cells[0].startswith(f"'{kv['times smaller']}×'")
     for phrase in ["hypothetical", "假想", "仮想"]:
         assert phrase in cells[0]
-    # Trace formats
-    assert cells[1].startswith("'3'")
-    assert cells[1].count("OTLP") == cells[1].count("Chrome Trace") == cells[1].count("JSON") == 3
+    # Public trace files read to the end, and what is wrong with the rest
+    status = _results("trace_diff")["public_traces"]["by_status"]
+    assert cells[1].startswith(f"'{status['parsed']} / {status['parsed'] + status['failed']}'")
+    for phrase in [f"other {status['failed']}", f"另外 {status['failed']} 份", f"残り {status['failed']} 件"]:
+        assert phrase in cells[1]
 
     pairs = [
         (aegis["completion with fallback"], aegis["completion with plain retry"]),
@@ -252,6 +254,8 @@ def test_the_two_tools_state_their_limits() -> None:
     trace = _project_block("trace-diff")
     for phrase in ["made-up examples", "不是真实系统的记录", "実際のシステムの記録ではありません"]:
         assert phrase in trace, f"trace-diff no longer says: {phrase}"
+    for name in ["OTLP JSON", "Chrome Trace"]:
+        assert trace.count(name) >= 3, f"trace-diff no longer names the format {name}"
 
 
 def test_retired_figures_and_slogans_are_gone() -> None:
@@ -415,8 +419,36 @@ def test_voyage_figures_match_evidence_and_keep_their_limits() -> None:
     status = trace["public_traces"]["by_status"]
     assert f"'{status['parsed']} / {status['parsed'] + status['failed']}'" in content
     assert f"{trace['public_traces']['largest_parsed']['spans']:,}" in content
+    assert f"'{_seconds(trace)} s'" in content
 
     assert content.count("limits: {") == 6, "Each of the five projects needs its limits, plus the heading"
+
+
+def _seconds(trace: dict) -> int:
+    largest = trace["public_traces"]["largest_parsed"]
+    return round(largest["parse_s"] + largest["analyze_s"])
+
+
+def test_trace_diff_before_and_after_the_fixes() -> None:
+    """Both pages say how the first run went. Same files, same span count, in three languages."""
+    first = json.loads(_read("evidence/trace_diff/first_run.json"))
+    now = _results("trace_diff")
+    before, after = first["public_traces"], now["public_traces"]
+    assert before["files_listed"] == after["files_listed"]
+    assert before["largest_parsed"]["spans"] == after["largest_parsed"]["spans"]
+    assert after["failure_reasons"] == {"not strict JSON": after["by_status"]["failed"]}
+    assert now["random_trees_with_depends_on"]["critical_path_equals_wall"] == 2000
+
+    parsed, spans = before["by_status"]["parsed"], f"{after['largest_parsed']['spans']:,}"
+    for text in [_read("src/voyage/content.ts"), _project_block("trace-diff")]:
+        assert text.count(spans) == 3
+        assert len(re.findall(rf"\b{_seconds(first)} ?(?:s\b|秒)", text)) == 3
+        assert len(re.findall(rf"\b{parsed}(?: ?(?:份|件)|,| to)", text)) == 3
+    headline = f"'{after['by_status']['parsed']} / {after['by_status']['parsed'] + after['by_status']['failed']}'"
+    assert headline in _read("src/config/profile.config.ts")
+
+    kv = _results("kv_lab")["deepseek_v3_weights_read_per_decode_step"]
+    assert all(abs(row["kv_lab_over_by_pct"]) <= 1.5 for name, row in kv.items() if name.startswith("batch"))
 
 
 def test_voyage_recap_repeats_the_measured_figures() -> None:

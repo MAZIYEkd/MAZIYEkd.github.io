@@ -1,0 +1,391 @@
+{
+ "note": "The first run, before the bugs it found were fixed. Same script, inputs and rules. The list of files is left out.",
+ "date": "2026-12-31",
+ "repo": "https://github.com/MAZIYEkd/trace-diff",
+ "repo_commit": "8bf1b6b0c94f7ad0bad7964a0093c8bc081e3255",
+ "repo_source_modified": false,
+ "random_trees_nested": {
+  "trees": 2000,
+  "spans": 31181,
+  "crashes": {},
+  "self_time_checks": 62362,
+  "self_time_mismatches": 0,
+  "wall_mismatches": 0,
+  "critical_path_checks": 4000,
+  "critical_path_equals_wall": 4000,
+  "critical_path_equals_time_with_any_span_running": 4000,
+  "critical_path_rule_breaks": {},
+  "examples": []
+ },
+ "random_trees_overhanging_children": {
+  "trees": 2000,
+  "spans": 31482,
+  "crashes": {
+   "ValueError: min() iterable argument is empty": 24
+  },
+  "self_time_checks": 62652,
+  "self_time_mismatches": 0,
+  "wall_mismatches": 0,
+  "critical_path_checks": 3976,
+  "critical_path_equals_wall": 1034,
+  "critical_path_equals_time_with_any_span_running": 1250,
+  "critical_path_rule_breaks": {
+   "gap or overlap": 2942,
+   "sum differs from wall": 2942,
+   "left a span before its start": 1762
+  },
+  "examples": [
+   {
+    "tree": 60,
+    "format": "otlp",
+    "errors": [
+     "gap or overlap",
+     "sum differs from wall"
+    ],
+    "self_time_wrong": [],
+    "spans": [
+     [
+      "s2",
+      "s0",
+      1,
+      21
+     ],
+     [
+      "s0",
+      null,
+      0,
+      77
+     ],
+     [
+      "s1",
+      "s0",
+      91,
+      99
+     ]
+    ],
+    "segments": [
+     [
+      "s0",
+      0.0,
+      1.0
+     ],
+     [
+      "s2",
+      1.0,
+      21.0
+     ],
+     [
+      "s0",
+      21.0,
+      77.0
+     ],
+     [
+      "s1",
+      91.0,
+      99.0
+     ]
+    ]
+   },
+   {
+    "tree": 60,
+    "format": "flat",
+    "errors": [
+     "gap or overlap",
+     "sum differs from wall"
+    ],
+    "self_time_wrong": [],
+    "spans": [
+     [
+      "s2",
+      "s0",
+      1,
+      21
+     ],
+     [
+      "s0",
+      null,
+      0,
+      77
+     ],
+     [
+      "s1",
+      "s0",
+      91,
+      99
+     ]
+    ],
+    "segments": [
+     [
+      "s0",
+      0.0,
+      1.0
+     ],
+     [
+      "s2",
+      1.0,
+      21.0
+     ],
+     [
+      "s0",
+      21.0,
+      77.0
+     ],
+     [
+      "s1",
+      91.0,
+      99.0
+     ]
+    ]
+   },
+   {
+    "tree": 65,
+    "format": "otlp",
+    "errors": [
+     "gap or overlap",
+     "sum differs from wall"
+    ],
+    "self_time_wrong": [],
+    "spans": [
+     [
+      "s1",
+      "s0",
+      89,
+      122
+     ],
+     [
+      "s2",
+      "s1",
+      131,
+      158
+     ],
+     [
+      "s0",
+      null,
+      0,
+      75
+     ],
+     [
+      "s3",
+      "s2",
+      165,
+      168
+     ]
+    ],
+    "segments": [
+     [
+      "s0",
+      0.0,
+      75.0
+     ],
+     [
+      "s1",
+      89.0,
+      122.0
+     ],
+     [
+      "s2",
+      131.0,
+      158.0
+     ],
+     [
+      "s3",
+      165.0,
+      168.0
+     ]
+    ]
+   }
+  ]
+ },
+ "random_trees_with_depends_on": {
+  "trees_with_an_edge": 2000,
+  "critical_path_equals_wall": 1245,
+  "path_shorter_than_wall": 755,
+  "path_longer_than_wall": 0,
+  "smallest_share_of_wall": 0.097
+ },
+ "minimal_cases": {
+  "gap before a depends_on predecessor is lost": {
+   "expected": "critical path 100 ms",
+   "got": "3 spans, wall 100 ms, critical path 80 ms"
+  },
+  "two Chrome events that share an id": {
+   "expected": "2 spans, wall 3 ms",
+   "got": "1 spans, wall 1 ms, critical path 1 ms"
+  },
+  "zero-length span after everything else": {
+   "expected": "2 spans, wall 5 ms",
+   "got": "ValueError: min() iterable argument is empty"
+  },
+  "1,100 levels of nesting": {
+   "expected": "critical path 2200 ms",
+   "got": "RecursionError: maximum recursion depth exceeded"
+  }
+ },
+ "nanosecond_precision": {
+  "spans": 10000,
+  "tool_max_error_ns": 0.0,
+  "naive_float_max_error_ns": 472.1,
+  "naive_float_median_error_ns": 101.5,
+  "note": "Naive float subtraction is wrong by less than half a microsecond, so exact integers only matter for very short spans."
+ },
+ "bundled_samples": {
+  "note": "Written by hand by the author; not measurements.",
+  "pairs": [
+   {
+    "pair": "checkout_n1",
+    "baseline_wall_ms": 624.0,
+    "baseline_tool_wall_ms": 624.0,
+    "candidate_wall_ms": 212.0,
+    "candidate_tool_wall_ms": 212.0,
+    "change_pct": -66.0
+   },
+   {
+    "pair": "rag_pipeline",
+    "baseline_wall_ms": 1840.0,
+    "baseline_tool_wall_ms": 1840.0,
+    "candidate_wall_ms": 712.0,
+    "candidate_tool_wall_ms": 712.0,
+    "change_pct": -61.3
+   },
+   {
+    "pair": "ci_build",
+    "baseline_wall_ms": 14200.0,
+    "baseline_tool_wall_ms": 14200.0,
+    "candidate_wall_ms": 20160.0,
+    "candidate_tool_wall_ms": 20160.0,
+    "change_pct": 42.0
+   }
+  ]
+ },
+ "public_traces": {
+  "files_listed": 193,
+  "in_scope": 176,
+  "by_status": {
+   "parsed": 128,
+   "failed": 25,
+   "no_duration_events": 23
+  },
+  "by_format": {
+   "otlp": {
+    "parsed": 31,
+    "failed": 5
+   },
+   "chrome": {
+    "parsed": 97,
+    "no_duration_events": 23,
+    "failed": 20
+   }
+  },
+  "failure_reasons": {
+   "ValueError": 22,
+   "not strict JSON": 3
+  },
+  "spans_total": 1810764,
+  "agreement_all_parsed_files": {
+   "span_count": 96,
+   "wall": 116,
+   "sum_self": 82,
+   "out_of": 128
+  },
+  "files_with_unclosed_begin_events": {
+   "files": 27,
+   "note": "The tool closes these spans at the end of the trace and warns; this script leaves them out. Not comparable, not counted as an error."
+  },
+  "files_in_which_spans_were_dropped_because_ids_repeat": [
+   {
+    "path": "packages/jaeger-ui/src/utils/fixtures/otlp2jaeger-in.json",
+    "events_kept": 1,
+    "events_in_file": 2
+   },
+   {
+    "path": "tracing/test_data/big_trace.json",
+    "events_kept": 522,
+    "events_in_file": 933
+   },
+   {
+    "path": "tracing/test_data/fuchsia_trace.json.gz",
+    "events_kept": 65818,
+    "events_in_file": 66373
+   },
+   {
+    "path": "tracing/test_data/fuchsia_with_images.json",
+    "events_kept": 17782,
+    "events_in_file": 18127
+   },
+   {
+    "path": "tracing/test_data/huge_trace.json",
+    "events_kept": 49230,
+    "events_in_file": 53223
+   },
+   {
+    "path": "tracing/test_data/main_thread_has_unclosed_slices.json",
+    "events_kept": 1643,
+    "events_in_file": 1684
+   },
+   {
+    "path": "core/test/fixtures/traces/tracingstarted-after-navstart.json",
+    "events_kept": 2161,
+    "events_in_file": 2189
+   },
+   {
+    "path": "front_end/panels/timeline/fixtures/traces/forced-reflow.json.gz",
+    "events_kept": 344479,
+    "events_in_file": 344480
+   }
+  ],
+  "same_spans_in_both_readers": {
+   "otlp": {
+    "files": 30,
+    "wall_agrees": 30,
+    "sum_self_agrees": 30,
+    "sum_self_difference_pct_where_it_differs": null
+   },
+   "chrome": {
+    "files": 66,
+    "wall_agrees": 65,
+    "sum_self_agrees": 50,
+    "sum_self_difference_pct_where_it_differs": {
+     "median": 0.38,
+     "max": 180.0
+    }
+   }
+  },
+  "critical_path_share_of_wall": {
+   "note": "Reported, not judged. Time in which nothing runs, or that no parent link explains, is not on the path.",
+   "otlp": {
+    "files": 31,
+    "equal_to_wall": 20,
+    "median_pct_of_wall": 100.0,
+    "median_pct_of_time_with_any_span_running": 100.0
+   },
+   "chrome": {
+    "files": 96,
+    "equal_to_wall": 26,
+    "median_pct_of_wall": 1.87,
+    "median_pct_of_time_with_any_span_running": 10.19
+   },
+   "chrome_without_speedscope": {
+    "files": 72,
+    "equal_to_wall": 4,
+    "median_pct_of_wall": 0.01,
+    "median_pct_of_time_with_any_span_running": 0.2
+   }
+  },
+  "largest_parsed": {
+   "repo": "GoogleChrome/lighthouse",
+   "path": "core/test/fixtures/artifacts/cnn/trace.json.gz",
+   "bytes": 128427091,
+   "spans": 437413,
+   "json_load": "not included",
+   "parse_s": 2.826,
+   "analyze_s": 129.727,
+   "note": "Run once more on its own."
+  }
+ },
+ "machine": {
+  "python": "3.13.18",
+  "system": "Linux",
+  "arch": "x86_64",
+  "cpu_count": 4
+ }
+}
