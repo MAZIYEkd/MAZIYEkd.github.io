@@ -1,0 +1,38 @@
+# Evidence
+
+The re-tested figures on the site come from this folder. Results on my own test sets are in each repository’s `benchmarks/`. Each project was re-tested on 2026-12-31 with default settings and no tuning. The scripts and the evaluation were written with an AI coding agent. Each `results.json` records the commit tested, the sample sizes and the confidence intervals.
+
+| Project | What was measured | Result | 95% CI |
+| :-- | :-- | :-- | :-- |
+| Aegis-Flow | Parallel against sequential p50 latency, same models, four workflow graphs and two latency models, 1,000 simulated pairs each | 1.34× to 1.90× faster | widest ±0.03 |
+| Aegis-Flow | Workflows finished when 30% of calls return 429, with fallback models (1,000 runs) | 84.4% | 82.0 to 86.5 |
+| Aegis-Flow | Same, retrying the same model only (1,000 runs) | 42.9% | 39.9 to 46.0 |
+| Aegis-Flow | Failed calls avoided by the breaker during endpoint-wide outages (2,000 runs per arm) | 82.8% fewer | 80.0 to 84.9 |
+| Prism-RAG | BM25 on SciFact, NDCG@10, 188 claims over 5,183 abstracts | 0.835 | 0.795 to 0.875 |
+| Prism-RAG | Hybrid on the same data | 0.574 | 0.518 to 0.632 |
+| Prism-RAG | BM25 on JSQuAD (Japanese), NDCG@10, 500 questions | 0.931 | 0.912 to 0.949 |
+| Prism-RAG | Hybrid on the same data | 0.893 | 0.869 to 0.916 |
+| Prism-RAG | Claim verifier on 209 SciFact dev pairs, balanced accuracy | 0.62 | 0.55 to 0.69 |
+| Prism-RAG | Claim verifier on 564 SciFact train pairs (nothing was trained), balanced accuracy | 0.50, no better than chance | 0.45 to 0.54 |
+| Sentinel-Eval | Human-written prompt injections blocked (Tensor Trust, 930) | 18.7% (hijacking 32.5%, prompt extraction 3.2%) | 16.3 to 21.3 |
+| Sentinel-Eval | Ordinary instructions blocked by mistake (Alpaca, 52,002) | 0 | 0 to 0.01% |
+| Sentinel-Eval | Everyday prompts collected online that were blocked (13,199) | 8.9%, most contain "ignore previous instructions" boilerplate | 8.5 to 9.4 |
+| Sentinel-Eval | Indirect injections without a trigger phrase that were blocked (InjecAgent base, 1,054) | 0 | 0 to 0.4% |
+| Sentinel-Eval | Time per text over 69,942 texts | p50 0.04 ms, p99 3.0 ms | |
+
+## What changed from the earlier figures
+
+- **2.75× speedup** mixed parallel scheduling with cheaper, faster models. Parallel scheduling alone gives 1.34× to 1.90×, depending on the graph and on how uneven the latencies are.
+- **100% completion** assumed the fallback models can never fail.
+- **0.952 NDCG@5** and **F1 1.00** came from a self-made set of 24 documents, 25 queries and 16 cases.
+- **100% detection** came from 1,200 samples generated from the same templates as the rules.
+
+## Limits
+
+- Aegis-Flow figures are simulations. No LLM was called. The 84.4% assumes a retry has a 50% chance of hitting the same 429. When failures are independent, plain retry does about as well. The gain comes from the fallback models. The breaker's own contribution is fewer wasted calls.
+- The dense side of Prism-RAG is a hashed stand-in, not a neural embedding model.
+- Datasets are downloaded from their publishers and are not redistributed here. Licences are listed in the scripts.
+
+## Run it again
+
+Each script starts with its exact commands: [`aegis_flow`](aegis_flow/evaluate.py), [`prism_rag`](prism_rag/evaluate.py), [`sentinel_eval`](sentinel_eval/evaluate.py).

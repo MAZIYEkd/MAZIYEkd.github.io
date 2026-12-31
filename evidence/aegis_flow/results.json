@@ -1,0 +1,3448 @@
+{
+ "simulation": true,
+ "notice": "All model calls, latencies and HTTP 429 errors are simulated. No LLM was called. Only the scheduler, retry, breaker and router code is real.",
+ "date": "2026-12-31",
+ "repo_commit": "37c6325e33a228b282cb271a34f287bfb3711255",
+ "repo_dirty": false,
+ "python": "3.13.18",
+ "runs_per_point": 1000,
+ "seeds": "100000..100999 (endpoint_outage: ..101999); same seeds for every arm",
+ "settings": {
+  "batch_sharing_breaker": 25,
+  "latency_scale": 0.22,
+  "breaker_threshold": 2,
+  "breaker_cooldown_s": 0.18,
+  "backoff_base_ms": 8,
+  "latency_of_a_429": "same as a successful call (repo benchmark behaviour; real 429s usually return faster)"
+ },
+ "definitions": {
+  "completion_rate": "Share of simulated workflows in which all 6 nodes returned an output (engine status SUCCEEDED). It says nothing about answer quality.",
+  "speedup": "p50 end-to-end latency with force_sequential=True divided by p50 with parallel waves; same pinned models, same seeds, no faults, router and breaker off.",
+  "rate": "Stationary probability that one model call returns HTTP 429.",
+  "persistence": "Chance that a 429 simply carries over to the node's next attempt on that model/provider; otherwise the attempt is redrawn. 0 = independent attempts, 1 = a retry can never help (the repo benchmark's assumption).",
+  "scope:all_tiers": "Every model tier, fallbacks included, fails at the stated rate, independently.",
+  "scope:shared_provider": "As all_tiers, but the two Gemini tiers share one fault draw, so falling back between them does not help.",
+  "scope:frontier_only": "Only Claude Sonnet and Gemini Pro can fail; the Flash and local fallbacks are perfect (the repo benchmark's assumption).",
+  "scope:endpoint_outage": "Endpoint-wide outages, the case breakers are designed for: in each 1 s window each tier is, with the stated probability, down for ALL callers; 25 workflows arrive over 2 s. Outcomes are correlated within a batch, so use ci95_cluster here, not ci95. Uses twice the runs.",
+  "failed_calls_per_run": "Mean number of simulated calls per workflow that ended in HTTP 429 (load wasted on a throttled endpoint).",
+  "arm:no_retry": "One attempt per node, same model.",
+  "arm:retry_same_model": "Up to 3 attempts per node on the same model, engine's exponential backoff (8 ms base), no breaker.",
+  "arm:fallback_no_breaker": "Up to 3 attempts, moving to another tier after a 429; breaker threshold set so high that it never opens (ablation).",
+  "arm:breaker_fallback": "Up to 3 attempts with fallback plus the 3-state breaker (threshold 2, cooldown 0.18 s, as in the repo benchmark), shared by 25 concurrent workflows.",
+  "arm:breaker_fallback_router": "breaker_fallback plus the semantic router choosing the first model.",
+  "ci95": "Wilson score interval, treating workflows as independent.",
+  "ci95_cluster": "Percentile bootstrap over batches of 25 workflows, which share a breaker and so are not strictly independent."
+ },
+ "speedup_parallelism_only": [
+  {
+   "dag": "benchmark_6node",
+   "latency_model": "uniform8",
+   "clock": "virtual",
+   "n_pairs": 1000,
+   "sequential_p50_ms": 188.85,
+   "parallel_p50_ms": 99.16,
+   "speedup_p50": 1.904,
+   "ci95_bootstrap": [
+    1.902,
+    1.908
+   ]
+  },
+  {
+   "dag": "benchmark_6node",
+   "latency_model": "lognormal",
+   "clock": "virtual",
+   "n_pairs": 1000,
+   "sequential_p50_ms": 184.87,
+   "parallel_p50_ms": 110.93,
+   "speedup_p50": 1.667,
+   "ci95_bootstrap": [
+    1.641,
+    1.691
+   ]
+  },
+  {
+   "dag": "deep-research-verify",
+   "latency_model": "uniform8",
+   "clock": "virtual",
+   "n_pairs": 1000,
+   "sequential_p50_ms": 219.19,
+   "parallel_p50_ms": 129.98,
+   "speedup_p50": 1.686,
+   "ci95_bootstrap": [
+    1.684,
+    1.689
+   ]
+  },
+  {
+   "dag": "deep-research-verify",
+   "latency_model": "lognormal",
+   "clock": "virtual",
+   "n_pairs": 1000,
+   "sequential_p50_ms": 214.25,
+   "parallel_p50_ms": 146.71,
+   "speedup_p50": 1.46,
+   "ci95_bootstrap": [
+    1.444,
+    1.478
+   ]
+  },
+  {
+   "dag": "pr-security-review",
+   "latency_model": "uniform8",
+   "clock": "virtual",
+   "n_pairs": 1000,
+   "sequential_p50_ms": 189.04,
+   "parallel_p50_ms": 129.32,
+   "speedup_p50": 1.462,
+   "ci95_bootstrap": [
+    1.46,
+    1.464
+   ]
+  },
+  {
+   "dag": "pr-security-review",
+   "latency_model": "lognormal",
+   "clock": "virtual",
+   "n_pairs": 1000,
+   "sequential_p50_ms": 183.79,
+   "parallel_p50_ms": 136.92,
+   "speedup_p50": 1.342,
+   "ci95_bootstrap": [
+    1.321,
+    1.357
+   ]
+  },
+  {
+   "dag": "incident-rca-triage",
+   "latency_model": "uniform8",
+   "clock": "virtual",
+   "n_pairs": 1000,
+   "sequential_p50_ms": 188.78,
+   "parallel_p50_ms": 129.29,
+   "speedup_p50": 1.46,
+   "ci95_bootstrap": [
+    1.458,
+    1.462
+   ]
+  },
+  {
+   "dag": "incident-rca-triage",
+   "latency_model": "lognormal",
+   "clock": "virtual",
+   "n_pairs": 1000,
+   "sequential_p50_ms": 185.46,
+   "parallel_p50_ms": 138.4,
+   "speedup_p50": 1.34,
+   "ci95_bootstrap": [
+    1.323,
+    1.358
+   ]
+  }
+ ],
+ "wall_clock_cross_check": {
+  "speedup": {
+   "dag": "benchmark_6node",
+   "latency_model": "uniform8",
+   "clock": "wall",
+   "n_pairs": 200,
+   "sequential_p50_ms": 192.24,
+   "parallel_p50_ms": 101.22,
+   "speedup_p50": 1.899,
+   "ci95_bootstrap": [
+    1.893,
+    1.904
+   ]
+  },
+  "completion_breaker_fallback_all_tiers_rate30_persistence50": {
+   "n": 500,
+   "completion_rate_pct": 84.0,
+   "ci95": [
+    80.53,
+    86.95
+   ]
+  }
+ },
+ "breaker_effect_on_failed_calls_endpoint_outage": [
+  {
+   "rate": 0.05,
+   "n_runs_per_arm": 2000,
+   "n_batches": 80,
+   "failed_calls_without_breaker": 535,
+   "failed_calls_with_breaker": 100,
+   "reduction_pct": 81.3,
+   "ci95_cluster": [
+    74.1,
+    85.1
+   ]
+  },
+  {
+   "rate": 0.15,
+   "n_runs_per_arm": 2000,
+   "n_batches": 80,
+   "failed_calls_without_breaker": 2252,
+   "failed_calls_with_breaker": 366,
+   "reduction_pct": 83.7,
+   "ci95_cluster": [
+    80.4,
+    86.1
+   ]
+  },
+  {
+   "rate": 0.3,
+   "n_runs_per_arm": 2000,
+   "n_batches": 80,
+   "failed_calls_without_breaker": 4390,
+   "failed_calls_with_breaker": 755,
+   "reduction_pct": 82.8,
+   "ci95_cluster": [
+    80.0,
+    84.9
+   ]
+  },
+  {
+   "rate": 0.5,
+   "n_runs_per_arm": 2000,
+   "n_batches": 80,
+   "failed_calls_without_breaker": 6258,
+   "failed_calls_with_breaker": 1227,
+   "reduction_pct": 80.4,
+   "ci95_cluster": [
+    77.8,
+    82.6
+   ]
+  }
+ ],
+ "completion": [
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.05,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 727,
+   "completion_rate_pct": 72.7,
+   "ci95": [
+    69.86,
+    75.37
+   ],
+   "ci95_cluster": [
+    69.1,
+    76.0
+   ],
+   "failed_calls_per_run": 0.285,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.05,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.323,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.05,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 999,
+   "completion_rate_pct": 99.9,
+   "ci95": [
+    99.44,
+    99.98
+   ],
+   "ci95_cluster": [
+    99.7,
+    100.0
+   ],
+   "failed_calls_per_run": 0.325,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.05,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 999,
+   "completion_rate_pct": 99.9,
+   "ci95": [
+    99.44,
+    99.98
+   ],
+   "ci95_cluster": [
+    99.7,
+    100.0
+   ],
+   "failed_calls_per_run": 0.325,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.05,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 999,
+   "completion_rate_pct": 99.9,
+   "ci95": [
+    99.44,
+    99.98
+   ],
+   "ci95_cluster": [
+    99.7,
+    100.0
+   ],
+   "failed_calls_per_run": 0.322,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.15,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 362,
+   "completion_rate_pct": 36.2,
+   "ci95": [
+    33.28,
+    39.23
+   ],
+   "ci95_cluster": [
+    33.0,
+    39.2
+   ],
+   "failed_calls_per_run": 0.733,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.15,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 985,
+   "completion_rate_pct": 98.5,
+   "ci95": [
+    97.54,
+    99.09
+   ],
+   "ci95_cluster": [
+    97.7,
+    99.2
+   ],
+   "failed_calls_per_run": 1.048,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.15,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 984,
+   "completion_rate_pct": 98.4,
+   "ci95": [
+    97.42,
+    99.01
+   ],
+   "ci95_cluster": [
+    97.6,
+    99.2
+   ],
+   "failed_calls_per_run": 1.06,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.15,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 983,
+   "completion_rate_pct": 98.3,
+   "ci95": [
+    97.29,
+    98.94
+   ],
+   "ci95_cluster": [
+    97.5,
+    99.1
+   ],
+   "failed_calls_per_run": 1.06,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.15,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 979,
+   "completion_rate_pct": 97.9,
+   "ci95": [
+    96.81,
+    98.62
+   ],
+   "ci95_cluster": [
+    96.7,
+    98.9
+   ],
+   "failed_calls_per_run": 1.05,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.3,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 107,
+   "completion_rate_pct": 10.7,
+   "ci95": [
+    8.93,
+    12.77
+   ],
+   "ci95_cluster": [
+    9.0,
+    12.5
+   ],
+   "failed_calls_per_run": 1.188,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.3,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 841,
+   "completion_rate_pct": 84.1,
+   "ci95": [
+    81.7,
+    86.24
+   ],
+   "ci95_cluster": [
+    81.4,
+    86.7
+   ],
+   "failed_calls_per_run": 2.475,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.3,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 856,
+   "completion_rate_pct": 85.6,
+   "ci95": [
+    83.29,
+    87.64
+   ],
+   "ci95_cluster": [
+    83.3,
+    87.6
+   ],
+   "failed_calls_per_run": 2.417,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.3,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 859,
+   "completion_rate_pct": 85.9,
+   "ci95": [
+    83.61,
+    87.92
+   ],
+   "ci95_cluster": [
+    83.3,
+    88.2
+   ],
+   "failed_calls_per_run": 2.387,
+   "runs_failed_with_all_circuits_open": 9,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.3,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 839,
+   "completion_rate_pct": 83.9,
+   "ci95": [
+    81.49,
+    86.05
+   ],
+   "ci95_cluster": [
+    81.3,
+    86.3
+   ],
+   "failed_calls_per_run": 2.393,
+   "runs_failed_with_all_circuits_open": 13,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.5,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 17,
+   "completion_rate_pct": 1.7,
+   "ci95": [
+    1.06,
+    2.71
+   ],
+   "ci95_cluster": [
+    1.0,
+    2.5
+   ],
+   "failed_calls_per_run": 1.5,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.5,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 460,
+   "completion_rate_pct": 46.0,
+   "ci95": [
+    42.93,
+    49.1
+   ],
+   "ci95_cluster": [
+    42.7,
+    49.1
+   ],
+   "failed_calls_per_run": 4.523,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.5,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 431,
+   "completion_rate_pct": 43.1,
+   "ci95": [
+    40.06,
+    46.19
+   ],
+   "ci95_cluster": [
+    40.3,
+    46.0
+   ],
+   "failed_calls_per_run": 4.396,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.5,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 397,
+   "completion_rate_pct": 39.7,
+   "ci95": [
+    36.71,
+    42.77
+   ],
+   "ci95_cluster": [
+    36.9,
+    42.6
+   ],
+   "failed_calls_per_run": 4.289,
+   "runs_failed_with_all_circuits_open": 104,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.0,
+   "rate": 0.5,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 416,
+   "completion_rate_pct": 41.6,
+   "ci95": [
+    38.58,
+    44.68
+   ],
+   "ci95_cluster": [
+    38.7,
+    44.3
+   ],
+   "failed_calls_per_run": 4.271,
+   "runs_failed_with_all_circuits_open": 110,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.05,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 727,
+   "completion_rate_pct": 72.7,
+   "ci95": [
+    69.86,
+    75.37
+   ],
+   "ci95_cluster": [
+    69.1,
+    76.0
+   ],
+   "failed_calls_per_run": 0.285,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.05,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 925,
+   "completion_rate_pct": 92.5,
+   "ci95": [
+    90.7,
+    93.97
+   ],
+   "ci95_cluster": [
+    90.6,
+    94.2
+   ],
+   "failed_calls_per_run": 0.533,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.05,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 999,
+   "completion_rate_pct": 99.9,
+   "ci95": [
+    99.44,
+    99.98
+   ],
+   "ci95_cluster": [
+    99.7,
+    100.0
+   ],
+   "failed_calls_per_run": 0.329,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.05,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 999,
+   "completion_rate_pct": 99.9,
+   "ci95": [
+    99.44,
+    99.98
+   ],
+   "ci95_cluster": [
+    99.7,
+    100.0
+   ],
+   "failed_calls_per_run": 0.33,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.05,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.322,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.15,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 362,
+   "completion_rate_pct": 36.2,
+   "ci95": [
+    33.28,
+    39.23
+   ],
+   "ci95_cluster": [
+    33.0,
+    39.2
+   ],
+   "failed_calls_per_run": 0.733,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.15,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 757,
+   "completion_rate_pct": 75.7,
+   "ci95": [
+    72.95,
+    78.26
+   ],
+   "ci95_cluster": [
+    72.6,
+    78.4
+   ],
+   "failed_calls_per_run": 1.582,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.15,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 981,
+   "completion_rate_pct": 98.1,
+   "ci95": [
+    97.05,
+    98.78
+   ],
+   "ci95_cluster": [
+    97.3,
+    98.9
+   ],
+   "failed_calls_per_run": 1.087,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.15,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 980,
+   "completion_rate_pct": 98.0,
+   "ci95": [
+    96.93,
+    98.7
+   ],
+   "ci95_cluster": [
+    97.1,
+    98.9
+   ],
+   "failed_calls_per_run": 1.085,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.15,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 976,
+   "completion_rate_pct": 97.6,
+   "ci95": [
+    96.45,
+    98.38
+   ],
+   "ci95_cluster": [
+    96.6,
+    98.5
+   ],
+   "failed_calls_per_run": 1.051,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.3,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 107,
+   "completion_rate_pct": 10.7,
+   "ci95": [
+    8.93,
+    12.77
+   ],
+   "ci95_cluster": [
+    9.0,
+    12.5
+   ],
+   "failed_calls_per_run": 1.188,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.3,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 429,
+   "completion_rate_pct": 42.9,
+   "ci95": [
+    39.87,
+    45.99
+   ],
+   "ci95_cluster": [
+    39.6,
+    46.3
+   ],
+   "failed_calls_per_run": 3.231,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.3,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 845,
+   "completion_rate_pct": 84.5,
+   "ci95": [
+    82.13,
+    86.61
+   ],
+   "ci95_cluster": [
+    82.4,
+    86.7
+   ],
+   "failed_calls_per_run": 2.455,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.3,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 844,
+   "completion_rate_pct": 84.4,
+   "ci95": [
+    82.02,
+    86.52
+   ],
+   "ci95_cluster": [
+    82.5,
+    86.4
+   ],
+   "failed_calls_per_run": 2.446,
+   "runs_failed_with_all_circuits_open": 2,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.3,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 820,
+   "completion_rate_pct": 82.0,
+   "ci95": [
+    79.5,
+    84.26
+   ],
+   "ci95_cluster": [
+    79.9,
+    84.0
+   ],
+   "failed_calls_per_run": 2.441,
+   "runs_failed_with_all_circuits_open": 2,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.5,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 17,
+   "completion_rate_pct": 1.7,
+   "ci95": [
+    1.06,
+    2.71
+   ],
+   "ci95_cluster": [
+    1.0,
+    2.5
+   ],
+   "failed_calls_per_run": 1.5,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.5,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 126,
+   "completion_rate_pct": 12.6,
+   "ci95": [
+    10.69,
+    14.8
+   ],
+   "ci95_cluster": [
+    10.3,
+    15.0
+   ],
+   "failed_calls_per_run": 4.819,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.5,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 429,
+   "completion_rate_pct": 42.9,
+   "ci95": [
+    39.87,
+    45.99
+   ],
+   "ci95_cluster": [
+    39.8,
+    45.7
+   ],
+   "failed_calls_per_run": 4.477,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.5,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 380,
+   "completion_rate_pct": 38.0,
+   "ci95": [
+    35.04,
+    41.05
+   ],
+   "ci95_cluster": [
+    34.0,
+    41.9
+   ],
+   "failed_calls_per_run": 4.339,
+   "runs_failed_with_all_circuits_open": 132,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 0.5,
+   "rate": 0.5,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 391,
+   "completion_rate_pct": 39.1,
+   "ci95": [
+    36.12,
+    42.16
+   ],
+   "ci95_cluster": [
+    34.5,
+    42.9
+   ],
+   "failed_calls_per_run": 4.26,
+   "runs_failed_with_all_circuits_open": 102,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 727,
+   "completion_rate_pct": 72.7,
+   "ci95": [
+    69.86,
+    75.37
+   ],
+   "ci95_cluster": [
+    69.1,
+    76.0
+   ],
+   "failed_calls_per_run": 0.285,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 727,
+   "completion_rate_pct": 72.7,
+   "ci95": [
+    69.86,
+    75.37
+   ],
+   "ci95_cluster": [
+    69.1,
+    76.0
+   ],
+   "failed_calls_per_run": 0.855,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.335,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.336,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 999,
+   "completion_rate_pct": 99.9,
+   "ci95": [
+    99.44,
+    99.98
+   ],
+   "ci95_cluster": [
+    99.7,
+    100.0
+   ],
+   "failed_calls_per_run": 0.326,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 362,
+   "completion_rate_pct": 36.2,
+   "ci95": [
+    33.28,
+    39.23
+   ],
+   "ci95_cluster": [
+    33.0,
+    39.2
+   ],
+   "failed_calls_per_run": 0.733,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 362,
+   "completion_rate_pct": 36.2,
+   "ci95": [
+    33.28,
+    39.23
+   ],
+   "ci95_cluster": [
+    33.0,
+    39.2
+   ],
+   "failed_calls_per_run": 2.199,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 976,
+   "completion_rate_pct": 97.6,
+   "ci95": [
+    96.45,
+    98.38
+   ],
+   "ci95_cluster": [
+    96.6,
+    98.5
+   ],
+   "failed_calls_per_run": 1.087,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 973,
+   "completion_rate_pct": 97.3,
+   "ci95": [
+    96.1,
+    98.14
+   ],
+   "ci95_cluster": [
+    96.2,
+    98.4
+   ],
+   "failed_calls_per_run": 1.091,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 980,
+   "completion_rate_pct": 98.0,
+   "ci95": [
+    96.93,
+    98.7
+   ],
+   "ci95_cluster": [
+    97.1,
+    98.8
+   ],
+   "failed_calls_per_run": 1.052,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 107,
+   "completion_rate_pct": 10.7,
+   "ci95": [
+    8.93,
+    12.77
+   ],
+   "ci95_cluster": [
+    9.0,
+    12.5
+   ],
+   "failed_calls_per_run": 1.188,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 107,
+   "completion_rate_pct": 10.7,
+   "ci95": [
+    8.93,
+    12.77
+   ],
+   "ci95_cluster": [
+    9.0,
+    12.5
+   ],
+   "failed_calls_per_run": 3.564,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 848,
+   "completion_rate_pct": 84.8,
+   "ci95": [
+    82.44,
+    86.89
+   ],
+   "ci95_cluster": [
+    82.3,
+    87.0
+   ],
+   "failed_calls_per_run": 2.483,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 834,
+   "completion_rate_pct": 83.4,
+   "ci95": [
+    80.97,
+    85.58
+   ],
+   "ci95_cluster": [
+    81.2,
+    85.6
+   ],
+   "failed_calls_per_run": 2.485,
+   "runs_failed_with_all_circuits_open": 7,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 834,
+   "completion_rate_pct": 83.4,
+   "ci95": [
+    80.97,
+    85.58
+   ],
+   "ci95_cluster": [
+    80.8,
+    85.7
+   ],
+   "failed_calls_per_run": 2.461,
+   "runs_failed_with_all_circuits_open": 4,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 17,
+   "completion_rate_pct": 1.7,
+   "ci95": [
+    1.06,
+    2.71
+   ],
+   "ci95_cluster": [
+    1.0,
+    2.5
+   ],
+   "failed_calls_per_run": 1.5,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 17,
+   "completion_rate_pct": 1.7,
+   "ci95": [
+    1.06,
+    2.71
+   ],
+   "ci95_cluster": [
+    1.0,
+    2.5
+   ],
+   "failed_calls_per_run": 4.5,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 414,
+   "completion_rate_pct": 41.4,
+   "ci95": [
+    38.39,
+    44.48
+   ],
+   "ci95_cluster": [
+    38.3,
+    44.1
+   ],
+   "failed_calls_per_run": 4.46,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 346,
+   "completion_rate_pct": 34.6,
+   "ci95": [
+    31.72,
+    37.6
+   ],
+   "ci95_cluster": [
+    30.7,
+    38.7
+   ],
+   "failed_calls_per_run": 4.362,
+   "runs_failed_with_all_circuits_open": 139,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "all_tiers",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 388,
+   "completion_rate_pct": 38.8,
+   "ci95": [
+    35.83,
+    41.86
+   ],
+   "ci95_cluster": [
+    34.9,
+    42.5
+   ],
+   "failed_calls_per_run": 4.191,
+   "runs_failed_with_all_circuits_open": 125,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.05,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 730,
+   "completion_rate_pct": 73.0,
+   "ci95": [
+    70.16,
+    75.66
+   ],
+   "ci95_cluster": [
+    69.9,
+    76.0
+   ],
+   "failed_calls_per_run": 0.284,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.05,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.314,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.05,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.316,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.05,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.316,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.05,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.308,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.15,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 376,
+   "completion_rate_pct": 37.6,
+   "ci95": [
+    34.65,
+    40.64
+   ],
+   "ci95_cluster": [
+    34.6,
+    40.7
+   ],
+   "failed_calls_per_run": 0.729,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.15,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 984,
+   "completion_rate_pct": 98.4,
+   "ci95": [
+    97.42,
+    99.01
+   ],
+   "ci95_cluster": [
+    97.6,
+    99.1
+   ],
+   "failed_calls_per_run": 1.042,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.15,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 988,
+   "completion_rate_pct": 98.8,
+   "ci95": [
+    97.91,
+    99.31
+   ],
+   "ci95_cluster": [
+    98.1,
+    99.4
+   ],
+   "failed_calls_per_run": 1.036,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.15,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 988,
+   "completion_rate_pct": 98.8,
+   "ci95": [
+    97.91,
+    99.31
+   ],
+   "ci95_cluster": [
+    98.1,
+    99.4
+   ],
+   "failed_calls_per_run": 1.035,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.15,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 982,
+   "completion_rate_pct": 98.2,
+   "ci95": [
+    97.17,
+    98.86
+   ],
+   "ci95_cluster": [
+    97.5,
+    98.9
+   ],
+   "failed_calls_per_run": 1.011,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.3,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 122,
+   "completion_rate_pct": 12.2,
+   "ci95": [
+    10.31,
+    14.37
+   ],
+   "ci95_cluster": [
+    10.0,
+    14.6
+   ],
+   "failed_calls_per_run": 1.202,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.3,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 856,
+   "completion_rate_pct": 85.6,
+   "ci95": [
+    83.29,
+    87.64
+   ],
+   "ci95_cluster": [
+    83.4,
+    87.8
+   ],
+   "failed_calls_per_run": 2.411,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.3,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 845,
+   "completion_rate_pct": 84.5,
+   "ci95": [
+    82.13,
+    86.61
+   ],
+   "ci95_cluster": [
+    82.4,
+    86.4
+   ],
+   "failed_calls_per_run": 2.376,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.3,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 820,
+   "completion_rate_pct": 82.0,
+   "ci95": [
+    79.5,
+    84.26
+   ],
+   "ci95_cluster": [
+    79.5,
+    84.5
+   ],
+   "failed_calls_per_run": 2.386,
+   "runs_failed_with_all_circuits_open": 7,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.3,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 855,
+   "completion_rate_pct": 85.5,
+   "ci95": [
+    83.18,
+    87.55
+   ],
+   "ci95_cluster": [
+    82.9,
+    88.0
+   ],
+   "failed_calls_per_run": 2.355,
+   "runs_failed_with_all_circuits_open": 7,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.5,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 19,
+   "completion_rate_pct": 1.9,
+   "ci95": [
+    1.22,
+    2.95
+   ],
+   "ci95_cluster": [
+    1.1,
+    2.8
+   ],
+   "failed_calls_per_run": 1.524,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.5,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 446,
+   "completion_rate_pct": 44.6,
+   "ci95": [
+    41.55,
+    47.7
+   ],
+   "ci95_cluster": [
+    41.7,
+    47.4
+   ],
+   "failed_calls_per_run": 4.417,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.5,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 457,
+   "completion_rate_pct": 45.7,
+   "ci95": [
+    42.63,
+    48.8
+   ],
+   "ci95_cluster": [
+    42.4,
+    48.8
+   ],
+   "failed_calls_per_run": 4.386,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.5,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 390,
+   "completion_rate_pct": 39.0,
+   "ci95": [
+    36.02,
+    42.06
+   ],
+   "ci95_cluster": [
+    34.8,
+    43.2
+   ],
+   "failed_calls_per_run": 4.26,
+   "runs_failed_with_all_circuits_open": 121,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.0,
+   "rate": 0.5,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 387,
+   "completion_rate_pct": 38.7,
+   "ci95": [
+    35.73,
+    41.76
+   ],
+   "ci95_cluster": [
+    34.2,
+    43.0
+   ],
+   "failed_calls_per_run": 4.275,
+   "runs_failed_with_all_circuits_open": 118,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.05,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 730,
+   "completion_rate_pct": 73.0,
+   "ci95": [
+    70.16,
+    75.66
+   ],
+   "ci95_cluster": [
+    69.9,
+    76.0
+   ],
+   "failed_calls_per_run": 0.284,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.05,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 921,
+   "completion_rate_pct": 92.1,
+   "ci95": [
+    90.26,
+    93.62
+   ],
+   "ci95_cluster": [
+    90.5,
+    93.7
+   ],
+   "failed_calls_per_run": 0.525,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.05,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 991,
+   "completion_rate_pct": 99.1,
+   "ci95": [
+    98.3,
+    99.53
+   ],
+   "ci95_cluster": [
+    98.4,
+    99.7
+   ],
+   "failed_calls_per_run": 0.434,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.05,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 991,
+   "completion_rate_pct": 99.1,
+   "ci95": [
+    98.3,
+    99.53
+   ],
+   "ci95_cluster": [
+    98.4,
+    99.7
+   ],
+   "failed_calls_per_run": 0.421,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.05,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 995,
+   "completion_rate_pct": 99.5,
+   "ci95": [
+    98.83,
+    99.79
+   ],
+   "ci95_cluster": [
+    99.0,
+    99.9
+   ],
+   "failed_calls_per_run": 0.356,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.15,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 376,
+   "completion_rate_pct": 37.6,
+   "ci95": [
+    34.65,
+    40.64
+   ],
+   "ci95_cluster": [
+    34.6,
+    40.7
+   ],
+   "failed_calls_per_run": 0.729,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.15,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 749,
+   "completion_rate_pct": 74.9,
+   "ci95": [
+    72.12,
+    77.49
+   ],
+   "ci95_cluster": [
+    71.8,
+    77.6
+   ],
+   "failed_calls_per_run": 1.586,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.15,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 929,
+   "completion_rate_pct": 92.9,
+   "ci95": [
+    91.14,
+    94.33
+   ],
+   "ci95_cluster": [
+    91.2,
+    94.5
+   ],
+   "failed_calls_per_run": 1.4,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.15,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 947,
+   "completion_rate_pct": 94.7,
+   "ci95": [
+    93.13,
+    95.93
+   ],
+   "ci95_cluster": [
+    93.1,
+    96.2
+   ],
+   "failed_calls_per_run": 1.307,
+   "runs_failed_with_all_circuits_open": 1,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.15,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 934,
+   "completion_rate_pct": 93.4,
+   "ci95": [
+    91.69,
+    94.78
+   ],
+   "ci95_cluster": [
+    92.1,
+    94.7
+   ],
+   "failed_calls_per_run": 1.157,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.3,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 122,
+   "completion_rate_pct": 12.2,
+   "ci95": [
+    10.31,
+    14.37
+   ],
+   "ci95_cluster": [
+    10.0,
+    14.6
+   ],
+   "failed_calls_per_run": 1.202,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.3,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 470,
+   "completion_rate_pct": 47.0,
+   "ci95": [
+    43.92,
+    50.1
+   ],
+   "ci95_cluster": [
+    43.6,
+    50.3
+   ],
+   "failed_calls_per_run": 3.108,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.3,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 695,
+   "completion_rate_pct": 69.5,
+   "ci95": [
+    66.58,
+    72.27
+   ],
+   "ci95_cluster": [
+    66.7,
+    72.2
+   ],
+   "failed_calls_per_run": 2.972,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.3,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 754,
+   "completion_rate_pct": 75.4,
+   "ci95": [
+    72.64,
+    77.97
+   ],
+   "ci95_cluster": [
+    72.6,
+    78.2
+   ],
+   "failed_calls_per_run": 2.676,
+   "runs_failed_with_all_circuits_open": 36,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.3,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 748,
+   "completion_rate_pct": 74.8,
+   "ci95": [
+    72.02,
+    77.39
+   ],
+   "ci95_cluster": [
+    71.8,
+    78.0
+   ],
+   "failed_calls_per_run": 2.596,
+   "runs_failed_with_all_circuits_open": 22,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.5,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 19,
+   "completion_rate_pct": 1.9,
+   "ci95": [
+    1.22,
+    2.95
+   ],
+   "ci95_cluster": [
+    1.1,
+    2.8
+   ],
+   "failed_calls_per_run": 1.524,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.5,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 140,
+   "completion_rate_pct": 14.0,
+   "ci95": [
+    11.99,
+    16.29
+   ],
+   "ci95_cluster": [
+    11.6,
+    16.3
+   ],
+   "failed_calls_per_run": 4.768,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.5,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 300,
+   "completion_rate_pct": 30.0,
+   "ci95": [
+    27.24,
+    32.91
+   ],
+   "ci95_cluster": [
+    27.1,
+    32.7
+   ],
+   "failed_calls_per_run": 4.897,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.5,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 294,
+   "completion_rate_pct": 29.4,
+   "ci95": [
+    26.66,
+    32.3
+   ],
+   "ci95_cluster": [
+    26.2,
+    32.8
+   ],
+   "failed_calls_per_run": 4.293,
+   "runs_failed_with_all_circuits_open": 186,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 0.5,
+   "rate": 0.5,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 276,
+   "completion_rate_pct": 27.6,
+   "ci95": [
+    24.92,
+    30.45
+   ],
+   "ci95_cluster": [
+    24.0,
+    31.4
+   ],
+   "failed_calls_per_run": 4.33,
+   "runs_failed_with_all_circuits_open": 214,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 730,
+   "completion_rate_pct": 73.0,
+   "ci95": [
+    70.16,
+    75.66
+   ],
+   "ci95_cluster": [
+    69.9,
+    76.0
+   ],
+   "failed_calls_per_run": 0.284,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 730,
+   "completion_rate_pct": 73.0,
+   "ci95": [
+    70.16,
+    75.66
+   ],
+   "ci95_cluster": [
+    69.9,
+    76.0
+   ],
+   "failed_calls_per_run": 0.852,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 984,
+   "completion_rate_pct": 98.4,
+   "ci95": [
+    97.42,
+    99.01
+   ],
+   "ci95_cluster": [
+    97.7,
+    99.0
+   ],
+   "failed_calls_per_run": 0.559,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 987,
+   "completion_rate_pct": 98.7,
+   "ci95": [
+    97.79,
+    99.24
+   ],
+   "ci95_cluster": [
+    98.0,
+    99.3
+   ],
+   "failed_calls_per_run": 0.486,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 990,
+   "completion_rate_pct": 99.0,
+   "ci95": [
+    98.17,
+    99.46
+   ],
+   "ci95_cluster": [
+    98.4,
+    99.5
+   ],
+   "failed_calls_per_run": 0.385,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 376,
+   "completion_rate_pct": 37.6,
+   "ci95": [
+    34.65,
+    40.64
+   ],
+   "ci95_cluster": [
+    34.6,
+    40.7
+   ],
+   "failed_calls_per_run": 0.729,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 376,
+   "completion_rate_pct": 37.6,
+   "ci95": [
+    34.65,
+    40.64
+   ],
+   "ci95_cluster": [
+    34.6,
+    40.7
+   ],
+   "failed_calls_per_run": 2.187,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 870,
+   "completion_rate_pct": 87.0,
+   "ci95": [
+    84.77,
+    88.94
+   ],
+   "ci95_cluster": [
+    85.0,
+    88.9
+   ],
+   "failed_calls_per_run": 1.758,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 944,
+   "completion_rate_pct": 94.4,
+   "ci95": [
+    92.8,
+    95.66
+   ],
+   "ci95_cluster": [
+    92.8,
+    95.8
+   ],
+   "failed_calls_per_run": 1.293,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 890,
+   "completion_rate_pct": 89.0,
+   "ci95": [
+    86.91,
+    90.79
+   ],
+   "ci95_cluster": [
+    87.4,
+    90.5
+   ],
+   "failed_calls_per_run": 1.186,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 122,
+   "completion_rate_pct": 12.2,
+   "ci95": [
+    10.31,
+    14.37
+   ],
+   "ci95_cluster": [
+    10.0,
+    14.6
+   ],
+   "failed_calls_per_run": 1.202,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 122,
+   "completion_rate_pct": 12.2,
+   "ci95": [
+    10.31,
+    14.37
+   ],
+   "ci95_cluster": [
+    10.0,
+    14.6
+   ],
+   "failed_calls_per_run": 3.606,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 553,
+   "completion_rate_pct": 55.3,
+   "ci95": [
+    52.2,
+    58.36
+   ],
+   "ci95_cluster": [
+    52.1,
+    58.1
+   ],
+   "failed_calls_per_run": 3.515,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 754,
+   "completion_rate_pct": 75.4,
+   "ci95": [
+    72.64,
+    77.97
+   ],
+   "ci95_cluster": [
+    72.6,
+    77.8
+   ],
+   "failed_calls_per_run": 2.567,
+   "runs_failed_with_all_circuits_open": 31,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 645,
+   "completion_rate_pct": 64.5,
+   "ci95": [
+    61.48,
+    67.41
+   ],
+   "ci95_cluster": [
+    61.5,
+    67.5
+   ],
+   "failed_calls_per_run": 2.619,
+   "runs_failed_with_all_circuits_open": 34,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 19,
+   "completion_rate_pct": 1.9,
+   "ci95": [
+    1.22,
+    2.95
+   ],
+   "ci95_cluster": [
+    1.1,
+    2.8
+   ],
+   "failed_calls_per_run": 1.524,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 19,
+   "completion_rate_pct": 1.9,
+   "ci95": [
+    1.22,
+    2.95
+   ],
+   "ci95_cluster": [
+    1.1,
+    2.8
+   ],
+   "failed_calls_per_run": 4.572,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 171,
+   "completion_rate_pct": 17.1,
+   "ci95": [
+    14.89,
+    19.56
+   ],
+   "ci95_cluster": [
+    15.0,
+    19.2
+   ],
+   "failed_calls_per_run": 5.26,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 280,
+   "completion_rate_pct": 28.0,
+   "ci95": [
+    25.31,
+    30.86
+   ],
+   "ci95_cluster": [
+    24.6,
+    31.5
+   ],
+   "failed_calls_per_run": 4.063,
+   "runs_failed_with_all_circuits_open": 194,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "shared_provider",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 190,
+   "completion_rate_pct": 19.0,
+   "ci95": [
+    16.69,
+    21.55
+   ],
+   "ci95_cluster": [
+    16.2,
+    21.9
+   ],
+   "failed_calls_per_run": 4.158,
+   "runs_failed_with_all_circuits_open": 204,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 727,
+   "completion_rate_pct": 72.7,
+   "ci95": [
+    69.86,
+    75.37
+   ],
+   "ci95_cluster": [
+    69.1,
+    76.0
+   ],
+   "failed_calls_per_run": 0.285,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 727,
+   "completion_rate_pct": 72.7,
+   "ci95": [
+    69.86,
+    75.37
+   ],
+   "ci95_cluster": [
+    69.1,
+    76.0
+   ],
+   "failed_calls_per_run": 0.855,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.315,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.315,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.05,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.109,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 362,
+   "completion_rate_pct": 36.2,
+   "ci95": [
+    33.28,
+    39.23
+   ],
+   "ci95_cluster": [
+    33.0,
+    39.2
+   ],
+   "failed_calls_per_run": 0.733,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 362,
+   "completion_rate_pct": 36.2,
+   "ci95": [
+    33.28,
+    39.23
+   ],
+   "ci95_cluster": [
+    33.0,
+    39.2
+   ],
+   "failed_calls_per_run": 2.199,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.942,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.937,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.15,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.296,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 107,
+   "completion_rate_pct": 10.7,
+   "ci95": [
+    8.93,
+    12.77
+   ],
+   "ci95_cluster": [
+    9.0,
+    12.5
+   ],
+   "failed_calls_per_run": 1.188,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 107,
+   "completion_rate_pct": 10.7,
+   "ci95": [
+    8.93,
+    12.77
+   ],
+   "ci95_cluster": [
+    9.0,
+    12.5
+   ],
+   "failed_calls_per_run": 3.564,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 1.949,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 1.883,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.3,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.61,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "no_retry",
+   "n": 1000,
+   "completed": 17,
+   "completion_rate_pct": 1.7,
+   "ci95": [
+    1.06,
+    2.71
+   ],
+   "ci95_cluster": [
+    1.0,
+    2.5
+   ],
+   "failed_calls_per_run": 1.5,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "retry_same_model",
+   "n": 1000,
+   "completed": 17,
+   "completion_rate_pct": 1.7,
+   "ci95": [
+    1.06,
+    2.71
+   ],
+   "ci95_cluster": [
+    1.0,
+    2.5
+   ],
+   "failed_calls_per_run": 4.5,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "fallback_no_breaker",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 3.339,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "breaker_fallback",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 2.925,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "frontier_only",
+   "persistence": 1.0,
+   "rate": 0.5,
+   "arm": "breaker_fallback_router",
+   "n": 1000,
+   "completed": 1000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.62,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 1.032,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.05,
+   "arm": "no_retry",
+   "n": 2000,
+   "completed": 1827,
+   "completion_rate_pct": 91.35,
+   "ci95": [
+    90.04,
+    92.5
+   ],
+   "ci95_cluster": [
+    87.15,
+    95.2
+   ],
+   "failed_calls_per_run": 0.089,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.05,
+   "arm": "retry_same_model",
+   "n": 2000,
+   "completed": 1835,
+   "completion_rate_pct": 91.75,
+   "ci95": [
+    90.46,
+    92.88
+   ],
+   "ci95_cluster": [
+    87.65,
+    95.35
+   ],
+   "failed_calls_per_run": 0.264,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.05,
+   "arm": "fallback_no_breaker",
+   "n": 2000,
+   "completed": 1992,
+   "completion_rate_pct": 99.6,
+   "ci95": [
+    99.21,
+    99.8
+   ],
+   "ci95_cluster": [
+    98.8,
+    100.0
+   ],
+   "failed_calls_per_run": 0.268,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.05,
+   "arm": "breaker_fallback",
+   "n": 2000,
+   "completed": 1997,
+   "completion_rate_pct": 99.85,
+   "ci95": [
+    99.56,
+    99.95
+   ],
+   "ci95_cluster": [
+    99.55,
+    100.0
+   ],
+   "failed_calls_per_run": 0.05,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.05,
+   "arm": "breaker_fallback_router",
+   "n": 2000,
+   "completed": 2000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.81,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.035,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.15,
+   "arm": "no_retry",
+   "n": 2000,
+   "completed": 1386,
+   "completion_rate_pct": 69.3,
+   "ci95": [
+    67.24,
+    71.28
+   ],
+   "ci95_cluster": [
+    62.1,
+    75.65
+   ],
+   "failed_calls_per_run": 0.321,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.15,
+   "arm": "retry_same_model",
+   "n": 2000,
+   "completed": 1419,
+   "completion_rate_pct": 70.95,
+   "ci95": [
+    68.92,
+    72.9
+   ],
+   "ci95_cluster": [
+    64.1,
+    77.15
+   ],
+   "failed_calls_per_run": 0.941,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.15,
+   "arm": "fallback_no_breaker",
+   "n": 2000,
+   "completed": 1973,
+   "completion_rate_pct": 98.65,
+   "ci95": [
+    98.04,
+    99.07
+   ],
+   "ci95_cluster": [
+    96.65,
+    99.85
+   ],
+   "failed_calls_per_run": 1.126,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.15,
+   "arm": "breaker_fallback",
+   "n": 2000,
+   "completed": 1992,
+   "completion_rate_pct": 99.6,
+   "ci95": [
+    99.21,
+    99.8
+   ],
+   "ci95_cluster": [
+    99.1,
+    99.9
+   ],
+   "failed_calls_per_run": 0.183,
+   "runs_failed_with_all_circuits_open": 1,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.15,
+   "arm": "breaker_fallback_router",
+   "n": 2000,
+   "completed": 2000,
+   "completion_rate_pct": 100.0,
+   "ci95": [
+    99.81,
+    100
+   ],
+   "ci95_cluster": [
+    100.0,
+    100.0
+   ],
+   "failed_calls_per_run": 0.12,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.3,
+   "arm": "no_retry",
+   "n": 2000,
+   "completed": 938,
+   "completion_rate_pct": 46.9,
+   "ci95": [
+    44.72,
+    49.09
+   ],
+   "ci95_cluster": [
+    39.15,
+    54.65
+   ],
+   "failed_calls_per_run": 0.549,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.3,
+   "arm": "retry_same_model",
+   "n": 2000,
+   "completed": 991,
+   "completion_rate_pct": 49.55,
+   "ci95": [
+    47.36,
+    51.74
+   ],
+   "ci95_cluster": [
+    42.1,
+    56.85
+   ],
+   "failed_calls_per_run": 1.617,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.3,
+   "arm": "fallback_no_breaker",
+   "n": 2000,
+   "completed": 1922,
+   "completion_rate_pct": 96.1,
+   "ci95": [
+    95.16,
+    96.86
+   ],
+   "ci95_cluster": [
+    93.1,
+    98.55
+   ],
+   "failed_calls_per_run": 2.195,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.3,
+   "arm": "breaker_fallback",
+   "n": 2000,
+   "completed": 1940,
+   "completion_rate_pct": 97.0,
+   "ci95": [
+    96.16,
+    97.66
+   ],
+   "ci95_cluster": [
+    94.3,
+    98.9
+   ],
+   "failed_calls_per_run": 0.378,
+   "runs_failed_with_all_circuits_open": 36,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.3,
+   "arm": "breaker_fallback_router",
+   "n": 2000,
+   "completed": 1943,
+   "completion_rate_pct": 97.15,
+   "ci95": [
+    96.33,
+    97.79
+   ],
+   "ci95_cluster": [
+    94.65,
+    99.0
+   ],
+   "failed_calls_per_run": 0.288,
+   "runs_failed_with_all_circuits_open": 31,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.5,
+   "arm": "no_retry",
+   "n": 2000,
+   "completed": 502,
+   "completion_rate_pct": 25.1,
+   "ci95": [
+    23.25,
+    27.05
+   ],
+   "ci95_cluster": [
+    18.2,
+    32.2
+   ],
+   "failed_calls_per_run": 0.774,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.5,
+   "arm": "retry_same_model",
+   "n": 2000,
+   "completed": 544,
+   "completion_rate_pct": 27.2,
+   "ci95": [
+    25.29,
+    29.19
+   ],
+   "ci95_cluster": [
+    20.2,
+    34.3
+   ],
+   "failed_calls_per_run": 2.312,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.5,
+   "arm": "fallback_no_breaker",
+   "n": 2000,
+   "completed": 1694,
+   "completion_rate_pct": 84.7,
+   "ci95": [
+    83.06,
+    86.21
+   ],
+   "ci95_cluster": [
+    78.95,
+    90.05
+   ],
+   "failed_calls_per_run": 3.129,
+   "runs_failed_with_all_circuits_open": 0,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.5,
+   "arm": "breaker_fallback",
+   "n": 2000,
+   "completed": 1853,
+   "completion_rate_pct": 92.65,
+   "ci95": [
+    91.42,
+    93.71
+   ],
+   "ci95_cluster": [
+    88.55,
+    96.0
+   ],
+   "failed_calls_per_run": 0.614,
+   "runs_failed_with_all_circuits_open": 88,
+   "runs_budget_halted": 0
+  },
+  {
+   "scope": "endpoint_outage",
+   "persistence": null,
+   "rate": 0.5,
+   "arm": "breaker_fallback_router",
+   "n": 2000,
+   "completed": 1850,
+   "completion_rate_pct": 92.5,
+   "ci95": [
+    91.26,
+    93.57
+   ],
+   "ci95_cluster": [
+    88.2,
+    95.85
+   ],
+   "failed_calls_per_run": 0.545,
+   "runs_failed_with_all_circuits_open": 87,
+   "runs_budget_halted": 0
+  }
+ ],
+ "cost_no_faults": {
+  "n": 1000,
+  "note": "USD is estimated from prices hard-coded in the repo, not billed. all_* rows are computed from token estimates. No quality is measured.",
+  "configs": {
+   "static_pro_and_sonnet": {
+    "usd_per_run": 0.027904,
+    "vs_static_pct": 0.0
+   },
+   "router": {
+    "usd_per_run": 0.009543,
+    "vs_static_pct": -65.8
+   },
+   "all_local-qwen-vllm": {
+    "usd_per_run": 0.000565,
+    "vs_static_pct": -98.0
+   },
+   "all_gemini-2.5-flash": {
+    "usd_per_run": 0.002235,
+    "vs_static_pct": -92.0
+   },
+   "all_gemini-2.5-pro": {
+    "usd_per_run": 0.018625,
+    "vs_static_pct": -33.3
+   },
+   "all_claude-3.7-sonnet": {
+    "usd_per_run": 0.05145,
+    "vs_static_pct": 84.4
+   }
+  }
+ },
+ "elapsed_s": 42.0
+}

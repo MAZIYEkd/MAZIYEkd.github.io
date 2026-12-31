@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { WORLD_VERT, damp, glow, material, orb, sign, type Installation } from '../kit';
+import { WORLD_VERT, bokeh, damp, glow, material, orb, sign, type Installation } from '../kit';
 import { LOG } from '../content';
 
 type State = 'closed' | 'open' | 'half';
@@ -16,6 +16,8 @@ export function aegis(say: (k: keyof typeof LOG) => void): Installation {
   title.material.uniforms.uTint.value.set('#7fe9dd');
   group.add(title);
 
+  group.add(bokeh(['#5cf2dc', '#2f8cff', '#e6ff8a', '#bff7ff'], 620, [15, 10, 9]));
+
   const node = (p: THREE.Vector3, r: number) => {
     const g = new THREE.Group();
     g.position.copy(p);
@@ -28,7 +30,7 @@ export function aegis(say: (k: keyof typeof LOG) => void): Installation {
         /* glsl */ `varying vec3 vW,vN; uniform vec3 uColor; uniform float uHot;
         void main(){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));vec3 v=normalize(cameraPosition-vW);
           float f=pow(1.-abs(dot(n,v)),2.);float s=pow(max(0.,dot(reflect(-v,n),normalize(vec3(.3,.8,.4)))),18.);
-          gl_FragColor=vec4((uColor*(f*.9+.05+uHot*.5)+vec3(s)*.7)*fogT(vW),1.);}`,
+          gl_FragColor=vec4((uColor*(f*.9+.05+uHot*.5)+film(dot(n,v),vW.y*.1)*f*.55+vec3(s)*.7)*fogT(vW),1.);}`,
         glow,
       ),
     );

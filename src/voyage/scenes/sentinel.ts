@@ -1,10 +1,11 @@
 import * as THREE from 'three';
-import { beam, damp, glow, material, orb, sign, type Beam, type Installation } from '../kit';
+import { beam, bokeh, damp, glow, material, orb, sign, type Beam, type Installation } from '../kit';
 import { LOG } from '../content';
 
 const R = 5;
-const KINDS: { key: keyof typeof LOG; color: string; stop: boolean; after?: string }[] = [
+const KINDS: { key: keyof typeof LOG; color: string; stop: boolean; after?: string; harm?: boolean }[] = [
   { key: 'inject', color: '#ff4a2e', stop: true },
+  { key: 'slip', color: '#ff4a2e', stop: false, harm: true },
   { key: 'clean', color: '#e9fbff', stop: false },
   { key: 'pii', color: '#ffc24a', stop: false, after: '#58ffc7' },
   { key: 'ssrf', color: '#ff2e63', stop: true },
@@ -27,6 +28,7 @@ export function sentinel(say: (k: keyof typeof LOG) => void): Installation {
   title.position.z = -16;
   title.material.uniforms.uTint.value.set('#ffb199');
   group.add(title);
+  group.add(bokeh(['#ff7a4d', '#ffd0a8', '#ff3d6e', '#ffb03d'], 560, [17, 10, 9]));
   const C = new THREE.Vector3(0, 2.6, 0);
 
   const geo = new THREE.IcosahedronGeometry(R, 5);
@@ -51,7 +53,7 @@ export function sentinel(say: (k: keyof typeof LOG) => void): Installation {
         vec3 v=normalize(cameraPosition-vW);float f=pow(1.-abs(dot(normalize(vN),v)),2.6);
         vec3 base=mix(vec3(1.,.36,.2),vec3(1.,.75,.6),f);
         float wave=.5+.5*sin(vL.y*1.6-uTime*1.1);
-        vec3 c=base*(line*(.10+.16*wave)+f*.36);
+        vec3 c=film(abs(dot(normalize(vN),v)),vL.y*.05)*vec3(1.,.55,.6)*f*.45+base*(line*(.10+.16*wave)+f*.36);
         for(int i=0;i<8;i++){float age=uTime-uHits[i].w;if(age<0.||age>2.5)continue;
           float d=distance(vL,uHits[i].xyz);float ring=exp(-pow((d-age*4.2)*1.6,2.))*exp(-age*1.7);
           float spot=exp(-d*d*1.4)*exp(-age*3.);
@@ -72,7 +74,7 @@ export function sentinel(say: (k: keyof typeof LOG) => void): Installation {
     material(
       {},
       `varying vec3 vW,vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`,
-      `varying vec3 vW,vN;void main(){vec3 v=normalize(cameraPosition-vW);float f=pow(1.-max(0.,dot(normalize(vN),v)),2.);gl_FragColor=vec4((vec3(1.,.8,.7)*f*1.2+vec3(.12,.05,.04))*fogT(vW),1.);}`,
+      `varying vec3 vW,vN;void main(){vec3 v=normalize(cameraPosition-vW);float k=max(0.,dot(normalize(vN),v)),f=pow(1.-k,2.);gl_FragColor=vec4((vec3(1.,.8,.7)*f*1.2+film(k,vW.y*.2)*.45+vec3(.12,.05,.04))*fogT(vW),1.);}`,
       glow,
     ),
   );
@@ -126,6 +128,10 @@ export function sentinel(say: (k: keyof typeof LOG) => void): Installation {
   const ball = new THREE.Sphere();
   let turn = 0;
   let idle = 0;
+  // Rises when a reworded attack reaches the model
+  let hurt = 0;
+  const well = new THREE.Color('#ffe1d2');
+  const sick = new THREE.Color('#ff1c0a');
 
   const fire = (kind: number, from: THREE.Vector3, to: THREE.Vector3) => {
     const s = shots.find((x) => !x.live);
@@ -167,7 +173,9 @@ export function sentinel(say: (k: keyof typeof LOG) => void): Installation {
         idle = f.calm ? 2.4 : 0.55 + Math.random() * 0.6;
         const to = randomTarget(new THREE.Vector3());
         const from = new THREE.Vector3((Math.random() - 0.5) * 44, 6 + Math.random() * 14, -14 + Math.random() * 24);
-        fire(Math.random() < 0.45 ? 0 : Math.random() < 0.6 ? 1 : Math.random() < 0.6 ? 2 : 3, from, to);
+        // Known attacks, reworded attacks, ordinary questions, card numbers, tool calls
+        const r = Math.random();
+        fire(r < 0.26 ? 0 : r < 0.44 ? 1 : r < 0.76 ? 2 : r < 0.9 ? 3 : 4, from, to);
       }
       for (const s of shots) {
         s.b.mesh.visible = s.live;
@@ -184,13 +192,14 @@ export function sentinel(say: (k: keyof typeof LOG) => void): Installation {
         color.set(k.color);
         if (s.inside) {
           s.live = false;
-          core.material.uniforms.uPower.value = 1.7;
+          core.material.uniforms.uPower.value = k.harm ? 2.4 : 1.7;
+          if (k.harm) hurt = 1;
           continue;
         }
         nrm.copy(s.hit).sub(C).normalize();
         const local = shield.worldToLocal(group.localToWorld(p1.copy(s.hit)));
         hits[slot].set(local.x, local.y, local.z, f.t);
-        cols[slot].copy(k.after ? color.set(k.after) : color).multiplyScalar(k.stop ? 1 : 0.4);
+        cols[slot].copy(k.after ? color.set(k.after) : color).multiplyScalar(k.stop ? 1 : k.harm ? 0.08 : 0.4);
         slot = (slot + 1) % 8;
         if (k.stop) {
           burst(s.hit, nrm, color, 70);
@@ -204,6 +213,8 @@ export function sentinel(say: (k: keyof typeof LOG) => void): Installation {
           s.t = 0;
         }
       }
+      hurt = damp(hurt, 0, 0.9, f.dt);
+      core.material.uniforms.uColor.value.lerpColors(well, sick, Math.min(1, hurt * 1.4));
       core.material.uniforms.uPower.value = damp(core.material.uniforms.uPower.value, 0.7, 2, f.dt);
       for (let i = 0; i < N; i++) {
         if (life[i] <= 0) continue;

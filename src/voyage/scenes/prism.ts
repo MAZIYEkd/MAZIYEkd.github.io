@@ -1,13 +1,13 @@
 import * as THREE from 'three';
-import { DISPLAY, WORLD_VERT, beam, damp, glow, material, orb, sign, type Installation } from '../kit';
+import { DISPLAY, WORLD_VERT, beam, bokeh, damp, glow, material, orb, sign, type Installation } from '../kit';
 import { LOG } from '../content';
 
-// NDCG@5 from prism-rag/benchmarks/results.json: BM25, dense, hybrid
+// BM25, dense, hybrid. The first two are NDCG@10 from evidence/prism_rag/results.json,
+// the last is NDCG@5 from prism-rag/benchmarks/results.json.
 const QUERIES: { key: keyof typeof LOG; v: [number, number, number] }[] = [
-  { key: 'qAll', v: [0.7655, 0.9224, 0.9518] },
-  { key: 'qCode', v: [0.9541, 0.8559, 0.9603] },
-  { key: 'qPara', v: [0.9439, 0.9435, 0.9609] },
-  { key: 'qCjk', v: [0.375, 0.976, 0.933] },
+  { key: 'qScifact', v: [0.8354, 0.2837, 0.5741] },
+  { key: 'qJsquad', v: [0.9306, 0.796, 0.8928] },
+  { key: 'qOwn', v: [0.7655, 0.9224, 0.9518] },
 ];
 const HUES = ['#ff4d4d', '#ff9a3d', '#ffe45c', '#5cff9d', '#4fd8ff', '#5c7bff', '#b45cff'];
 const TALL = 7.4;
@@ -18,6 +18,8 @@ export function prism(say: (k: keyof typeof LOG) => void): Installation {
   const title = sign('PRISM', 34);
   title.position.z = -16;
   group.add(title);
+
+  group.add(bokeh(['#dfe6ff', '#8fb4ff', '#ffd49a', '#d9a6ff'], 520, [15, 9, 9]));
 
   const glassU = { uSpin: { value: 0 } };
   const body = new THREE.CylinderGeometry(2.7, 2.7, 3.4, 3, 1).toNonIndexed();
@@ -36,7 +38,7 @@ export function prism(say: (k: keyof typeof LOG) => void): Installation {
         float f=.04+.96*pow(1.-max(0.,-dot(n,v)),4.);
         vec3 r=env(reflect(v,n));vec3 t;
         t.r=env(refract(v,n,1./1.38)).r;t.g=env(refract(v,n,1./1.48)).g;t.b=env(refract(v,n,1./1.60)).b;
-        gl_FragColor=vec4(mix(uFog,t*.85+r*f*1.4+vec3(.03),fogT(vW)),.93);}`,
+        gl_FragColor=vec4(mix(uFog,t*.85+r*f*1.4+film(abs(dot(n,v))+vW.y*.09,uTime*.02)*(.05+f*.75)+vec3(.02),fogT(vW)),.93);}`,
       { transparent: true, side: THREE.DoubleSide },
     ),
   );

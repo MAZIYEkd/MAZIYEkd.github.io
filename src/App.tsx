@@ -23,7 +23,6 @@ export const App: React.FC = () => {
     return 'en';
   });
 
-  // New storage key ensures returning visitors immediately land on the fresh white theme
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     const saved = window.localStorage.getItem('maziye_theme_v2');
     return saved === 'dark' ? 'dark' : 'light';
@@ -108,10 +107,10 @@ export const App: React.FC = () => {
             </span>
             <span className="footer-note">
               {locale === 'ja'
-                ? 'ヒント：⌘K でコマンドパレット、下のドックで素早く移動できます。'
+                ? '⌘K または Ctrl+K で検索と移動ができます。'
                 : locale === 'zh'
-                  ? '小提示：按 ⌘K 打开快捷命令，底部 Dock 可一键跳转。'
-                  : 'Tip: press ⌘K to jump anywhere, or hover the dock below.'}
+                  ? '按 ⌘K 或 Ctrl+K 可以搜索和跳转。'
+                  : 'Press ⌘K or Ctrl+K to search and jump.'}
             </span>
           </div>
         </footer>

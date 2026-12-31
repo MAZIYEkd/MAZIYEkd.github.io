@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { PROFILE_CONFIG, type Locale } from '../config/profile.config';
+import { UI_COPY, t } from '../data/ui.i18n';
 
 interface SuiteNavbarProps {
   locale: Locale;
@@ -44,15 +45,15 @@ export const SuiteNavbar: React.FC<SuiteNavbarProps> = ({
   return (
     <header className="minimal-topbar no-print">
       <div className="page-col minimal-topbar-inner">
-        <a href={PROFILE_CONFIG.pagesRootUrl} className="topbar-brand">
+        <a href="../index.html" className="topbar-brand" title={t(UI_COPY.actions.home, locale)}>
           <span className="topbar-name">{PROFILE_CONFIG.displayName}</span>
-          <span className="topbar-clock mono" title="Local time in Fukuoka / Tokyo (UTC+9)">
+          <span className="topbar-clock mono">
             <span className="clock-dot" aria-hidden="true" />
             {clock} JST
           </span>
         </a>
 
-        <div className="lang-segmented" role="group" aria-label="Language switcher">
+        <div className="lang-segmented" role="group" aria-label={t(UI_COPY.actions.language, locale)}>
           {LOCALE_OPTIONS.map((opt) => (
             <button
               key={opt.code}

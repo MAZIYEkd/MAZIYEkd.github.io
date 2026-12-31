@@ -1,7 +1,7 @@
 import React from 'react';
 import { Printer, X } from 'lucide-react';
-import { PROFILE_CONFIG, type Locale } from '../config/profile.config';
-import { UI_COPY, t } from '../data/ui.i18n';
+import { PROFILE_CONFIG, type Locale, type TimelineEntry } from '../config/profile.config';
+import { UI_COPY, spokenLanguage, t } from '../data/ui.i18n';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -9,6 +9,33 @@ interface ResumeModalProps {
   onChangeLocale: (next: Locale) => void;
   onClose: () => void;
 }
+
+const entriesOf = (kind: TimelineEntry['kind']) =>
+  PROFILE_CONFIG.timeline.filter((entry) => entry.kind === kind);
+
+/** Organisation and role on the left, dates on the right, details below. */
+const ResumeEntry: React.FC<{ entry: TimelineEntry; locale: Locale; withDetails?: boolean }> = ({
+  entry,
+  locale,
+  withDetails = true,
+}) => (
+  <div>
+    <div className="resume-item-head">
+      <span>
+        {t(entry.org, locale)}
+        <span className="resume-item-role">{t(entry.role, locale)}</span>
+      </span>
+      <span className="resume-item-side">{t(entry.period, locale)}</span>
+    </div>
+    {withDetails && (
+      <ul className="resume-bullets">
+        {entry.bullets[locale].map((b) => (
+          <li key={b}>{b}</li>
+        ))}
+      </ul>
+    )}
+  </div>
+);
 
 export const ResumeModal: React.FC<ResumeModalProps> = ({
   isOpen,
@@ -26,10 +53,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
       }}
       role="dialog"
       aria-modal="true"
-      aria-label="Printable 1-Page A4 Engineering Resume"
+      aria-label={t(UI_COPY.resumeModal.toolbarTitle, locale)}
     >
       <div style={{ width: '100%', maxWidth: '860px' }}>
-        {/* Screen-Only Toolbar (Hidden automatically during window.print()) */}
+        {/* Toolbar, hidden when printing */}
         <div
           className="no-print"
           style={{
@@ -80,7 +107,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
           </div>
         </div>
 
-        {/* Print-Perfect 1-Page A4 Sheet */}
+        {/* One A4 page */}
         <article className="resume-sheet-a4">
           {/* Header */}
           <header
@@ -97,10 +124,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
             <div>
               <h1>{t(PROFILE_CONFIG.localizedName, locale)}</h1>
               <div style={{ fontSize: '10pt', fontWeight: 600, color: '#1e293b', marginTop: '2px' }}>
-                {t(PROFILE_CONFIG.roleTitle, locale)} · {t(PROFILE_CONFIG.availabilityPill, locale)}
+                {t(PROFILE_CONFIG.roleTitle, locale)}
               </div>
               <div style={{ fontSize: '8.7pt', color: '#334155', marginTop: '2px' }}>
                 {t(PROFILE_CONFIG.universityLocalized, locale)}
+                {locale === 'en' ? ', ' : locale === 'ja' ? '、' : '，'}
+                {t(PROFILE_CONFIG.graduation, locale)}
               </div>
             </div>
 
@@ -120,100 +149,73 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
             </div>
           </header>
 
-          {/* Engineering Summary */}
           <section>
-            <div className="resume-sec-title">
-              {t(UI_COPY.resumeModal.sections.summary, locale)}
-            </div>
-            <p style={{ margin: '0 0 6px', color: '#1e293b' }}>
-              {t(PROFILE_CONFIG.trilingualBio, locale)}
-            </p>
+            <div className="resume-sec-title">{t(UI_COPY.resumeModal.sections.summary, locale)}</div>
+            <p style={{ margin: '0 0 6px', color: '#1e293b' }}>{t(PROFILE_CONFIG.summary, locale)}</p>
           </section>
 
-          {/* Education */}
           <section>
-            <div className="resume-sec-title">
-              {t(UI_COPY.resumeModal.sections.education, locale)}
-            </div>
-            <div className="resume-item-head">
-              <span>
-                {t(PROFILE_CONFIG.timeline[0].org, locale)} —{' '}
-                {t(PROFILE_CONFIG.timeline[0].role, locale)}
-              </span>
-              <span className="mono" style={{ fontSize: '8.4pt', fontWeight: 600 }}>
-                {PROFILE_CONFIG.timeline[0].period} | {t(PROFILE_CONFIG.timeline[0].location, locale)}
-              </span>
-            </div>
-            <ul className="resume-bullets">
-              {PROFILE_CONFIG.timeline[0].bullets[locale].map((b, i) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
+            <div className="resume-sec-title">{t(UI_COPY.resumeModal.sections.experience, locale)}</div>
+            {entriesOf('work').map((entry) => (
+              <ResumeEntry key={entry.id} entry={entry} locale={locale} />
+            ))}
           </section>
 
-          {/* Flagship AI Infrastructure Projects */}
+          {/* The prototypes are listed below, so the degree needs no bullets here. */}
           <section>
-            <div className="resume-sec-title">
-              {t(UI_COPY.resumeModal.sections.flagship, locale)}
-            </div>
-            {PROFILE_CONFIG.flagshipProjects.map((proj) => (
-              <div key={proj.id} style={{ marginBottom: '6px' }}>
+            <div className="resume-sec-title">{t(UI_COPY.resumeModal.sections.education, locale)}</div>
+            {entriesOf('education').map((entry) => (
+              <ResumeEntry key={entry.id} entry={entry} locale={locale} withDetails={false} />
+            ))}
+          </section>
+
+          <section>
+            <div className="resume-sec-title">{t(UI_COPY.resumeModal.sections.projects, locale)}</div>
+            {PROFILE_CONFIG.projects.map((proj) => (
+              <div key={proj.id}>
                 <div className="resume-item-head">
                   <span>
-                    {proj.name} — {t(proj.category, locale)}
+                    {proj.name}
+                    <span className="resume-item-role">{t(proj.category, locale)}</span>
                   </span>
-                  <span className="mono" style={{ fontSize: '8pt', fontWeight: 500, color: '#334155' }}>
-                    {proj.studioUrl.replace('https://', '')}
-                  </span>
+                  <span className="resume-item-side">{proj.repoUrl.replace('https://', '')}</span>
                 </div>
-                <ul className="resume-bullets" style={{ marginBottom: '4px' }}>
-                  {proj.verifiedBullets[locale].map((b, i) => (
-                    <li key={i}>{b}</li>
+                <ul className="resume-bullets">
+                  {proj.resumeBullets[locale].map((b) => (
+                    <li key={b}>{b}</li>
                   ))}
                 </ul>
               </div>
             ))}
           </section>
 
-          {/* Industry Workshop */}
           <section>
-            <div className="resume-sec-title">
-              {t(UI_COPY.resumeModal.sections.industry, locale)}
-            </div>
-            <div className="resume-item-head">
-              <span>
-                {t(PROFILE_CONFIG.timeline[1].org, locale)} —{' '}
-                {t(PROFILE_CONFIG.timeline[1].role, locale)}
-              </span>
-              <span className="mono" style={{ fontSize: '8.2pt', fontWeight: 500 }}>
-                github.com/{PROFILE_CONFIG.githubHandle}/tokyogas_workshop_F
-              </span>
-            </div>
-            <ul className="resume-bullets">
-              {PROFILE_CONFIG.timeline[1].bullets[locale].map((b, i) => (
-                <li key={i}>{b}</li>
-              ))}
-            </ul>
+            <div className="resume-sec-title">{t(UI_COPY.resumeModal.sections.workshop, locale)}</div>
+            {entriesOf('workshop').map((entry) => (
+              <ResumeEntry key={entry.id} entry={entry} locale={locale} />
+            ))}
           </section>
 
-          {/* Technical Skills & Languages */}
           <section>
-            <div className="resume-sec-title">
-              {t(UI_COPY.resumeModal.sections.skills, locale)}
-            </div>
+            <div className="resume-sec-title">{t(UI_COPY.resumeModal.sections.skills, locale)}</div>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4px 14px', fontSize: '8.6pt' }}>
               {PROFILE_CONFIG.skillMatrix.map((grp) => (
                 <div key={grp.id}>
-                  <strong>{t(grp.category, locale)}:</strong> {grp.items.join(', ')}
+                  <strong>
+                    {t(grp.category, locale)}
+                    {locale === 'en' ? ': ' : '：'}
+                  </strong>
+                  {grp.items[locale].join(locale === 'en' ? ', ' : '、')}
                 </div>
               ))}
-              <div style={{ gridColumn: '1 / -1', marginTop: '2px' }}>
+              <div>
                 <strong>
-                  {locale === 'ja' ? '言語スキル' : locale === 'zh' ? '语言能力' : 'Languages'}:
-                </strong>{' '}
+                  {t(UI_COPY.resumeModal.sections.languages, locale)}
+                  {locale === 'en' ? ': ' : '：'}
+                </strong>
                 {PROFILE_CONFIG.spokenLanguages
-                  .map((l) => `${t(l.label, locale)} (${t(l.level, locale)})`)
-                  .join(' · ')}
+                  .map((lang) => spokenLanguage(lang, locale))
+                  .join(locale === 'en' ? ', ' : '、')}
               </div>
             </div>
           </section>

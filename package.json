@@ -2,7 +2,7 @@
   "name": "maziyekd-portfolio-hub",
   "private": true,
   "version": "1.0.0",
-  "description": "Master Trilingual AI Systems & Full-Stack Engineering Portfolio Hub — MA ZIYE (@MAZIYEkd)",
+  "description": "Portfolio of MA ZIYE (@MAZIYEkd): a WebGL home page and a text version, in Chinese, Japanese and English",
   "type": "module",
   "scripts": {
     "dev": "vite",

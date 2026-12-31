@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight, Github } from 'lucide-react';
 import { PROFILE_CONFIG, type Locale } from '../config/profile.config';
-import { t } from '../data/ui.i18n';
+import { UI_COPY, t, testCount } from '../data/ui.i18n';
 import { ProjectSchematic } from './ProjectVisuals';
 
 interface FlagshipSystemsSectionProps {
@@ -17,20 +17,20 @@ export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ 
             {locale === 'ja' ? 'プロジェクト' : locale === 'zh' ? '项目' : 'Projects'}
           </h2>
           <span className="section-count mono">
-            {PROFILE_CONFIG.flagshipProjects.length + PROFILE_CONFIG.additionalPrototypes.length}
+            {PROFILE_CONFIG.projects.length + PROFILE_CONFIG.workshopProjects.length}
           </span>
         </div>
 
         <p className="editorial-lead">
           {locale === 'ja'
-            ? '本番LLMシステムでよく壊れる3つの箇所（オーケストレーション・検索・安全性）を、それぞれ小さなオープンソース実装とブラウザ上で触れるデモにまとめました。'
+            ? 'LLM システムで問題が起きやすい 3 か所（タスクの実行、検索、入力の安全性）を学ぶためのプロトタイプです。コーディングエージェントを活用して作成し、その後あらためて評価しました。良くない結果も載せています。'
             : locale === 'zh'
-              ? '围绕生产级大模型系统最容易出问题的三个环节（任务编排、混合检索、安全护栏），每个项目都有 Python 核心引擎、单元测试和零后端的网页演示。'
-              : 'Three open-source repos targeting the parts of production LLM systems that break most often — orchestration, retrieval, and guardrails — each with tests and a live browser demo.'}
+              ? '三个学习用原型，对应 LLM 系统容易出问题的三处：任务编排、检索和输入安全。借助 AI 编程代理完成，之后重新做了评测，不好的结果也写在这里。'
+              : 'Three learning prototypes about places where LLM systems tend to fail: orchestration, retrieval and input safety. They were built with an AI coding agent and later re-tested. The weak results are listed too.'}
         </p>
 
         <div className="bento-grid">
-          {PROFILE_CONFIG.flagshipProjects.map((proj) => (
+          {PROFILE_CONFIG.projects.map((proj) => (
             <article key={proj.id} className="bento-card">
               <div className="bento-visual">
                 <ProjectSchematic id={proj.id} />
@@ -39,19 +39,21 @@ export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ 
               <div className="bento-body">
                 <div className="bento-title-row">
                   <h3 className="bento-title">{proj.name}</h3>
-                  <span className="bento-badge mono">{proj.testBadge}</span>
+                  <span className="bento-badge mono">{testCount(proj.tests, locale)}</span>
                 </div>
 
                 <p className="bento-desc">{t(proj.summary, locale)}</p>
 
                 <div className="bento-stats mono">
-                  {proj.headlineMetrics.map((m, idx) => (
+                  {proj.figures.map((m, idx) => (
                     <span key={idx} className="bento-stat-item">
                       <strong>{m.value}</strong>
                       <span className="bento-stat-lbl">{t(m.label, locale)}</span>
                     </span>
                   ))}
                 </div>
+
+                <p className="bento-limits">{t(proj.limits, locale)}</p>
 
                 <div className="bento-tags">
                   {proj.techStack.slice(0, 4).map((tech) => (
@@ -68,9 +70,7 @@ export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ 
                     rel="noopener noreferrer"
                     className="bento-link bento-link-primary"
                   >
-                    <span>
-                      {locale === 'ja' ? 'デモを開く' : locale === 'zh' ? '打开演示' : 'Live demo'}
-                    </span>
+                    <span>{t(UI_COPY.commandPalette.demoBadge, locale)}</span>
                     <ArrowUpRight size={13} />
                   </a>
                   <a
@@ -82,13 +82,21 @@ export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ 
                     <Github size={13} />
                     <span>{locale === 'ja' ? 'ソース' : locale === 'zh' ? '源码' : 'Source'}</span>
                   </a>
+                  <a
+                    href={proj.evidenceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bento-link"
+                  >
+                    <span>{t(UI_COPY.actions.evidence, locale)}</span>
+                  </a>
                 </div>
               </div>
             </article>
           ))}
 
-          {/* Sibling industry workshop card completes the clean 2x2 bento grid */}
-          {PROFILE_CONFIG.additionalPrototypes.map((proto) => (
+          {/* The team project fills the fourth cell of the grid. */}
+          {PROFILE_CONFIG.workshopProjects.map((proto) => (
             <article key={proto.id} className="bento-card">
               <div className="bento-visual">
                 <ProjectSchematic id={proto.id} />
@@ -104,14 +112,6 @@ export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ 
 
                 <p className="bento-desc">{t(proto.description, locale)}</p>
 
-                <div className="bento-tags" style={{ marginTop: 'auto' }}>
-                  {proto.techStack.slice(0, 4).map((tag) => (
-                    <span key={tag} className="tag-mono mono">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
                 <div className="bento-links">
                   <a
                     href={proto.repoUrl}
@@ -125,7 +125,7 @@ export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ 
                         ? 'リポジトリを見る'
                         : locale === 'zh'
                           ? '查看仓库'
-                          : 'View repo'}
+                          : 'View repository'}
                     </span>
                     <ArrowUpRight size={13} />
                   </a>

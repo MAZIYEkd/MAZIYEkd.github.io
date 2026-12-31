@@ -137,6 +137,13 @@ h2 {
 .stop-departure .body {
   margin-top: 8px;
 }
+/* The moon's glitter path runs right behind these lines */
+.stop-departure .copy {
+  text-shadow: 0 0 14px rgb(3 10 14 / 0.75), 0 0 3px rgb(3 10 14 / 0.6);
+}
+.stop-departure :is(.body, .start) {
+  color: #dbe7e7;
+}
 .start {
   margin: 0;
   flex: none;
@@ -217,15 +224,93 @@ header button:hover {
   font-stretch: 140%;
 }
 #langs {
+  position: relative;
+}
+#langs svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#lang-open {
+  gap: 8px;
+  padding: 0 16px 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--veil);
+  font-weight: 600;
+}
+#lang-open:hover,
+#lang-open[aria-expanded='true'] {
+  border-color: var(--ink);
+  text-decoration: none;
+}
+#lang-list,
+#lang-hint {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: rgb(6 18 23 / 0.92);
+  color: #eef6f5;
+  border: 1px solid rgb(238 246 245 / 0.26);
+  border-radius: 14px;
+  animation: drop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+#lang-list {
+  width: 184px;
+  padding: 6px;
+}
+#lang-list[hidden] {
+  display: none;
+}
+#lang-list button {
   display: flex;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 17px;
 }
-#langs button {
-  justify-content: center;
-  min-width: 36px;
-  opacity: 0.72;
+#lang-list button:hover,
+#lang-list button:focus-visible {
+  background: rgb(238 246 245 / 0.13);
+  text-decoration: none;
+  outline-offset: -2px;
 }
-#langs [aria-pressed='true'] {
-  opacity: 1;
+#lang-list [aria-checked='true'] {
+  font-weight: 700;
+}
+#lang-list [aria-checked='false'] svg {
+  visibility: hidden;
+}
+#lang-hint {
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--pad));
+  display: flex;
+  align-items: center;
+  gap: 4px 18px;
+  padding: 6px 18px;
+  transition: opacity 0.6s;
+}
+#lang-hint.bye {
+  opacity: 0;
+}
+#lang-hint p {
+  margin: 0;
+  line-height: 1.45;
+}
+#lang-hint button {
+  flex: none;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -314,6 +399,13 @@ header button:hover {
   font-family: var(--display);
   font-stretch: 125%;
   font-size: clamp(26px, 6vw, 38px);
+}
+#panel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 18px;
+  border-radius: 6px;
 }
 #panel h3 {
   margin: 34px 0 8px;
@@ -409,6 +501,14 @@ header,
 .route {
   transition: opacity 1.2s 0.6s;
 }
+html.swap :is(.copy, #route, #panel-body, .start) {
+  opacity: 0;
+}
+.copy,
+#route,
+#panel-body {
+  transition: opacity 0.16s;
+}
 html:not(.ready) :is(main, header, .route) {
   opacity: 0;
 }
@@ -486,7 +586,7 @@ html:not(.ready) :is(main, header, .route) {
     font-size: 25px;
   }
   .pin {
-    padding-block: 60px 66px;
+    padding-block: 64px 92px;
   }
   .row {
     margin-top: 12px;

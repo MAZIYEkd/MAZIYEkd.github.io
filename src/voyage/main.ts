@@ -3,23 +3,12 @@ import '@fontsource-variable/instrument-sans';
 import './voyage.css';
 import { LOG, STATIONS, UI, type Lang, type Station, type T } from './content';
 import { Sound } from './audio';
+import { LANGS, guess, languageMenu } from './language';
 import type { Stage } from './stage';
 
 const $ = <E extends HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<E>(s)!;
-const LANGS: { id: Lang; label: string; html: string }[] = [
-  { id: 'zh', label: '中', html: 'zh-CN' },
-  { id: 'ja', label: '日', html: 'ja' },
-  { id: 'en', label: 'EN', html: 'en' },
-];
-const KEY = 'voyage-lang';
-let stored: string | null = null;
-try {
-  stored = localStorage.getItem(KEY);
-} catch {
-  /* storage can be blocked */
-}
-const wanted = stored ?? navigator.language.slice(0, 2);
-let lang: Lang = wanted === 'zh' || wanted === 'ja' ? wanted : 'en';
+const first = guess();
+let lang: Lang = first.lang;
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sound = new Sound();
 let stage: Stage | undefined;
@@ -44,6 +33,11 @@ function link(l: { label: T; url: string }, parent: HTMLElement) {
   }
 }
 
+const SHOTS: Record<string, string> = {
+  'aegis-flow': new URL('./shots/aegis-flow.jpg', import.meta.url).href,
+  'prism-rag': new URL('./shots/prism-rag.jpg', import.meta.url).href,
+  'sentinel-eval': new URL('./shots/sentinel-eval.jpg', import.meta.url).href,
+};
 const main = $('main');
 const route = $('#route');
 const logs: HTMLElement[] = [];
@@ -110,6 +104,11 @@ function fill(s: Station) {
     return e;
   };
   add('h2', s.name).id = 'panel-title';
+  const img = add('img', '') as HTMLImageElement;
+  img.src = SHOTS[s.id];
+  img.width = 1280;
+  img.height = 800;
+  img.alt = UI.shot[lang].replace('%', s.name);
   add('p', s.body[lang]);
   add('h3', UI.numbers[lang]);
   const dl = add('dl', '');
@@ -165,27 +164,20 @@ function paint() {
   $('#panel-close').textContent = UI.close[lang];
   $('#nogl').textContent = UI.nogl[lang];
   $('nav.route').setAttribute('aria-label', UI.route[lang]);
-  document.querySelectorAll<HTMLButtonElement>('#langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === lang)));
   paintLog();
   if (opened) fill(opened);
 }
-LANGS.forEach((l) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = l.label;
-  b.lang = l.html;
-  b.dataset.l = l.id;
-  b.addEventListener('click', () => {
-    lang = l.id;
-    try {
-      localStorage.setItem(KEY, lang);
-    } catch {
-      /* storage can be blocked */
-    }
+languageMenu($('#langs'), first, (l) => {
+  const root = document.documentElement;
+  const swap = () => {
+    lang = l;
     paint();
     onScroll();
-  });
-  $('#langs').append(b);
+    root.classList.remove('swap');
+  };
+  // Dip the text out and in, so the page does not jump from one script to another
+  root.classList.add('swap');
+  setTimeout(swap, calm ? 0 : 160);
 });
 soundBtn.addEventListener('click', async () => {
   await sound.toggle();

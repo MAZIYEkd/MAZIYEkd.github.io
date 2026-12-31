@@ -14,14 +14,14 @@ export const RfcSection: React.FC<RfcSectionProps> = ({ locale, onSelectRfc }) =
     <section id="engineering-rfcs" className="editorial-section">
       <div className="page-col">
         <h2 className="editorial-h2">
-          {locale === 'ja' ? '設計ノート' : locale === 'zh' ? '设计笔记' : 'Notes & RFCs'}
+          {locale === 'ja' ? '設計ノート' : locale === 'zh' ? '设计笔记' : 'Design notes'}
         </h2>
         <p className="editorial-lead">
           {locale === 'ja'
-            ? 'なぜこの方式を選んだのか、数式とベンチマーク比較とともに短くまとめました。'
+            ? 'プロジェクトごとに 1 本ずつ、課題、作ったもの、測定結果、未解決の点をまとめています。'
             : locale === 'zh'
-              ? '记录三个项目里的核心取舍、公式推导和对比实验。'
-              : 'Short engineering memos on the math, invariants, and trade-offs behind each project.'}
+              ? '每个项目一篇：要解决什么、怎么做的、测出了什么、还有什么没解决。'
+              : 'One note per project: the problem, what I built, what the tests showed and what is still open.'}
         </p>
 
         <div className="notes-list">

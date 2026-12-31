@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { damp, glow, material, matte, orb, sign, type Installation } from '../kit';
+import { bokeh, chrome, damp, glow, material, orb, sign, type Installation } from '../kit';
 
 /** A gas flame burning on the water: one ray-marched body and a ring of jets. */
 export function flame(small: boolean): Installation {
@@ -42,8 +42,10 @@ export function flame(small: boolean): Installation {
   body.frustumCulled = false;
   group.add(body);
 
+  group.add(bokeh(['#4f8dff', '#9fd0ff', '#6a5cff', '#ffb48a'], 460, [15, 11, 9]));
+
   // Burner
-  const iron = matte('#2b3140', 0.3);
+  const iron = chrome('#b9c6e6');
   const ring = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.24, 12, 90), iron);
   ring.rotation.x = Math.PI / 2;
   ring.position.y = 0.55;

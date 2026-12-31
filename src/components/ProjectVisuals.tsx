@@ -1,8 +1,7 @@
 import React from 'react';
 
 /**
- * Minimalist interactive monochrome SVG schematics for each project card.
- * Inspired by Vercel Geist / Excalidraw light engineering diagrams — zero neon glow.
+ * One small monochrome diagram per project card.
  */
 export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
   if (id === 'aegis-flow') {
@@ -51,7 +50,7 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
         <rect className="schem-node" x="28" y="47" width="48" height="13" rx="4" />
         <rect className="schem-node" x="28" y="65" width="36" height="13" rx="4" />
         {/* Dense column */}
-        <text className="schem-label" x="108" y="22">VEC</text>
+        <text className="schem-label" x="108" y="22">Vector</text>
         <rect className="schem-node" x="108" y="29" width="54" height="13" rx="4" />
         <rect className="schem-node" x="108" y="47" width="62" height="13" rx="4" />
         <rect className="schem-node" x="108" y="65" width="40" height="13" rx="4" />
@@ -114,7 +113,7 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
       <rect className="schem-bar" x="62" y="49" width="66" height="6" rx="3" />
       <rect className="schem-bar" x="62" y="61" width="44" height="5" rx="2.5" opacity="0.5" />
       <rect className="schem-node schem-node-active" x="176" y="49" width="42" height="18" rx="5" />
-      <text className="schem-label-inv" x="197" y="61" textAnchor="middle">TEAM F</text>
+      <text className="schem-label-inv" x="197" y="61" textAnchor="middle">Team F</text>
     </svg>
   );
 };

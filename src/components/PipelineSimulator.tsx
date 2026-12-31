@@ -4,20 +4,26 @@ import {
   ChevronDown,
   ChevronRight,
   Circle,
-  Loader2,
   Play,
   RotateCcw,
   ShieldAlert,
   ShieldCheck,
   SkipForward,
 } from 'lucide-react';
-import type { Locale } from '../config/profile.config';
+import type { Locale, TrilingualText } from '../config/profile.config';
 import {
   SIMULATOR_SCENARIOS,
   type SimulatorScenario,
   type StageVerdict,
 } from '../data/simulator.data';
 import { t } from '../data/ui.i18n';
+
+const VERDICT_LABEL: Record<StageVerdict, TrilingualText> = {
+  PASS: { en: 'Passed', zh: '放行', ja: '通過' },
+  MITIGATED: { en: 'Handled', zh: '已处理', ja: '対処済み' },
+  BLOCKED: { en: 'Blocked', zh: '拦截', ja: '遮断' },
+  SKIPPED: { en: 'Skipped', zh: '跳过', ja: 'スキップ' },
+};
 
 interface PipelineSimulatorProps {
   locale: Locale;
@@ -41,8 +47,8 @@ export const PipelineSimulator: React.FC<PipelineSimulatorProps> = ({ locale }) 
   const [scenarioId, setScenarioId] = useState<SimulatorScenario['id']>('tech-arch');
   const [revealedCount, setRevealedCount] = useState<number>(5);
   const [inspectedStageIdx, setInspectedStageIdx] = useState<number>(2);
-  const [isRunning, setIsRunning] = useState<boolean>(false);
-  const [hasRunOnce, setHasRunOnce] = useState<boolean>(false);
+  const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [hasPlayed, setHasPlayed] = useState<boolean>(false);
   const [showJson, setShowJson] = useState<boolean>(false);
   const timersRef = useRef<number[]>([]);
 
@@ -56,10 +62,10 @@ export const PipelineSimulator: React.FC<PipelineSimulatorProps> = ({ locale }) 
 
   useEffect(() => () => clearPendingTimers(), []);
 
-  const triggerLiveTrace = (targetScenario: SimulatorScenario = scenario) => {
+  const playScript = (targetScenario: SimulatorScenario = scenario) => {
     clearPendingTimers();
-    setIsRunning(true);
-    setHasRunOnce(true);
+    setIsPlaying(true);
+    setHasPlayed(true);
     setRevealedCount(0);
     setInspectedStageIdx(0);
 
@@ -67,7 +73,7 @@ export const PipelineSimulator: React.FC<PipelineSimulatorProps> = ({ locale }) 
       const timerId = window.setTimeout(() => {
         setRevealedCount(idx + 1);
         setInspectedStageIdx(idx);
-        if (idx === targetScenario.stages.length - 1) setIsRunning(false);
+        if (idx === targetScenario.stages.length - 1) setIsPlaying(false);
       }, (idx + 1) * 320);
       timersRef.current.push(timerId);
     });
@@ -78,7 +84,7 @@ export const PipelineSimulator: React.FC<PipelineSimulatorProps> = ({ locale }) 
     const nextScenario =
       SIMULATOR_SCENARIOS.find((s) => s.id === nextId) ?? SIMULATOR_SCENARIOS[0];
     setScenarioId(nextId);
-    triggerLiveTrace(nextScenario);
+    playScript(nextScenario);
   };
 
   const activeStage = scenario.stages[inspectedStageIdx] ?? scenario.stages[0];
@@ -88,21 +94,25 @@ export const PipelineSimulator: React.FC<PipelineSimulatorProps> = ({ locale }) 
     <section id="live-simulator" className="editorial-section">
       <div className="page-col">
         <h2 className="editorial-h2">
-          {locale === 'ja' ? '試してみる' : locale === 'zh' ? '点一下试玩' : 'Try the pipeline'}
+          {locale === 'ja' ? 'リクエストの流れ' : locale === 'zh' ? '一个请求怎么走完流程' : 'Walk through a request'}
         </h2>
         <p className="editorial-lead">
           {locale === 'ja'
-            ? '4つのリクエストを選んで、Sentinel → Prism → Aegis をどう通過するかを再生できます（ブラウザ上の決定論的シミュレーション）。'
+            ? 'あらかじめ書いた内容をブラウザで再生するだけの画面です。Python のコードも LLM も呼び出しません。ルール名と動作はコードに合わせています。リクエストを選ぶと、各段階が何をするのか分かります。'
             : locale === 'zh'
-              ? '选一个请求场景，看它怎么一步步经过安全护栏、混合检索和 DAG 编排（浏览器端确定性模拟）。'
-              : 'Pick a scenario to replay how a request flows through guardrail, retrieval, and DAG execution (deterministic browser simulation).'}
+              ? '这是事先写好的演示，只在浏览器里播放，不会调用 Python 代码，也不会调用 LLM。规则名和行为与代码一致。选一个请求，看每一步做什么。'
+              : 'This is a scripted animation that plays in your browser. It calls neither the Python code nor an LLM. Rule names and behaviour follow the code. Pick a request to see what each step does.'}
         </p>
 
         <div className="sandbox-frame">
           <div className="sandbox-card">
-            {/* Segmented scenario picker + Run button */}
+            {/* Request picker and play button */}
             <div className="sandbox-toolbar">
-              <div className="seg-tabs" role="tablist" aria-label="Scenarios">
+              <div
+                className="seg-tabs"
+                role="tablist"
+                aria-label={locale === 'ja' ? 'リクエストの例' : locale === 'zh' ? '请求示例' : 'Example requests'}
+              >
                 {SIMULATOR_SCENARIOS.map((sc) => {
                   const active = sc.id === scenario.id;
                   return (
@@ -123,35 +133,35 @@ export const PipelineSimulator: React.FC<PipelineSimulatorProps> = ({ locale }) 
               <button
                 type="button"
                 className="pill-btn pill-btn-dark"
-                onClick={() => triggerLiveTrace(scenario)}
-                disabled={isRunning}
+                onClick={() => playScript(scenario)}
+                disabled={isPlaying}
               >
-                {isRunning ? (
-                  <>
-                    <Loader2 size={13} className="spin" />
-                    <span>{locale === 'ja' ? '実行中' : locale === 'zh' ? '运行中' : 'Running'}</span>
-                  </>
-                ) : hasRunOnce ? (
-                  <>
-                    <RotateCcw size={13} />
-                    <span>{locale === 'ja' ? '再実行' : locale === 'zh' ? '重播' : 'Replay'}</span>
-                  </>
-                ) : (
-                  <>
-                    <Play size={13} />
-                    <span>{locale === 'ja' ? '実行' : locale === 'zh' ? '运行' : 'Run'}</span>
-                  </>
-                )}
+                {hasPlayed ? <RotateCcw size={13} /> : <Play size={13} />}
+                <span>
+                  {hasPlayed
+                    ? locale === 'ja'
+                      ? 'もう一度再生'
+                      : locale === 'zh'
+                        ? '重播'
+                        : 'Replay'
+                    : locale === 'ja'
+                      ? '再生'
+                      : locale === 'zh'
+                        ? '播放'
+                        : 'Play'}
+                </span>
               </button>
             </div>
 
-            {/* Prompt input display */}
+            {/* Request text */}
             <div className="sandbox-prompt">
-              <span className="sandbox-prompt-tag mono">INPUT</span>
+              <span className="sandbox-prompt-tag">
+                {locale === 'ja' ? '入力' : locale === 'zh' ? '输入' : 'Input'}
+              </span>
               <span>{t(scenario.promptText, locale)}</span>
             </div>
 
-            {/* Vertical interactive step checklist */}
+            {/* Steps */}
             <div className="sandbox-steps">
               {scenario.stages.map((st, idx) => {
                 const revealed = idx < revealedCount;
@@ -165,45 +175,55 @@ export const PipelineSimulator: React.FC<PipelineSimulatorProps> = ({ locale }) 
                   >
                     <StageIcon verdict={st.verdict} revealed={revealed} />
                     <span className="step-name">{t(st.stageName, locale)}</span>
-                    <span className="step-summary">{t(st.summary, locale)}</span>
-                    <span className="step-time mono">{revealed ? st.durationMs : '—'}</span>
+                    <span className="step-summary">{revealed ? t(st.summary, locale) : ''}</span>
+                    <span className="step-time">{revealed ? t(VERDICT_LABEL[st.verdict], locale) : ''}</span>
                   </button>
                 );
               })}
             </div>
 
-            {/* Result output */}
-            <div className="sandbox-output">
-              <div className="sandbox-output-meta mono">
+            {/* Full text of the selected step: rows cut it short, and narrow screens hide it */}
+            <p className="sandbox-output-text" style={{ minHeight: '3.2em', margin: '0 2px 12px' }}>
+              {inspectedStageIdx < revealedCount && (
+                <>
+                  <strong>{t(activeStage.stageName, locale)}</strong> {t(activeStage.summary, locale)}
+                </>
+              )}
+            </p>
+
+            {/* Outcome */}
+            <div className="sandbox-output" style={{ visibility: isComplete ? 'visible' : 'hidden' }}>
+              <div className="sandbox-output-meta">
                 <span className={`status-dot-tag tag-${scenario.verdictTone}`}>
                   {t(scenario.verdictBadge, locale)}
                 </span>
                 <span>
-                  {isComplete ? scenario.totalLatency : '...'} · {isComplete ? scenario.tokenCost : '...'}
+                  {locale === 'ja' ? 'あらかじめ書いた結果' : locale === 'zh' ? '事先写好的结果' : 'Scripted outcome'}
                 </span>
               </div>
               <p className="sandbox-output-text">{t(scenario.finalOutput, locale)}</p>
             </div>
 
-            {/* Collapsible JSON inspector (kept tucked away by default for calmness!) */}
+            {/* Example output of the selected step, closed by default */}
             <div className="sandbox-json-wrap">
               <button
                 type="button"
-                className="json-toggle mono"
+                className="json-toggle"
+                aria-expanded={showJson}
                 onClick={() => setShowJson((v) => !v)}
               >
                 {showJson ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
                 <span>
                   {locale === 'ja'
-                    ? `詳細JSON (${activeStage.subsystem})`
+                    ? `出力例（${activeStage.subsystem}）`
                     : locale === 'zh'
-                      ? `查看阶段 JSON (${activeStage.subsystem})`
-                      : `Inspect JSON · ${activeStage.subsystem}`}
+                      ? `输出示例（${activeStage.subsystem}）`
+                      : `Example output (${activeStage.subsystem})`}
                 </span>
               </button>
               {showJson && (
                 <pre className="sandbox-json mono">
-                  {JSON.stringify(activeStage.telemetryJson, null, 2)}
+                  {JSON.stringify(activeStage.telemetryJson[locale], null, 2)}
                 </pre>
               )}
             </div>

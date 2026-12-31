@@ -4,7 +4,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { NOISE, clamp01, damp, glow, material, shared, smooth, type Frame, type Installation } from './kit';
+import { pane, NOISE, clamp01, damp, glow, material, shared, smooth, type Frame, type Installation } from './kit';
 import type { LOG } from './content';
 import { departure } from './scenes/departure';
 import { aegis } from './scenes/aegis';
@@ -154,6 +154,20 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
   scene.add(sea);
 
   const things: Installation[] = [departure(small), aegis(say), prism(say), sentinel(say), flame(small), dawn()];
+  // Real screens of the three projects, hung along the crossings
+  const screens = [
+    new URL('./shots/aegis-flow.jpg', import.meta.url).href,
+    new URL('./shots/prism-rag.jpg', import.meta.url).href,
+    new URL('./shots/sentinel-eval.jpg', import.meta.url).href,
+  ];
+  const panes = screens.map((url, k) => {
+    const side = k % 2 ? 1 : -1;
+    const p = pane(url, 13);
+    p.position.x = side * 5.2;
+    p.rotation.y = side * 0.35;
+    things[k + 1].group.add(p);
+    return p;
+  });
   things.forEach((s, i) => {
     s.group.position.z = -i * GAP;
     scene.add(s.group);
@@ -291,6 +305,11 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
       o.position.x = W / H < 1 ? 0 : -3;
     });
     camera.aspect = W / H;
+    // On narrow screens the camera stops further back; the screens must stay behind it
+    panes.forEach((p, k) => {
+      place(k + 1, pos, look);
+      p.position.z = Math.max(GAP / 2 + 3, pos.z + (k + 1) * GAP + 12);
+    });
     final.uniforms.uAspect.value = flowMat.uniforms.uAspect.value = W / H;
   }
 
@@ -394,6 +413,11 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
         acted = t;
         s.act?.(frame, false);
       }
+    });
+    panes.forEach((p, k) => {
+      const g = k === i ? THREE.MathUtils.smoothstep(f, 0.02, 0.25) * (1 - THREE.MathUtils.smoothstep(f, 0.88, 0.98)) : 0;
+      p.material.uniforms.uShow.value = g;
+      p.visible = g > 0;
     });
     mists.forEach((x) => (x.visible = Math.abs(x.position.z - camera.position.z) < 95));
     airU.uLen.value = 0.03 + speed * 4.5;

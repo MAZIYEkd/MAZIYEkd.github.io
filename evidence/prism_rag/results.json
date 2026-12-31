@@ -1,0 +1,743 @@
+{
+  "date": "2026-12-31",
+  "repo": "https://github.com/MAZIYEkd/prism-rag",
+  "repo_commit": "10de21e494a842e93ff7b2613f865509ca30d7fe",
+  "repo_package_modified": false,
+  "python": "3.13.18",
+  "numpy": "2.6.0",
+  "seed": 20261231,
+  "bootstrap_resamples": 10000,
+  "system_search_kwargs": {
+    "bm25": {
+      "mode": "bm25"
+    },
+    "dense": {
+      "mode": "dense"
+    },
+    "hybrid_default": {
+      "mode": "hybrid"
+    },
+    "hybrid_readme": {
+      "mode": "hybrid",
+      "mmr_lambda": 0.9
+    }
+  },
+  "retrieval": {
+    "scifact_dev_evidence": {
+      "role": "primary",
+      "dataset": "SciFact dev",
+      "source": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+      "sha256": "11c621288d41ac144d29b13b0f8503b3820b7d6e8b1f6ff24dff335c196d76be",
+      "licence": "claims CC BY 4.0; abstracts ODC-By 1.0",
+      "n_documents": 5183,
+      "n_queries": 188,
+      "relevant": "abstracts annotated SUPPORT or CONTRADICT",
+      "index_seconds": 32.3,
+      "mean_query_ms": {
+        "bm25": 6.8,
+        "dense": 31.5,
+        "hybrid_default": 161.7,
+        "hybrid_readme": 163.6
+      },
+      "systems": {
+        "bm25": {
+          "ndcg@10": {
+            "mean": 0.8354,
+            "ci95": [
+              0.7952,
+              0.8753
+            ]
+          },
+          "recall@10": {
+            "mean": 0.9488,
+            "ci95": [
+              0.9177,
+              0.9762
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.8035,
+            "ci95": [
+              0.7569,
+              0.8505
+            ]
+          }
+        },
+        "dense": {
+          "ndcg@10": {
+            "mean": 0.2837,
+            "ci95": [
+              0.2264,
+              0.3425
+            ]
+          },
+          "recall@10": {
+            "mean": 0.3621,
+            "ci95": [
+              0.2943,
+              0.4322
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.263,
+            "ci95": [
+              0.2061,
+              0.3224
+            ]
+          }
+        },
+        "hybrid_default": {
+          "ndcg@10": {
+            "mean": 0.5741,
+            "ci95": [
+              0.5179,
+              0.6316
+            ]
+          },
+          "recall@10": {
+            "mean": 0.7771,
+            "ci95": [
+              0.7156,
+              0.8339
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.5189,
+            "ci95": [
+              0.4582,
+              0.5817
+            ]
+          }
+        },
+        "hybrid_readme": {
+          "ndcg@10": {
+            "mean": 0.5753,
+            "ci95": [
+              0.5195,
+              0.6325
+            ]
+          },
+          "recall@10": {
+            "mean": 0.7904,
+            "ci95": [
+              0.7314,
+              0.8454
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.5172,
+            "ci95": [
+              0.4562,
+              0.5809
+            ]
+          }
+        }
+      },
+      "paired_difference_vs_bm25": {
+        "dense": {
+          "ndcg@10": {
+            "mean": -0.5517,
+            "ci95": [
+              -0.612,
+              -0.493
+            ],
+            "queries_better": 7,
+            "queries_worse": 141
+          },
+          "recall@10": {
+            "mean": -0.5866,
+            "ci95": [
+              -0.6556,
+              -0.517
+            ],
+            "queries_better": 0,
+            "queries_worse": 114
+          },
+          "mrr@10": {
+            "mean": -0.5405,
+            "ci95": [
+              -0.6051,
+              -0.478
+            ],
+            "queries_better": 6,
+            "queries_worse": 139
+          }
+        },
+        "hybrid_default": {
+          "ndcg@10": {
+            "mean": -0.2613,
+            "ci95": [
+              -0.3143,
+              -0.2101
+            ],
+            "queries_better": 15,
+            "queries_worse": 101
+          },
+          "recall@10": {
+            "mean": -0.1716,
+            "ci95": [
+              -0.2271,
+              -0.12
+            ],
+            "queries_better": 1,
+            "queries_worse": 35
+          },
+          "mrr@10": {
+            "mean": -0.2846,
+            "ci95": [
+              -0.3456,
+              -0.2247
+            ],
+            "queries_better": 14,
+            "queries_worse": 98
+          }
+        },
+        "hybrid_readme": {
+          "ndcg@10": {
+            "mean": -0.2601,
+            "ci95": [
+              -0.3123,
+              -0.2094
+            ],
+            "queries_better": 15,
+            "queries_worse": 101
+          },
+          "recall@10": {
+            "mean": -0.1583,
+            "ci95": [
+              -0.2129,
+              -0.1089
+            ],
+            "queries_better": 1,
+            "queries_worse": 32
+          },
+          "mrr@10": {
+            "mean": -0.2863,
+            "ci95": [
+              -0.3481,
+              -0.2257
+            ],
+            "queries_better": 14,
+            "queries_worse": 98
+          }
+        }
+      }
+    },
+    "scifact_dev_cited": {
+      "role": "secondary",
+      "dataset": "SciFact dev, all claims",
+      "n_documents": 5183,
+      "n_queries": 300,
+      "relevant": "all cited_doc_ids, with or without evidence",
+      "systems": {
+        "bm25": {
+          "ndcg@10": {
+            "mean": 0.695,
+            "ci95": [
+              0.652,
+              0.7358
+            ]
+          },
+          "recall@10": {
+            "mean": 0.833,
+            "ci95": [
+              0.7908,
+              0.8729
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.6568,
+            "ci95": [
+              0.6108,
+              0.701
+            ]
+          }
+        },
+        "dense": {
+          "ndcg@10": {
+            "mean": 0.2145,
+            "ci95": [
+              0.1752,
+              0.2563
+            ]
+          },
+          "recall@10": {
+            "mean": 0.2747,
+            "ci95": [
+              0.2267,
+              0.3256
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.2035,
+            "ci95": [
+              0.1636,
+              0.2456
+            ]
+          }
+        },
+        "hybrid_default": {
+          "ndcg@10": {
+            "mean": 0.4596,
+            "ci95": [
+              0.414,
+              0.5046
+            ]
+          },
+          "recall@10": {
+            "mean": 0.6514,
+            "ci95": [
+              0.5972,
+              0.7023
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.4109,
+            "ci95": [
+              0.3634,
+              0.4587
+            ]
+          }
+        },
+        "hybrid_readme": {
+          "ndcg@10": {
+            "mean": 0.4618,
+            "ci95": [
+              0.4167,
+              0.5058
+            ]
+          },
+          "recall@10": {
+            "mean": 0.6626,
+            "ci95": [
+              0.609,
+              0.7126
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.4108,
+            "ci95": [
+              0.3635,
+              0.4584
+            ]
+          }
+        }
+      },
+      "paired_difference_vs_bm25": {
+        "dense": {
+          "ndcg@10": {
+            "mean": -0.4804,
+            "ci95": [
+              -0.527,
+              -0.4322
+            ],
+            "queries_better": 8,
+            "queries_worse": 209
+          },
+          "recall@10": {
+            "mean": -0.5583,
+            "ci95": [
+              -0.6125,
+              -0.5038
+            ],
+            "queries_better": 0,
+            "queries_worse": 175
+          },
+          "mrr@10": {
+            "mean": -0.4533,
+            "ci95": [
+              -0.5036,
+              -0.4016
+            ],
+            "queries_better": 8,
+            "queries_worse": 205
+          }
+        },
+        "hybrid_default": {
+          "ndcg@10": {
+            "mean": -0.2353,
+            "ci95": [
+              -0.2768,
+              -0.1948
+            ],
+            "queries_better": 30,
+            "queries_worse": 153
+          },
+          "recall@10": {
+            "mean": -0.1816,
+            "ci95": [
+              -0.23,
+              -0.1361
+            ],
+            "queries_better": 5,
+            "queries_worse": 64
+          },
+          "mrr@10": {
+            "mean": -0.2459,
+            "ci95": [
+              -0.2929,
+              -0.1996
+            ],
+            "queries_better": 30,
+            "queries_worse": 146
+          }
+        },
+        "hybrid_readme": {
+          "ndcg@10": {
+            "mean": -0.2332,
+            "ci95": [
+              -0.2748,
+              -0.1928
+            ],
+            "queries_better": 30,
+            "queries_worse": 152
+          },
+          "recall@10": {
+            "mean": -0.1704,
+            "ci95": [
+              -0.2163,
+              -0.1257
+            ],
+            "queries_better": 5,
+            "queries_worse": 60
+          },
+          "mrr@10": {
+            "mean": -0.246,
+            "ci95": [
+              -0.2932,
+              -0.1997
+            ],
+            "queries_better": 30,
+            "queries_worse": 145
+          }
+        }
+      }
+    },
+    "jsquad_valid": {
+      "role": "secondary",
+      "dataset": "JSQuAD v1.3 validation (Japanese)",
+      "source": "https://raw.githubusercontent.com/yahoojapan/JGLUE/main/datasets/jsquad-v1.3/valid-v1.3.json",
+      "sha256": "fb0a57a35281ff03bbe7f0e878cff5b577985fbe6fcb242e7e8ddb63d1c0ab11",
+      "licence": "CC BY-SA 4.0",
+      "n_documents": 1145,
+      "n_queries": 500,
+      "relevant": "the one paragraph the question was written from",
+      "sampling": "simple random sample of 500 from 4,442 questions, fixed seed",
+      "index_seconds": 1.2,
+      "mean_query_ms": {
+        "bm25": 2.6,
+        "dense": 6.1,
+        "hybrid_default": 25.9,
+        "hybrid_readme": 30.6
+      },
+      "systems": {
+        "bm25": {
+          "ndcg@10": {
+            "mean": 0.9306,
+            "ci95": [
+              0.9116,
+              0.9485
+            ]
+          },
+          "recall@10": {
+            "mean": 0.97,
+            "ci95": [
+              0.954,
+              0.984
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.918,
+            "ci95": [
+              0.8967,
+              0.9385
+            ]
+          }
+        },
+        "dense": {
+          "ndcg@10": {
+            "mean": 0.796,
+            "ci95": [
+              0.7657,
+              0.8259
+            ]
+          },
+          "recall@10": {
+            "mean": 0.896,
+            "ci95": [
+              0.868,
+              0.922
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.7643,
+            "ci95": [
+              0.7309,
+              0.7973
+            ]
+          }
+        },
+        "hybrid_default": {
+          "ndcg@10": {
+            "mean": 0.8928,
+            "ci95": [
+              0.869,
+              0.9155
+            ]
+          },
+          "recall@10": {
+            "mean": 0.946,
+            "ci95": [
+              0.926,
+              0.964
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.8757,
+            "ci95": [
+              0.8492,
+              0.9012
+            ]
+          }
+        },
+        "hybrid_readme": {
+          "ndcg@10": {
+            "mean": 0.893,
+            "ci95": [
+              0.8694,
+              0.9156
+            ]
+          },
+          "recall@10": {
+            "mean": 0.946,
+            "ci95": [
+              0.926,
+              0.964
+            ]
+          },
+          "mrr@10": {
+            "mean": 0.876,
+            "ci95": [
+              0.8497,
+              0.9014
+            ]
+          }
+        }
+      },
+      "paired_difference_vs_bm25": {
+        "dense": {
+          "ndcg@10": {
+            "mean": -0.1346,
+            "ci95": [
+              -0.1593,
+              -0.1114
+            ],
+            "queries_better": 6,
+            "queries_worse": 130
+          },
+          "recall@10": {
+            "mean": -0.074,
+            "ci95": [
+              -0.098,
+              -0.052
+            ],
+            "queries_better": 0,
+            "queries_worse": 37
+          },
+          "mrr@10": {
+            "mean": -0.1537,
+            "ci95": [
+              -0.1816,
+              -0.1268
+            ],
+            "queries_better": 6,
+            "queries_worse": 130
+          }
+        },
+        "hybrid_default": {
+          "ndcg@10": {
+            "mean": -0.0378,
+            "ci95": [
+              -0.0519,
+              -0.0247
+            ],
+            "queries_better": 12,
+            "queries_worse": 48
+          },
+          "recall@10": {
+            "mean": -0.024,
+            "ci95": [
+              -0.038,
+              -0.012
+            ],
+            "queries_better": 0,
+            "queries_worse": 12
+          },
+          "mrr@10": {
+            "mean": -0.0423,
+            "ci95": [
+              -0.0588,
+              -0.0267
+            ],
+            "queries_better": 12,
+            "queries_worse": 48
+          }
+        },
+        "hybrid_readme": {
+          "ndcg@10": {
+            "mean": -0.0376,
+            "ci95": [
+              -0.0516,
+              -0.0246
+            ],
+            "queries_better": 12,
+            "queries_worse": 47
+          },
+          "recall@10": {
+            "mean": -0.024,
+            "ci95": [
+              -0.038,
+              -0.012
+            ],
+            "queries_better": 0,
+            "queries_worse": 12
+          },
+          "mrr@10": {
+            "mean": -0.042,
+            "ci95": [
+              -0.0585,
+              -0.0264
+            ],
+            "queries_better": 12,
+            "queries_worse": 47
+          }
+        }
+      }
+    }
+  },
+  "claim_verifier": {
+    "task": "SUPPORT vs CONTRADICT given gold rationale sentences; positive = CONTRADICT",
+    "scifact_dev": {
+      "role": "primary",
+      "n_pairs": 209,
+      "n_claims": 188,
+      "n_contradict": 71,
+      "n_support": 138,
+      "confusion": {
+        "tp": 54,
+        "fp": 71,
+        "fn": 17,
+        "tn": 67
+      },
+      "metrics": {
+        "accuracy": {
+          "value": 0.5789,
+          "ci95": [
+            0.5071,
+            0.6522
+          ]
+        },
+        "balanced_accuracy": {
+          "value": 0.623,
+          "ci95": [
+            0.5516,
+            0.6911
+          ]
+        },
+        "precision": {
+          "value": 0.432,
+          "ci95": [
+            0.3305,
+            0.5328
+          ]
+        },
+        "recall": {
+          "value": 0.7606,
+          "ci95": [
+            0.6452,
+            0.8611
+          ]
+        },
+        "specificity": {
+          "value": 0.4855,
+          "ci95": [
+            0.3986,
+            0.5745
+          ]
+        },
+        "f1": {
+          "value": 0.551,
+          "ci95": [
+            0.4444,
+            0.6429
+          ]
+        }
+      },
+      "baselines": {
+        "always_flag_f1": 0.5071,
+        "never_flag_accuracy": 0.6603
+      }
+    },
+    "scifact_train": {
+      "role": "secondary (larger n; nothing was trained on it)",
+      "n_pairs": 564,
+      "n_claims": 505,
+      "n_contradict": 194,
+      "n_support": 370,
+      "confusion": {
+        "tp": 103,
+        "fp": 199,
+        "fn": 91,
+        "tn": 171
+      },
+      "metrics": {
+        "accuracy": {
+          "value": 0.4858,
+          "ci95": [
+            0.4419,
+            0.5298
+          ]
+        },
+        "balanced_accuracy": {
+          "value": 0.4965,
+          "ci95": [
+            0.4518,
+            0.5426
+          ]
+        },
+        "precision": {
+          "value": 0.3411,
+          "ci95": [
+            0.2833,
+            0.4007
+          ]
+        },
+        "recall": {
+          "value": 0.5309,
+          "ci95": [
+            0.4611,
+            0.6029
+          ]
+        },
+        "specificity": {
+          "value": 0.4622,
+          "ci95": [
+            0.4074,
+            0.5169
+          ]
+        },
+        "f1": {
+          "value": 0.4153,
+          "ci95": [
+            0.357,
+            0.4712
+          ]
+        }
+      },
+      "baselines": {
+        "always_flag_f1": 0.5119,
+        "never_flag_accuracy": 0.656
+      }
+    }
+  }
+}
