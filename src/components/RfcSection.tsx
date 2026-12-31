@@ -36,7 +36,7 @@ export const RfcSection: React.FC<RfcSectionProps> = ({ locale, onSelectRfc }) =
                 <div className="note-row-meta mono">
                   <span>{rfc.code}</span>
                   <span>·</span>
-                  <span>{rfc.keyMetricBadge}</span>
+                  <span>{t(rfc.keyMetricBadge, locale)}</span>
                   <span>·</span>
                   <span>{t(rfc.readingTime, locale)}</span>
                 </div>

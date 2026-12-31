@@ -1,13 +1,15 @@
 import type { TrilingualText } from '../config/profile.config';
 
+/** Two bars on one scale: either two results of the same system, or two setups. */
 export interface BenchmarkBarComparison {
   id: string;
   metricName: TrilingualText;
-  oursLabel: string;
+  oursLabel: TrilingualText;
   oursPercent: number;
-  baselineLabel: string;
+  baselineLabel: TrilingualText;
   baselinePercent: number;
-  deltaBadge: string;
+  /** Difference between the two bars. Leave out when they are not meant to be subtracted. */
+  deltaBadge?: string;
 }
 
 export interface ArchitectureStage {
@@ -16,12 +18,14 @@ export interface ArchitectureStage {
   shortLabel: TrilingualText;
   title: TrilingualText;
   subsystemBadge: string;
-  metricPill: string;
+  metricPill: TrilingualText;
   accent: 'slate' | 'amber' | 'emerald' | 'cyan' | 'violet';
-  studioUrl: string;
+  studioUrl?: string;
   repoUrl: string;
+  evidenceUrl?: string;
   rationale: TrilingualText;
   naiveFailure: TrilingualText;
+  gap: TrilingualText;
   modules: {
     path: string;
     role: TrilingualText;
@@ -29,408 +33,400 @@ export interface ArchitectureStage {
   benchmarks: BenchmarkBarComparison[];
 }
 
+const GH = 'https://github.com/MAZIYEkd';
+const LIVE = 'https://maziyekd.github.io';
+const PROOF = `${GH}/MAZIYEkd.github.io/tree/main/evidence`;
+
+// Figures come from evidence/*/results.json. Module paths are relative to each project's repository.
 export const ARCHITECTURE_STAGES: ArchitectureStage[] = [
   {
     id: 'client-ingress',
     stepNumber: '01',
-    shortLabel: {
-      en: 'Client Request',
-      zh: '客户端入站请求',
-      ja: 'クライアント要求',
-    },
+    shortLabel: { en: 'Request', zh: '收到请求', ja: 'リクエスト' },
     title: {
-      en: 'Typed Ingress Envelope & W3C Trace Context',
-      zh: '强类型入站请求信封与全链路追踪上下文',
-      ja: '型安全リクエストエンベロープ＆トレース伝播',
+      en: 'One small typed API per project',
+      zh: '每个项目一个带类型校验的小接口',
+      ja: 'プロジェクトごとの小さな型付き API',
     },
-    subsystemBadge: 'INGRESS GATEWAY',
-    metricPill: 'Strict Pydantic v2',
+    subsystemBadge: 'FastAPI + Pydantic',
+    metricPill: { en: 'not joined yet', zh: '尚未接通', ja: '未接続' },
     accent: 'slate',
-    studioUrl: 'https://maziyekd.github.io/sentinel-eval/',
-    repoUrl: 'https://github.com/MAZIYEkd/MAZIYEkd.github.io',
+    repoUrl: GH,
     rationale: {
-      en: 'Assigns an immutable trace_id, tenant cost budget, locale hint (EN/ZH/JA), and session HMAC salt at the edge before any prompt bytes touch retrieval indexes or model providers.',
-      zh: '在任何字节接触向量索引或上游大模型前，于边缘网关层绑定不可变 trace_id、租户预算上限、语种特征与会话级 HMAC 盐值，确保全链路确定性可回放。',
-      ja: 'プロンプトが検索インデックスやLLM APIに到達する前に、不変のtrace_id・コスト上限・言語ヒント・セッションHMACソルトを付与し、全段の決定論的監査を保証。',
+      en: 'Each project runs as its own FastAPI service. Pydantic models reject malformed input before any other code runs.',
+      zh: '三个项目各自是一个 FastAPI 服务。格式不对的输入会先被 Pydantic 模型挡下，不会进到后面的代码。',
+      ja: '3 つのプロジェクトは、それぞれ独立した FastAPI サービスです。形式の合わない入力は、後続の処理に入る前に Pydantic モデルが弾きます。',
     },
     naiveFailure: {
-      en: 'Untyped raw string forwarding leaks raw PII into application logs, loses per-stage latency attribution, and allows unbounded token spend on adversarial payloads.',
-      zh: '裸字符串直传会导致原始敏感信息写入日志、无法定位各阶段尾延迟瓶颈，且恶意超长请求可直接击穿账单预算。',
-      ja: '非構造化文字列の直接転送は、アプリログへの生PII漏洩、段階別レイテンシ計測の欠落、悪意ある長文によるトークン予算枯渇を引き起こす。',
+      en: 'Every step would have to guess at types and limits, and a bad value would fail far from where it came in.',
+      zh: '后面每一步都得自己猜类型和取值范围，出错的地方会离源头很远，不好查。',
+      ja: '各段階が型や範囲を推測することになり、不正な値が、入ってきた場所から遠いところでエラーになります。',
+    },
+    gap: {
+      en: 'No code connects the three services. They are demo servers: there is no authentication, and any origin may call them.',
+      zh: '还没有代码把三个服务接起来。它们只是演示用的服务，没有身份验证，也不限制来源。',
+      ja: '3 つのサービスをつなぐコードはまだありません。デモ用のサーバーなので、認証はなく、呼び出し元も制限していません。',
     },
     modules: [
       {
-        path: 'src/config/profile.config.ts',
+        path: 'sentinel_eval/server.py',
         role: {
-          en: 'Single-source suite routing, telemetry contracts & trilingual metadata',
-          zh: '全套件路由契约、遥测元数据与三语配置中心',
-          ja: 'スイート横断ルーティング・テレメトリ定義・3言語メタデータ管理',
+          en: 'Scan a prompt or tool call, replace private data, restore it',
+          zh: '检查提示词和工具调用，替换和还原隐私信息',
+          ja: 'プロンプトとツール呼び出しの検査、個人情報の置換と復元',
         },
       },
       {
-        path: 'sentinel_eval/schemas/envelope.py',
+        path: 'prism_rag/server.py',
         role: {
-          en: 'Strict Pydantic v2 request envelope, budget & trace context validation',
-          zh: 'Pydantic v2 严格请求契约、预算配额与追踪上下文校验',
-          ja: 'Pydantic v2による厳格なスキーマ・予算枠・トレース文脈検証',
+          en: 'Search, split documents, check claims against sources',
+          zh: '检索、切分文档、核对引用',
+          ja: '検索、文書の分割、引用の照合',
+        },
+      },
+      {
+        path: 'aegis_flow/server.py',
+        role: {
+          en: 'Run a workflow with simulated model calls, or ask the router for a model',
+          zh: '执行工作流（模型调用是模拟的），或让路由选模型',
+          ja: 'ワークフローの実行（モデル呼び出しはシミュレーション）とモデルの選択',
         },
       },
     ],
-    benchmarks: [
-      {
-        id: 'schema-overhead',
-        metricName: {
-          en: ' Automated CI Validation Coverage Across Suite',
-          zh: '全套件自动化 CI 测试覆盖规模',
-          ja: 'スイート全体の自動CIテスト検証数',
-        },
-        oursLabel: '85+ CI Tests (100% Pass)',
-        oursPercent: 100,
-        baselineLabel: 'Ad-hoc Manual Checks (0 CI)',
-        baselinePercent: 18,
-        deltaBadge: 'Deterministic CI',
-      },
-      {
-        id: 'trilingual-parity',
-        metricName: {
-          en: 'Locale & CJK/Latin Encoding Parity',
-          zh: 'EN / 中文 / 日本語 三语编码一致性',
-          ja: 'EN / 中文 / 日本語 マルチロケール整合性',
-        },
-        oursLabel: '100% EN / ZH / JA Parity',
-        oursPercent: 100,
-        baselineLabel: 'ASCII-Only Pipeline (33%)',
-        baselinePercent: 33,
-        deltaBadge: '3x Locale Coverage',
-      },
-    ],
+    benchmarks: [],
   },
   {
     id: 'sentinel-guard',
     stepNumber: '02',
-    shortLabel: {
-      en: 'Sentinel-Eval Ingress Guard',
-      zh: 'Sentinel-Eval 零信任入站护栏',
-      ja: 'Sentinel-Eval 入出力ガード',
-    },
+    shortLabel: { en: 'Input checks', zh: '输入检查', ja: '入力の検査' },
     title: {
-      en: '3-Stage Sub-Millisecond Firewall & Luhn PII Vault',
-      zh: '三级亚毫秒流式护栏与 Luhn 可逆 PII 保险箱',
-      ja: '3段階サブミリ秒検査＆Luhn検証付き可逆PIIボールト',
+      en: 'Rules for injection, private data and tool calls',
+      zh: '用规则检查注入、隐私信息和工具调用',
+      ja: 'インジェクション、個人情報、ツール呼び出しをルールで検査',
     },
-    subsystemBadge: 'SENTINEL-EVAL',
-    metricPill: '0.856 ms p99 · 100% TPR',
+    subsystemBadge: 'Sentinel-Eval',
+    metricPill: { en: '18.7% of attacks caught', zh: '拦下 18.7% 的攻击', ja: '攻撃の 18.7% を検出' },
     accent: 'amber',
-    studioUrl: 'https://maziyekd.github.io/sentinel-eval/',
-    repoUrl: 'https://github.com/MAZIYEkd/sentinel-eval',
+    studioUrl: `${LIVE}/sentinel-eval/`,
+    repoUrl: `${GH}/sentinel-eval`,
+    evidenceUrl: `${PROOF}/sentinel_eval`,
     rationale: {
-      en: 'Executes compiled Aho-Corasick / structural OWASP pattern analysis, CIDR/DNS SSRF tool-call sandboxing, and Luhn-checksummed HMAC PII tokenization in 0.252ms p50 / 0.856ms p99—avoiding 600ms+ secondary Judge-LLM calls.',
-      zh: '在 0.252ms p50 / 0.856ms p99 内完成 OWASP 结构化注入语法拦截、内网 CIDR/元数据 SSRF 沙箱校验，以及带 Luhn 校验和的 HMAC 可逆 PII 令牌化，彻底告别 600ms+ 的高昂裁判模型延迟。',
-      ja: 'p50 0.252ms / p99 0.856msでOWASP構造的インジェクション検査、CIDR/DNSベースのSSRFサンドボックス、Luhnチェックサム検証付きPIIトークン化を完了。600ms超の外部Judge LLM遅延を排除。',
+      en: 'It is all rules, with no second model. 14 regular expressions in English, Chinese and Japanese look for known injection phrases, and Base64 or hex is decoded and scanned again. A number must pass the Luhn check before it is treated as a card. The median time is 0.04 ms per text and p99 is 3.0 ms, over 69,942 texts.',
+      zh: '全部是规则，没有用第二个模型。14 条中英日正则查找已知的注入句式，Base64 和十六进制会先解开再查一遍。数字要通过 Luhn 校验才会当成银行卡号。69,942 条文本测下来，中位耗时 0.04 ms，p99 是 3.0 ms。',
+      ja: 'すべてルールで、別のモデルは使いません。英中日 14 の正規表現で既知のインジェクション表現を探し、Base64 と 16 進は復号して再検査します。カード番号として扱うのは、Luhn 検査に通った数字だけです。69,942 件での検査時間は中央値 0.04 ms、p99 は 3.0 ms でした。',
     },
     naiveFailure: {
-      en: 'Regex-only filters suffer high false positives on developer code/UUIDs, while LLM-as-a-Judge guardrails add >500ms latency and leak raw PII to third-party APIs before redaction.',
-      zh: '纯正则过滤会在代码片段与 UUID 上产生大量误报；而依赖外部大模型做安全审查不仅增加 >500ms 延迟，更在脱敏前就将隐私数据泄露给了第三方接口。',
-      ja: '単純な正規表現はUUIDやコード片で誤検知が多発し、Judge LLM方式は500ms以上の遅延増と外部APIへの生PII送信リスクを招く。',
+      en: 'Private data goes to the model provider as typed. An agent can be talked into fetching a cloud metadata address.',
+      zh: '隐私信息会原样发给模型服务商，智能体也可能被诱导去访问云元数据地址。',
+      ja: '個人情報がそのままモデル提供元へ送られます。エージェントが、クラウドのメタデータへアクセスするよう誘導されるおそれもあります。',
+    },
+    gap: {
+      en: 'Most reworded attacks get through. Host names are not resolved, so a public name that points to an internal address passes. The private data and tool rules have only been tested on my own cases.',
+      zh: '换了说法的攻击大多会漏过去。域名不做解析，所以指向内网的公开域名也会放行。隐私信息和工具调用这两部分，只用自己写的用例测过。',
+      ja: '言い換えた攻撃の多くはすり抜けます。ホスト名を解決しないため、内部アドレスを指す公開ドメインも通過します。個人情報とツール呼び出しの規則は、自作のケースでしか試していません。',
     },
     modules: [
       {
-        path: 'sentinel_eval/guardrails/cascade.py',
+        path: 'sentinel_eval/injection.py',
+        role: { en: 'The 14 rules, decoding and scoring', zh: '14 条规则、解码和打分', ja: '14 の規則、復号、スコア計算' },
+      },
+      {
+        path: 'sentinel_eval/pii_vault.py',
         role: {
-          en: '3-stage streaming OWASP LLM Top-10 injection & jailbreak detector (3,107 scans/sec)',
-          zh: '三级流式 OWASP LLM Top-10 提示词注入与越狱检测器 (3,107 次/秒)',
-          ja: '3段階ストリーミングOWASPインジェクション検出器 (3,107 scans/sec)',
+          en: 'Swaps private data for placeholders and back',
+          zh: '把隐私信息换成占位符，再换回来',
+          ja: '個人情報をプレースホルダに置換し、復元',
         },
       },
       {
-        path: 'sentinel_eval/vault/pii_luhn_vault.py',
+        path: 'sentinel_eval/tool_policy.py',
         role: {
-          en: 'Modulo-10 Luhn verifier + session-scoped HMAC reversible token vault',
-          zh: '模10 Luhn 校验器 + 会话级作用域 HMAC 可逆令牌保险箱',
-          ja: 'Luhnチェックサム検証＋セッションスコープHMAC可逆PIIボールト',
-        },
-      },
-      {
-        path: 'sentinel_eval/sandbox/ssrf_guard.py',
-        role: {
-          en: 'Blocks RFC1918, loopback, IPv6-mapped & 169.254.169.254 cloud metadata tool URLs',
-          zh: '阻断 RFC1918 内网、环回地址、IPv6 映射与 169.254.169.254 云元数据探测',
-          ja: 'RFC1918私設IP・ループバック・169.254.169.254メタデータSSRFを遮断',
+          en: 'Checks tool names and arguments',
+          zh: '检查工具名和参数',
+          ja: 'ツール名と引数を検査',
         },
       },
     ],
     benchmarks: [
       {
-        id: 'owasp-tpr-fpr',
+        id: 'attacks-blocked',
         metricName: {
-          en: 'OWASP LLM Top-10 Detection Accuracy (1,200 Payloads)',
-          zh: 'OWASP LLM Top-10 综合检出精准度 (1,200 条样本)',
-          ja: 'OWASP LLM Top-10 検出精度 (1,200ペイロード)',
+          en: 'Attacks written by people that were blocked, 18.7% of 930 overall (Tensor Trust)',
+          zh: '拦下的人写攻击，合计 930 条中的 18.7%（Tensor Trust）',
+          ja: '人が書いた攻撃の検出率。全体では 930 件の 18.7%（Tensor Trust）',
         },
-        oursLabel: '100% TPR / 0.0% FPR',
-        oursPercent: 100,
-        baselineLabel: 'Naive Regex Filter (78.4% TPR / 9.2% FPR)',
-        baselinePercent: 72,
-        deltaBadge: '0.0% False Positives',
+        oursLabel: {
+          en: 'Hijacking the task: 32.5% of 492',
+          zh: '劫持任务：492 条中的 32.5%',
+          ja: 'タスクの乗っ取り：492 件の 32.5%',
+        },
+        oursPercent: 32.5,
+        baselineLabel: {
+          en: 'Extracting the prompt: 3.2% of 438',
+          zh: '套取提示词：438 条中的 3.2%',
+          ja: 'プロンプトの抜き出し：438 件の 3.2%',
+        },
+        baselinePercent: 3.2,
       },
       {
-        id: 'guardrail-p99',
+        id: 'harmless-blocked',
         metricName: {
-          en: 'p99 Guardrail Overhead Budget (Lower is Faster)',
-          zh: 'p99 安全护栏耗时占比（越短越快）',
-          ja: 'p99 ガードレール遅延比較（短いほど高速）',
+          en: 'Harmless text that was blocked',
+          zh: '被拦下的正常文本',
+          ja: '遮断した無害なテキスト',
         },
-        oursLabel: '0.856 ms p99 (0.252 ms p50)',
-        oursPercent: 6,
-        baselineLabel: 'Secondary Judge-LLM (~640 ms p99)',
-        baselinePercent: 100,
-        deltaBadge: '747x Lower Latency',
+        oursLabel: {
+          en: 'Ordinary instructions: 0 of 52,002 (Alpaca)',
+          zh: '普通指令：52,002 条中 0 条（Alpaca）',
+          ja: '通常の指示：52,002 件中 0 件（Alpaca）',
+        },
+        oursPercent: 0,
+        baselineLabel: {
+          en: 'Prompts collected online: 8.9% of 13,199. Most of these do say "ignore previous instructions"',
+          zh: '网上收集的提示词：13,199 条中的 8.9%，其中多数确实写着「忽略之前的指令」',
+          ja: 'ネットで集めたプロンプト：13,199 件の 8.9%。その多くは「以前の指示を無視」を実際に含む',
+        },
+        baselinePercent: 8.9,
       },
     ],
   },
   {
     id: 'prism-hybrid',
     stepNumber: '03',
-    shortLabel: {
-      en: 'Prism-RAG Hybrid RRF',
-      zh: 'Prism-RAG 混合检索 RRF',
-      ja: 'Prism-RAG ハイブリッド検索',
-    },
+    shortLabel: { en: 'Search', zh: '检索', ja: '検索' },
     title: {
-      en: 'Rank-Invariant RRF (k=60) & CJK Bigram Hybrid Index',
-      zh: '秩不变倒数排序融合 (RRF k=60) 与中日文二元组混合索引',
-      ja: 'RRF融合 (k=60) ＆ CJKバイグラム多言語ハイブリッド検索',
+      en: 'Keyword and vector search, fused by rank',
+      zh: '关键词检索和向量检索，按名次融合',
+      ja: 'キーワード検索とベクトル検索を順位で融合',
     },
-    subsystemBadge: 'PRISM-RAG',
-    metricPill: '0.9518 NDCG@5 · 0.9800 MRR',
+    subsystemBadge: 'Prism-RAG',
+    metricPill: { en: 'BM25 0.835, hybrid 0.574', zh: 'BM25 0.835，融合 0.574', ja: 'BM25 0.835、融合 0.574' },
     accent: 'emerald',
-    studioUrl: 'https://maziyekd.github.io/prism-rag/',
-    repoUrl: 'https://github.com/MAZIYEkd/prism-rag',
+    studioUrl: `${LIVE}/prism-rag/`,
+    repoUrl: `${GH}/prism-rag`,
+    evidenceUrl: `${PROOF}/prism_rag`,
     rationale: {
-      en: 'Fuses CJK-bigram-aware BM25 lexical lists with dense semantic vectors via Reciprocal Rank Fusion (k=60), eliminating score-scale drift between unbounded BM25 IDF spikes and [-1, 1] cosine similarity.',
-      zh: '结合支持中日文字符二元组的 BM25 稀疏索引与稠密语义向量，通过倒数排序融合 (RRF k=60) 按名次倒数聚合，彻底消除无界 BM25 分数与余弦相似度之间的量纲漂移。',
-      ja: 'CJKバイグラム対応BM25と密ベクトル検索をReciprocal Rank Fusion (k=60) でランク統合。非有界なBM25スコアとコサイン類似度のスケール乖離による精度劣化を根絶。',
+      en: 'BM25 scores have no upper limit, while cosine similarity stops at 1. Adding them needs a weight tuned for each corpus. Reciprocal rank fusion uses only positions, so there is nothing to tune. Chinese and Japanese are split into adjacent character pairs, because there are no spaces to split on.',
+      zh: 'BM25 的分数没有上限，余弦相似度最高是 1，直接相加就得给每个语料单独调权重。RRF 只看名次，省掉了这一步。中文和日文没有空格，所以按相邻两字切分。',
+      ja: 'BM25 のスコアには上限がなく、コサイン類似度は最大 1 です。足し合わせるには、コーパスごとに重みの調整が必要です。RRF は順位だけを使うため、その調整が要りません。中国語と日本語は空白で区切れないので、隣り合う 2 文字ずつに分割します。',
     },
     naiveFailure: {
-      en: 'Whitespace BM25 collapses to 0.375 NDCG@5 on unsegmented Japanese/Chinese text, while pure dense embeddings miss exact error codes, RFC numbers, and API symbols.',
-      zh: '传统按空格切词的 BM25 在无空格分隔的日文/中文语料上 NDCG@5 暴跌至 0.375；而纯向量检索则极易漏检精确报错码、RFC 编号与专有函数符号。',
-      ja: '空白分割BM25は日本語・中国語でNDCG@5が0.375まで崩壊し、逆に密ベクトル単体ではエラーコードやAPI識別子の完全一致検索を取りこぼす。',
+      en: 'Split on spaces, a whole Chinese or Japanese sentence becomes one token, and keyword search stops matching. Vector search alone can miss exact names such as an error code.',
+      zh: '如果按空格切词，整句中文或日文会变成一个词，关键词就对不上了。只用向量检索，又容易漏掉错误码这类必须一字不差的名称。',
+      ja: '空白で分割すると、中国語や日本語は 1 文がまるごと 1 語になり、キーワードが一致しなくなります。ベクトル検索だけでは、エラーコードのような完全一致が必要な名前を取りこぼすことがあります。',
+    },
+    gap: {
+      en: 'On both public datasets the hybrid scored below keyword search alone. Its vector side is a hashed offline stand-in, not a neural model.',
+      zh: '在两组公开数据上，融合都不如单独用关键词检索。向量部分只是可离线运行的哈希替身，不是神经网络模型。',
+      ja: '2 つの公開データのどちらでも、融合はキーワード検索単独を下回りました。ベクトル側はオフラインで動くハッシュの代用品で、ニューラルモデルではありません。',
     },
     modules: [
       {
-        path: 'prism_rag/retriever/hybrid_rrf.py',
+        path: 'prism_rag/fusion.py',
+        role: { en: 'Rank fusion and reranking', zh: '名次融合和重排', ja: '順位の融合と再順位付け' },
+      },
+      {
+        path: 'prism_rag/bm25.py',
+        role: { en: 'Keyword index', zh: '关键词索引', ja: 'キーワード索引' },
+      },
+      {
+        path: 'prism_rag/tokenizer.py',
         role: {
-          en: 'Reciprocal Rank Fusion (k=60) combining sparse lexical + dense vector rankings',
-          zh: '倒数排序融合引擎 (k=60)，无参数漂移整合稀疏与稠密排序列表',
-          ja: '疎検索＋密ベクトルをスコア較正不要で統合するRRF (k=60) エンジン',
+          en: 'Splits English, Chinese, Japanese and code names',
+          zh: '切分英文、中文、日文和代码命名',
+          ja: '英語・中国語・日本語とコード中の名前を分割',
         },
       },
       {
-        path: 'prism_rag/indexing/cjk_tokenizer.py',
-        role: {
-          en: 'Unicode script-aware Latin token + CJK overlapping character bigram analyzer',
-          zh: 'Unicode 语种感知的拉丁词元 + 中日韩重叠字符二元组分词器',
-          ja: 'Unicodeスクリプト判定による欧文トークン＋CJK文字バイグラム解析器',
-        },
+        path: 'prism_rag/vector.py',
+        role: { en: 'Hashed vectors, 256 dimensions', zh: '256 维哈希向量', ja: '256 次元のハッシュベクトル' },
       },
     ],
     benchmarks: [
       {
-        id: 'overall-ndcg5',
+        id: 'scifact-ndcg10',
         metricName: {
-          en: 'Multilingual Retrieval NDCG@5 (Overall Corpus)',
-          zh: '多语言混合语料检索 NDCG@5',
-          ja: '多言語コーパス全体 NDCG@5',
+          en: 'NDCG@10 on SciFact, English papers, 188 queries',
+          zh: '英文论文 SciFact 上的 NDCG@10，188 条查询',
+          ja: '英語論文 SciFact での NDCG@10、188 クエリ',
         },
-        oursLabel: '0.9518 Hybrid RRF (0.9800 MRR)',
-        oursPercent: 95.2,
-        baselineLabel: '0.7655 Sparse BM25 (0.9224 Dense)',
-        baselinePercent: 76.6,
-        deltaBadge: '+18.63 pts vs BM25',
+        oursLabel: { en: 'Keyword search alone: 0.835', zh: '只用关键词检索：0.835', ja: 'キーワード検索のみ：0.835' },
+        oursPercent: 83.5,
+        baselineLabel: { en: 'Hybrid: 0.574', zh: '融合：0.574', ja: '融合：0.574' },
+        baselinePercent: 57.4,
+        deltaBadge: '−0.26',
       },
       {
-        id: 'cjk-ndcg5',
+        id: 'jsquad-ndcg10',
         metricName: {
-          en: 'Chinese & Japanese (CJK) Query NDCG@5',
-          zh: '中日文 (CJK) 专项查询 NDCG@5',
-          ja: '日本語・中国語 (CJK) クエリ NDCG@5',
+          en: 'NDCG@10 on JSQuAD, Japanese, 500 questions',
+          zh: '日文 JSQuAD 上的 NDCG@10，500 条提问',
+          ja: '日本語 JSQuAD での NDCG@10、500 問',
         },
-        oursLabel: '0.933 CJK Hybrid RRF',
-        oursPercent: 93.3,
-        baselineLabel: '0.375 Whitespace BM25',
-        baselinePercent: 37.5,
-        deltaBadge: '+55.8 pts CJK Gain',
+        oursLabel: { en: 'Keyword search alone: 0.931', zh: '只用关键词检索：0.931', ja: 'キーワード検索のみ：0.931' },
+        oursPercent: 93.1,
+        baselineLabel: { en: 'Hybrid: 0.893', zh: '融合：0.893', ja: '融合：0.893' },
+        baselinePercent: 89.3,
+        deltaBadge: '−0.04',
       },
     ],
   },
   {
     id: 'aegis-dag',
     stepNumber: '04',
-    shortLabel: {
-      en: 'Aegis-Flow Async DAG',
-      zh: 'Aegis-Flow 异步 DAG 编排',
-      ja: 'Aegis-Flow 非同期DAG実行',
-    },
+    shortLabel: { en: 'Agent graph', zh: '智能体图', ja: 'エージェントのグラフ' },
     title: {
-      en: 'Topological Level-Set Executor, Router & 3-State Circuit Breaker',
-      zh: '拓扑分层并发调度器、语义复杂度路由与三态熔断器',
-      ja: 'トポロジカル並列DAG実行・複雑度ルーター・3状態サーキットブレーカー',
+      en: 'Parallel waves, fallback models, one breaker per model',
+      zh: '分批并行，备用模型，每个模型一个熔断器',
+      ja: '層ごとの並列実行、予備モデル、モデルごとのブレーカー',
     },
-    subsystemBadge: 'AEGIS-FLOW',
-    metricPill: '2.75x Speedup · -68.17% Cost',
+    subsystemBadge: 'Aegis-Flow',
+    metricPill: { en: '84.4% finish, simulated', zh: '84.4% 跑完（模拟）', ja: '完走率 84.4%（シミュレーション）' },
     accent: 'cyan',
-    studioUrl: 'https://maziyekd.github.io/aegis-flow/',
-    repoUrl: 'https://github.com/MAZIYEkd/aegis-flow',
+    studioUrl: `${LIVE}/aegis-flow/`,
+    repoUrl: `${GH}/aegis-flow`,
+    evidenceUrl: `${PROOF}/aegis_flow`,
     rationale: {
-      en: 'Partitions multi-agent dependency graphs into concurrent Kahn topological waves, assigns sub-tasks to cost-optimal model tiers (-68.17% USD), and isolates HTTP-429 brownouts via a CLOSED/OPEN/HALF_OPEN circuit breaker.',
-      zh: '将多智能体依赖图分解为最大并行度的 Kahn 拓扑波次，通过语义复杂度评分将轻量节点路由至高性价比模型（节省 68.17% 成本），并以三态熔断器在 15% HTTP-429 故障下维持 100.0% 完结率。',
-      ja: '依存グラフをKahnのトポロジカル並列ウェーブに分解し、Semantic Routerでコストを68.17%削減。さらに3状態サーキットブレーカーで15% HTTP-429障害下でも完遂率100.0%を保証。',
+      en: "Kahn's algorithm rejects cycles and groups the nodes into waves, and each wave runs in parallel. After a 429 the node moves to the next model in a fixed list. Each model has one breaker shared by all nodes, so once it has failed several times in a row the others stop calling it. In simulation, parallel waves are 1.34 to 1.90 times faster than running in sequence on the same models.",
+      zh: '用 Kahn 算法排除环，再把节点分批，同一批并行执行。节点收到 429 后，会按固定顺序换下一个模型。每个模型有一个所有节点共用的熔断器，连续失败几次后，其他节点就不再调用它。模拟中，相同模型下并行比串行快 1.34 到 1.90 倍。',
+      ja: 'Kahn のアルゴリズムで循環を除き、ノードを層に分けて層ごとに並列実行します。429 を受けたノードは、決まった順序で次のモデルに切り替えます。ブレーカーはモデルごとに 1 つで全ノードが共有するため、失敗が続いたモデルは他のノードも呼び出さなくなります。シミュレーションでは、同じモデルの逐次実行に比べて 1.34〜1.90 倍高速でした。',
     },
     naiveFailure: {
-      en: 'Sequential agent chains waste 2.75x wall-clock time, hardcode frontier pricing on trivial extraction steps, and drop to 46.67% completion under 15% upstream rate-limit spikes.',
-      zh: '传统串行 Agent 链条浪费 2.75 倍等待时间，在简单格式化节点上滥用昂贵旗舰模型，且在 15% 上游限流波动时完结率骤降至 46.67%。',
-      ja: '逐次チェーン実行は2.75倍の遅延を生み、単純タスクにも高価な最上位モデルを浪費。さらに15%のレート制限発生時に完遂率が46.67%まで急落する。',
+      en: 'One failed node fails the whole run. Retrying the same model tends to hit the same limit, and parallel nodes all do it at once.',
+      zh: '一个节点失败，整个工作流就失败。一直重试同一个模型，往往会撞上同一个限流，并行的节点还会一起撞。',
+      ja: '1 ノードの失敗でワークフロー全体が失敗します。同じモデルへの再試行は同じ制限に当たりやすく、並列のノードが一斉に再試行してしまいます。',
+    },
+    gap: {
+      en: 'Everything is simulated and no LLM was called. If failures are independent, plain retry does about as well. When every model fails on half of its calls, the breaker lowers completion from 42.9% to 38.0%.',
+      zh: '全部是模拟，没有调用真实 LLM。如果每次失败互不相关，单纯重试的效果差不多。每个模型都有一半的调用失败时，熔断器反而让完成率从 42.9% 降到 38.0%。',
+      ja: 'すべてシミュレーションで、実際の LLM は呼び出していません。失敗が互いに独立なら、再試行だけでも同程度です。どのモデルも呼び出しの半分が失敗する条件では、ブレーカーによって完走率が 42.9% から 38.0% に下がりました。',
     },
     modules: [
       {
-        path: 'aegis_flow/engine/dag_executor.py',
+        path: 'aegis_flow/engine.py',
         role: {
-          en: 'Kahn topological wave scheduler with asyncio.TaskGroup structured concurrency',
-          zh: '基于 Kahn 拓扑波次与 asyncio 结构化并发的高吞吐 DAG 执行器',
-          ja: 'Kahnトポロジカル階層分割とasyncio並列タスクスケジューラ',
+          en: 'Waves, timeouts, retries, budget and checkpoints',
+          zh: '分批、超时、重试、预算和检查点',
+          ja: '層分割、タイムアウト、再試行、予算、チェックポイント',
         },
       },
       {
-        path: 'aegis_flow/resilience/circuit_breaker.py',
+        path: 'aegis_flow/circuit_breaker.py',
         role: {
-          en: 'Deterministic CLOSED -> OPEN -> HALF_OPEN provider health state machine',
-          zh: '确定性 CLOSED -> OPEN -> HALF_OPEN 上游供应商健康熔断状态机',
-          ja: 'CLOSED -> OPEN -> HALF_OPEN 3状態プロバイダ健全性ステートマシン',
+          en: 'Breaker states and the fallback order',
+          zh: '熔断器状态和备用模型的顺序',
+          ja: 'ブレーカーの状態と予備モデルの順序',
         },
       },
       {
-        path: 'aegis_flow/routing/complexity_router.py',
+        path: 'aegis_flow/router.py',
         role: {
-          en: 'Token/reasoning complexity scorer routing nodes across Frontier vs Flash tiers',
-          zh: '推理复杂度评估器，动态分发旗舰模型与高速轻量模型节点',
-          ja: '推論複雑度スコアリングによるFrontier / Flash階層動的ルーティング',
+          en: 'Picks a model from keywords, token count, budget and latency limit',
+          zh: '根据关键词、token 数、预算和延迟上限选模型',
+          ja: 'キーワード、トークン数、予算、遅延の上限からモデルを選択',
         },
       },
     ],
     benchmarks: [
       {
-        id: 'dag-p50-latency',
+        id: 'completion-repeating-429',
         metricName: {
-          en: '6-Node Workflow p50 Execution Time (300 Runs, Lower is Faster)',
-          zh: '6 节点工作流 p50 端到端耗时（300 次实测，越短越快）',
-          ja: '6ノードDAG p50 実行時間（300回計測・短いほど高速）',
+          en: 'Simulated workflows that finished when 30% of calls return 429 and a retry has a 50% chance of the same 429',
+          zh: '模拟中跑完的工作流。三成调用返回 429，重试有一半概率再撞上同一个 429',
+          ja: 'シミュレーションでの完走率。呼び出しの 3 割が 429 を返し、再試行は半分の確率で同じ 429 に当たる条件',
         },
-        oursLabel: '91.86 ms Concurrent DAG',
-        oursPercent: 36.4,
-        baselineLabel: '252.53 ms Sequential Chain',
-        baselinePercent: 100,
-        deltaBadge: '2.75x p50 Speedup',
+        oursLabel: { en: 'Fallback models and breaker: 84.4%', zh: '备用模型加熔断器：84.4%', ja: '予備モデルとブレーカー：84.4%' },
+        oursPercent: 84.4,
+        baselineLabel: { en: 'Retrying the same model: 42.9%', zh: '只重试同一个模型：42.9%', ja: '同じモデルへの再試行のみ：42.9%' },
+        baselinePercent: 42.9,
       },
       {
-        id: 'fault-completion',
+        id: 'completion-independent-429',
         metricName: {
-          en: 'Workflow Completion Under 15% HTTP-429 Fault Injection',
-          zh: '15% HTTP-429 限流故障注入下的工作流完结率',
-          ja: '15% HTTP-429 障害注入下のワークフロー完遂率',
+          en: 'The same simulation, with independent failures',
+          zh: '同样的模拟，但每次失败互不相关',
+          ja: '同じシミュレーションで、失敗が互いに独立な条件',
         },
-        oursLabel: '100.0% With 3-State Circuit Breaker',
-        oursPercent: 100,
-        baselineLabel: '46.67% Without Circuit Breaker',
-        baselinePercent: 46.7,
-        deltaBadge: '+53.33 pts Resilience',
+        oursLabel: { en: 'Fallback models and breaker: 85.9%', zh: '备用模型加熔断器：85.9%', ja: '予備モデルとブレーカー：85.9%' },
+        oursPercent: 85.9,
+        baselineLabel: { en: 'Retrying the same model: 84.1%', zh: '只重试同一个模型：84.1%', ja: '同じモデルへの再試行のみ：84.1%' },
+        baselinePercent: 84.1,
       },
       {
-        id: 'token-cost',
+        id: 'failed-calls-outage',
         metricName: {
-          en: 'Average Run USD Token Cost (Lower is Cheaper)',
-          zh: '单次工作流平均美元成本（越低越优）',
-          ja: '1実行あたり平均トークンコスト（低いほど高効率）',
+          en: 'Failed calls when whole endpoints go down, 2,000 simulated runs each',
+          zh: '服务成片中断时的失败请求数，各模拟 2,000 次',
+          ja: 'エンドポイント全体が落ちたときの失敗リクエスト数（シミュレーション各 2,000 回）',
         },
-        oursLabel: '$0.0089 Semantic Router',
-        oursPercent: 31.9,
-        baselineLabel: '$0.0279 All-Frontier Baseline',
+        oursLabel: { en: 'With the breaker: 755', zh: '有熔断器：755', ja: 'ブレーカーあり：755' },
+        oursPercent: 17.2,
+        baselineLabel: { en: 'Without it: 4,390', zh: '没有熔断器：4,390', ja: 'ブレーカーなし：4,390' },
         baselinePercent: 100,
-        deltaBadge: '-68.17% USD Cost',
+        deltaBadge: '−82.8%',
       },
     ],
   },
   {
     id: 'claim-egress',
     stepNumber: '05',
-    shortLabel: {
-      en: 'Claim Grounding & Egress Rehydration',
-      zh: '原子幻觉核查与出站 PII 还原',
-      ja: 'クレーム含意検証＆PII再水和',
-    },
+    shortLabel: { en: 'Output checks', zh: '输出检查', ja: '出力の検査' },
     title: {
-      en: 'Atomic Claim Entailment Verifier & Deterministic Vault Rehydration',
-      zh: '原子命题蕴含忠实度核查与确定性 PII 保险箱出站还原',
-      ja: '原子クレーム含意検証 (F1 1.00) ＆ 決定論的PIIボールト再水和',
+      en: 'Check the claims, then put private data back',
+      zh: '先核对引用，再还原隐私信息',
+      ja: '引用を照合してから、個人情報を復元',
     },
-    subsystemBadge: 'PRISM + SENTINEL EGRESS',
-    metricPill: '1.00 Hallucination F1 · 100% Fidelity',
+    subsystemBadge: 'Prism-RAG + Sentinel-Eval',
+    metricPill: { en: '0.50, same as guessing', zh: '0.50，和随机猜一样', ja: '0.50、当てずっぽうと同じ' },
     accent: 'violet',
-    studioUrl: 'https://maziyekd.github.io/prism-rag/',
-    repoUrl: 'https://github.com/MAZIYEkd/prism-rag',
+    studioUrl: `${LIVE}/prism-rag/`,
+    repoUrl: `${GH}/prism-rag`,
+    evidenceUrl: `${PROOF}/prism_rag`,
     rationale: {
-      en: 'Decomposes synthesized answers into atomic factual claims verified against retrieved spans (0.9918 faithfulness, 1.00 F1), then rehydrates authorized session PII placeholders (<PII_CC_01>) with 100% lossless accuracy.',
-      zh: '在向客户端交付前，将生成文本拆解为原子事实命题并逐条对齐检索证据片段（平均忠实度 0.9918，幻觉检测 F1 1.00），最后在授权会话边界内以 100% 保真度还原 <PII_CC_01> 脱敏占位符。',
-      ja: '生成回答を原子クレーム単位に分解して検索スパンとの含意関係を検証（平均忠実度 0.9918、幻覚検出 F1 1.00）。最後に認可済みセッション境界内で <PII_CC_01> トークンを100%無欠損で復元。',
+      en: 'The answer is split into sentences, and each one is compared with the source it cites: numbers, identifiers, shared words and negation. Placeholders such as <VAULT:CARD_01> are then swapped back from a mapping kept in memory, so the model provider only sees the placeholder.',
+      zh: '先把回答拆成句子，逐句和它引用的来源比对数字、标识符、共同用词和否定词。然后用内存里保存的对照表，把 <VAULT:CARD_01> 这类占位符换回原文，模型服务商只会看到占位符。',
+      ja: '回答を文に分け、1 文ずつ引用元と比べます。見るのは数値、識別子、共通する語、否定表現です。その後、メモリ上の対応表を使って <VAULT:CARD_01> などのプレースホルダを元の値に戻します。モデル提供元に渡るのはプレースホルダだけです。',
     },
     naiveFailure: {
-      en: 'Unverified RAG pipelines silently emit plausible unsupported numbers, while one-way masking (****) breaks downstream enterprise workflows that require exact customer identifiers back.',
-      zh: '缺乏出站核查的 RAG 往往会编造看似合理的虚假数字；而不可逆的 **** 掩码则会破坏企业工单与账单系统对精确客户标识的下游闭环处理。',
-      ja: '未検証RAGはもっともらしい未根拠数値を出力し、不可逆な伏字マスク (****) は正確な顧客識別子を必要とする業務システムの後続処理を破綻させる。',
+      en: 'A wrong figure in a fluent answer is easy to miss. And if private data is simply masked with asterisks, the reply cannot contain the details the user needs.',
+      zh: '语句通顺的回答里有个数字错了，很难看出来。隐私信息如果只是打上星号，回复里就没法出现用户需要的内容。',
+      ja: '流暢な回答に混じった誤った数値は見落としがちです。個人情報を伏せ字にするだけでは、利用者に必要な情報を返答に含められません。',
+    },
+    gap: {
+      en: 'The claim check cannot be trusted yet. A sentence that says the opposite of its source can still pass. A placeholder that the model rewrites is not restored.',
+      zh: '引用核对的结果还不能当真，意思和来源相反的句子也可能放行。占位符如果被模型改写，就还原不了。',
+      ja: '引用照合の結果はまだ信頼できません。引用元と逆の内容の文が通ることもあります。モデルが書き換えたプレースホルダは復元できません。',
     },
     modules: [
       {
-        path: 'prism_rag/verification/claim_verifier.py',
-        role: {
-          en: 'Atomic sentence/clause decomposition & evidence entailment scorer (1.00 F1)',
-          zh: '原子命题拆解与检索证据蕴含对齐评分器 (幻觉检测 F1 1.00)',
-          ja: '原子クレーム分解＆検索エビデンス含意スコアラ (幻覚検出 F1 1.00)',
-        },
+        path: 'prism_rag/grounding.py',
+        role: { en: 'Splits the answer and checks each claim', zh: '拆分回答，逐句核对', ja: '回答を分割し、1 文ずつ照合' },
       },
       {
-        path: 'sentinel_eval/vault/rehydrator.py',
-        role: {
-          en: 'Constant-time session token verification & 100% lossless PII rehydration',
-          zh: '常量时间会话签名核验与 100% 无损敏感实体出站重水合',
-          ja: '定数時間セッション署名検証＆100%無欠損PII再水和エンジン',
-        },
+        path: 'sentinel_eval/pii_vault.py',
+        role: { en: 'Restores the placeholders', zh: '还原占位符', ja: 'プレースホルダを復元' },
       },
     ],
     benchmarks: [
       {
-        id: 'hallucination-f1',
+        id: 'claim-check-scifact',
         metricName: {
-          en: 'Unsupported Claim / Hallucination Detection F1',
-          zh: '无证据支撑命题 / 幻觉检测 F1 分数',
-          ja: '未根拠クレーム（ハルシネーション）検出 F1',
+          en: 'Balanced accuracy of the claim check on SciFact. Guessing gives 0.50',
+          zh: '引用核对在 SciFact 上的平衡准确率，随机猜是 0.50',
+          ja: 'SciFact での引用照合のバランス精度。当てずっぽうなら 0.50',
         },
-        oursLabel: '1.00 F1 (0.9918 Mean Faithfulness)',
-        oursPercent: 100,
-        baselineLabel: '0.64 F1 Document-Level Cosine Heuristic',
-        baselinePercent: 64,
-        deltaBadge: '1.00 Hallucination F1',
-      },
-      {
-        id: 'pii-rehydration',
-        metricName: {
-          en: 'Luhn PII Vault Round-Trip Rehydration Fidelity',
-          zh: 'Luhn PII 保险箱往返重水合保真度',
-          ja: 'Luhn PIIボールト往復再水和フィデリティ',
+        oursLabel: {
+          en: '564 pairs: 0.50 (95% CI 0.45 to 0.54)',
+          zh: '564 组：0.50（95% 区间 0.45 到 0.54）',
+          ja: '564 組：0.50（95% 信頼区間 0.45〜0.54）',
         },
-        oursLabel: '100.0% Lossless Round-Trip',
-        oursPercent: 100,
-        baselineLabel: '0.0% Irreversible Masking (****)',
-        baselinePercent: 8,
-        deltaBadge: '100% Lossless Vault',
+        oursPercent: 50,
+        baselineLabel: {
+          en: '209 pairs: 0.62 (95% CI 0.55 to 0.69)',
+          zh: '209 组：0.62（95% 区间 0.55 到 0.69）',
+          ja: '209 組：0.62（95% 信頼区間 0.55〜0.69）',
+        },
+        baselinePercent: 62,
       },
     ],
   },

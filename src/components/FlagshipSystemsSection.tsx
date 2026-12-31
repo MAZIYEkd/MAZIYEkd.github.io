@@ -1,109 +1,120 @@
 import React from 'react';
 import { ArrowUpRight, Github } from 'lucide-react';
-import { PROFILE_CONFIG, type Locale } from '../config/profile.config';
-import { t } from '../data/ui.i18n';
+import { PROFILE_CONFIG, type Locale, type Project, type TrilingualText } from '../config/profile.config';
+import { UI_COPY, t } from '../data/ui.i18n';
 import { ProjectSchematic } from './ProjectVisuals';
 
 interface FlagshipSystemsSectionProps {
   locale: Locale;
 }
 
+interface ProjectCardProps {
+  project: Project;
+  locale: Locale;
+  /** The two tools get a larger drawing, a darker border and a category line. */
+  featured?: boolean;
+  openLabel: TrilingualText;
+  evidenceLabel: TrilingualText;
+}
+
+const OPEN_TOOL: TrilingualText = { en: 'Open the tool', zh: '打开工具', ja: 'ツールを開く' };
+
+const ProjectCard: React.FC<ProjectCardProps> = ({ project, locale, featured, openLabel, evidenceLabel }) => {
+  const Title = featured ? 'h3' : 'h4';
+  return (
+    <article className={`bento-card ${featured ? 'featured-card' : ''}`}>
+      <div className={`bento-visual ${featured ? 'featured-visual' : ''}`}>
+        <ProjectSchematic id={project.id} locale={locale} />
+      </div>
+
+      <div className="bento-body">
+        <div className="bento-title-row">
+          <Title className={`bento-title mono ${featured ? 'featured-title' : ''}`}>{project.name}</Title>
+          <span className="method-pill">{t(project.methodTag, locale)}</span>
+        </div>
+
+        {featured && <div className="featured-category">{t(project.category, locale)}</div>}
+        <p className="bento-desc">{t(project.summary, locale)}</p>
+
+        <div className="bento-stats">
+          {project.figures.map((figure) => (
+            <div key={figure.value} className="bento-stat-item">
+              <strong className="mono">{figure.value}</strong>
+              <span className="bento-stat-lbl">{t(figure.label, locale)}</span>
+            </div>
+          ))}
+        </div>
+
+        <p className="bento-limits">{t(project.limits, locale)}</p>
+
+        <div className="bento-tags">
+          {project.techStack.slice(0, 5).map((tech) => (
+            <span key={tech} className="tag-mono mono">
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="bento-links">
+          <a
+            href={project.studioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bento-link bento-link-primary"
+          >
+            <span>{t(openLabel, locale)}</span>
+            <ArrowUpRight size={13} />
+          </a>
+          <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="bento-link">
+            <Github size={13} />
+            <span>{t(UI_COPY.actions.sourceShort, locale)}</span>
+          </a>
+          <a href={project.evidenceUrl} target="_blank" rel="noopener noreferrer" className="bento-link">
+            <span>{t(evidenceLabel, locale)}</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+};
+
 export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ locale }) => {
   return (
     <section id="systems" className="editorial-section">
       <div className="page-col">
-        {/* 1. Featured Original Tools (Top 2-Column Showcase) */}
+        {/* The two tools */}
         <div className="section-head-row">
           <h2 className="editorial-h2">
-            {locale === 'ja'
-              ? '主力ツール'
-              : locale === 'zh'
-                ? '主打工具'
-                : 'Featured tools'}
+            {locale === 'ja' ? '主力ツール' : locale === 'zh' ? '主打工具' : 'Featured tools'}
           </h2>
           <span className="section-count mono">{PROFILE_CONFIG.featuredTools.length}</span>
         </div>
 
         <p className="editorial-lead">
           {locale === 'ja'
-            ? '実際に毎日使える、ゼロ依存・擬似データなしのオリジナル開発ツール。ブラウザ上でそのまま動きます。'
+            ? 'どちらもブラウザで開けばすぐに使えます。Python のコマンドライン版もあり、標準ライブラリだけで動きます。'
             : locale === 'zh'
-              ? '两个独立从零写起的实用工具：无虚假压测、Python 核心零第三方依赖，打开网页就能直接上手。'
-              : 'Two original, zero-dependency engineering tools built for real work — no fake benchmarks, running directly in the browser.'}
+              ? '两个都能在浏览器里直接用，也有 Python 命令行版本，只依赖标准库。'
+              : 'Both run in the browser. Each also has a Python command-line version that needs only the standard library.'}
         </p>
 
         <div className="featured-grid">
           {PROFILE_CONFIG.featuredTools.map((tool) => (
-            <article key={tool.id} className="bento-card featured-card">
-              <div className="bento-visual featured-visual">
-                <ProjectSchematic id={tool.id} />
-              </div>
-
-              <div className="bento-body">
-                <div className="bento-title-row">
-                  <h3 className="bento-title featured-title mono">{tool.name}</h3>
-                  <span className="method-pill mono">{t(tool.methodologyTag, locale)}</span>
-                </div>
-
-                <div className="featured-category">{t(tool.category, locale)}</div>
-                <p className="bento-desc">{t(tool.summary, locale)}</p>
-
-                <div className="bento-stats mono">
-                  {tool.headlineMetrics.map((m, idx) => (
-                    <span key={idx} className="bento-stat-item">
-                      <strong>{m.value}</strong>
-                      <span className="bento-stat-lbl">{t(m.label, locale)}</span>
-                    </span>
-                  ))}
-                </div>
-
-                <div className="bento-tags">
-                  {tool.techStack.slice(0, 5).map((tech) => (
-                    <span key={tech} className="tag-mono mono">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="bento-links">
-                  <a
-                    href={tool.studioUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bento-link bento-link-primary"
-                  >
-                    <span>
-                      {locale === 'ja'
-                        ? 'ツールを開く'
-                        : locale === 'zh'
-                          ? '打开工具'
-                          : 'Launch tool'}
-                    </span>
-                    <ArrowUpRight size={13} />
-                  </a>
-                  <a
-                    href={tool.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bento-link"
-                  >
-                    <Github size={13} />
-                    <span>{locale === 'ja' ? 'ソース' : locale === 'zh' ? '源码' : 'Source'}</span>
-                  </a>
-                </div>
-              </div>
-            </article>
+            <ProjectCard
+              key={tool.id}
+              project={tool}
+              locale={locale}
+              featured
+              openLabel={OPEN_TOOL}
+              evidenceLabel={UI_COPY.actions.checks}
+            />
           ))}
         </div>
 
-        {/* 2. Systems Lab Grid (Unified Pure-White Suite + Workshop Repo) */}
+        {/* The three experiments and the team project */}
         <div className="section-head-row lab-subhead">
           <h3 className="editorial-h3">
-            {locale === 'ja'
-              ? 'システム実験室'
-              : locale === 'zh'
-                ? '系统实验室'
-                : 'Systems lab'}
+            {locale === 'ja' ? '検証用プロジェクト' : locale === 'zh' ? '实验项目' : 'Experiments'}
           </h3>
           <span className="section-count mono">
             {PROFILE_CONFIG.flagshipProjects.length + PROFILE_CONFIG.additionalPrototypes.length}
@@ -112,74 +123,27 @@ export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ 
 
         <p className="editorial-lead editorial-lead-compact">
           {locale === 'ja'
-            ? '耐障害DAG・多言語RRF検索・ルールベースガードレールの検証リポジトリと、東京ガス冬季ワークショップでのチーム開発成果物。'
+            ? 'LLM システムで問題が起きやすい 3 か所（タスクの実行、検索、入力の安全性）を学ぶためのプロトタイプと、東京ガスのワークショップでのチーム開発です。良くない結果も載せています。'
             : locale === 'zh'
-              ? '覆盖异步 DAG 容错、多语言 RRF 检索和规则护栏的三个离线实验仓库，以及东京燃气冬季工作坊的团队原型。'
-              : 'Three offline experiments covering async DAG failover, multilingual RRF retrieval, and rule-based guardrails — plus a collaborative workshop sprint repo.'}
+              ? '三个学习用原型，对应 LLM 系统容易出问题的三处：任务编排、检索和输入安全，另有一个东京燃气工作坊的团队项目。不好的结果也写在这里。'
+              : 'Three learning prototypes about places where LLM systems tend to fail: orchestration, retrieval and input safety. The fourth is a team project from the Tokyo Gas workshop. The weak results are listed too.'}
         </p>
 
         <div className="bento-grid">
           {PROFILE_CONFIG.flagshipProjects.map((proj) => (
-            <article key={proj.id} className="bento-card">
-              <div className="bento-visual">
-                <ProjectSchematic id={proj.id} />
-              </div>
-
-              <div className="bento-body">
-                <div className="bento-title-row">
-                  <h4 className="bento-title mono">{proj.name}</h4>
-                  <span className="method-pill mono">{t(proj.methodologyTag, locale)}</span>
-                </div>
-
-                <p className="bento-desc">{t(proj.summary, locale)}</p>
-
-                <div className="bento-stats mono">
-                  {proj.headlineMetrics.map((m, idx) => (
-                    <span key={idx} className="bento-stat-item">
-                      <strong>{m.value}</strong>
-                      <span className="bento-stat-lbl">{t(m.label, locale)}</span>
-                    </span>
-                  ))}
-                </div>
-
-                <div className="bento-tags">
-                  {proj.techStack.slice(0, 4).map((tech) => (
-                    <span key={tech} className="tag-mono mono">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="bento-links">
-                  <a
-                    href={proj.studioUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bento-link bento-link-primary"
-                  >
-                    <span>
-                      {locale === 'ja' ? 'デモを開く' : locale === 'zh' ? '打开演示' : 'Live demo'}
-                    </span>
-                    <ArrowUpRight size={13} />
-                  </a>
-                  <a
-                    href={proj.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bento-link"
-                  >
-                    <Github size={13} />
-                    <span>{locale === 'ja' ? 'ソース' : locale === 'zh' ? '源码' : 'Source'}</span>
-                  </a>
-                </div>
-              </div>
-            </article>
+            <ProjectCard
+              key={proj.id}
+              project={proj}
+              locale={locale}
+              openLabel={UI_COPY.commandPalette.demoBadge}
+              evidenceLabel={UI_COPY.actions.evidence}
+            />
           ))}
 
           {PROFILE_CONFIG.additionalPrototypes.map((proto) => (
-            <article key={proto.id} className="bento-card">
+            <article key={proto.id} className="bento-card bento-card-short">
               <div className="bento-visual">
-                <ProjectSchematic id={proto.id} />
+                <ProjectSchematic id={proto.id} locale={locale} />
               </div>
 
               <div className="bento-body">
@@ -187,33 +151,20 @@ export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ 
                   <h4 className="bento-title mono" style={{ fontSize: '14.5px' }}>
                     {proto.name}
                   </h4>
-                  <span className="method-pill mono">{t(proto.methodologyTag, locale)}</span>
+                  <span className="method-pill">{t(proto.methodTag, locale)}</span>
                 </div>
 
                 <p className="bento-desc">{t(proto.description, locale)}</p>
 
-                <div className="bento-tags" style={{ marginTop: 'auto' }}>
-                  {proto.techStack.map((tag) => (
-                    <span key={tag} className="tag-mono mono">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
                 <div className="bento-links">
-                  <a
-                    href={proto.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bento-link"
-                  >
+                  <a href={proto.repoUrl} target="_blank" rel="noopener noreferrer" className="bento-link">
                     <Github size={13} />
                     <span>
                       {locale === 'ja'
                         ? 'リポジトリを見る'
                         : locale === 'zh'
                           ? '查看仓库'
-                          : 'View repo'}
+                          : 'View repository'}
                     </span>
                     <ArrowUpRight size={13} />
                   </a>

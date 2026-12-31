@@ -1,10 +1,21 @@
 import React from 'react';
+import type { Locale, TrilingualText } from '../config/profile.config';
+import { t } from '../data/ui.i18n';
 
-/**
- * Monochrome technical SVG schematics for each project card.
- * Inspired by Distill.pub / Bartosz Ciechanowski line diagrams — zero glow.
- */
-export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
+const LABELS = {
+  roofline: { en: 'roofline', zh: 'Roofline', ja: 'ルーフライン' },
+  ridge: { en: 'ridge', zh: '拐点', ja: '折れ点' },
+  decode: { en: 'decode', zh: '解码', ja: 'デコード' },
+  prefill: { en: 'prefill', zh: '预填充', ja: 'プリフィル' },
+  kvBlocks: { en: 'KV blocks', zh: 'KV 块', ja: 'KV ブロック' },
+  before: { en: 'before', zh: '之前', ja: '変更前' },
+  after: { en: 'after', zh: '之后', ja: '変更後' },
+  sample: { en: '−66% (sample)', zh: '−66%（样例）', ja: '−66%（サンプル）' },
+  vector: { en: 'vector', zh: '向量', ja: 'ベクトル' },
+} satisfies Record<string, TrilingualText>;
+
+/** Small line drawing at the top of each project card. */
+export const ProjectSchematic: React.FC<{ id: string; locale: Locale }> = ({ id, locale }) => {
   if (id === 'kv-lab') {
     return (
       <svg viewBox="0 0 320 112" className="schematic-svg" aria-hidden="true">
@@ -17,7 +28,7 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
         {/* Roofline plot on left */}
         <line x1="24" y1="88" x2="152" y2="88" stroke="currentColor" opacity="0.22" strokeWidth="1" />
         <line x1="24" y1="22" x2="24" y2="88" stroke="currentColor" opacity="0.22" strokeWidth="1" />
-        <text className="schem-label" x="24" y="16">ROOFLINE</text>
+        <text className="schem-label" x="24" y="16">{t(LABELS.roofline, locale)}</text>
         {/* Dashed ceiling */}
         <line x1="24" y1="32" x2="148" y2="32" stroke="currentColor" opacity="0.18" strokeDasharray="3 3" strokeWidth="1" />
         {/* Slanted memory wall + compute flat */}
@@ -29,15 +40,15 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
         {/* Ridge point */}
         <circle className="schem-dot" cx="88" cy="32" r="3" />
         <line x1="88" y1="32" x2="88" y2="88" stroke="currentColor" opacity="0.16" strokeDasharray="2 2" strokeWidth="1" />
-        <text className="schem-label" x="92" y="83">RIDGE</text>
+        <text className="schem-label" x="92" y="83">{t(LABELS.ridge, locale)}</text>
         {/* Decode & Prefill points */}
         <circle cx="52" cy="63.5" r="3.4" fill="var(--series-blue)" className="schem-pulse-hover" />
         <circle cx="122" cy="32" r="3.2" fill="var(--ink)" />
-        <text className="schem-label" x="34" y="55">DEC</text>
-        <text className="schem-label" x="111" y="25">PRE</text>
+        <text className="schem-label" x="34" y="55">{t(LABELS.decode, locale)}</text>
+        <text className="schem-label" x="111" y="25">{t(LABELS.prefill, locale)}</text>
 
         {/* Paged KV block table on right */}
-        <text className="schem-label" x="180" y="16">PAGED KV BLOCKS</text>
+        <text className="schem-label" x="180" y="16">{t(LABELS.kvBlocks, locale)}</text>
         <g transform="translate(180, 26)">
           {[0, 1, 2, 3].map((r) =>
             [0, 1, 2, 3, 4, 5].map((c) => {
@@ -80,8 +91,8 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
           </pattern>
         </defs>
         <rect width="320" height="112" fill="url(#dots-td)" />
-        <text className="schem-label" x="22" y="17">BASE</text>
-        <text className="schem-label" x="22" y="69">CAND</text>
+        <text className="schem-label" x="22" y="17">{t(LABELS.before, locale)}</text>
+        <text className="schem-label" x="22" y="69">{t(LABELS.after, locale)}</text>
         {/* Baseline flamegraph rows */}
         <rect className="schem-node" x="58" y="8" width="238" height="13" rx="3" />
         <rect className="schem-bar" x="62" y="25" width="70" height="12" rx="3" />
@@ -102,7 +113,7 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
         {/* Saved delta bracket */}
         <line x1="208" y1="68" x2="296" y2="68" stroke="var(--status-green)" strokeWidth="1.25" strokeDasharray="3 2" />
         <line x1="296" y1="62" x2="296" y2="75" stroke="var(--status-green)" strokeWidth="1.25" />
-        <text className="schem-label" x="252" y="85" textAnchor="middle" style={{ fill: 'var(--status-green)' }}>-66%</text>
+        <text className="schem-label" x="252" y="85" textAnchor="middle" style={{ fill: 'var(--status-green)' }}>{t(LABELS.sample, locale)}</text>
       </svg>
     );
   }
@@ -149,7 +160,7 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
         <rect className="schem-node" x="28" y="29" width="60" height="13" rx="4" />
         <rect className="schem-node" x="28" y="47" width="48" height="13" rx="4" />
         <rect className="schem-node" x="28" y="65" width="36" height="13" rx="4" />
-        <text className="schem-label" x="108" y="22">VEC</text>
+        <text className="schem-label" x="108" y="22">{t(LABELS.vector, locale)}</text>
         <rect className="schem-node" x="108" y="29" width="54" height="13" rx="4" />
         <rect className="schem-node" x="108" y="47" width="62" height="13" rx="4" />
         <rect className="schem-node" x="108" y="65" width="40" height="13" rx="4" />

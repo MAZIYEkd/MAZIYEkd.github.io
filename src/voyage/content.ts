@@ -56,6 +56,31 @@ export const UI = {
 
 /** Lines printed when an installation reacts. */
 export const LOG = {
+  kvFull: {
+    zh: '128 个头各存一份：每个 token 3.81 MiB，1,707 块。这是假想的不压缩版本',
+    ja: '128 ヘッドを個別に保存：1 トークン 3.81 MiB、1,707 個。圧縮しない場合の仮定',
+    en: 'All 128 heads stored: 3.81 MiB per token, 1,707 cubes. A hypothetical uncompressed version',
+  },
+  kvShared: {
+    zh: '假如只共享 8 个头：244 KiB，107 块',
+    ja: '8 ヘッドを共有すると仮定：244 KiB、107 個',
+    en: 'If 8 heads were shared instead: 244 KiB, 107 cubes',
+  },
+  kvMla: {
+    zh: 'DeepSeek-V3 实际用的 MLA：68.6 KiB，只剩 30 块',
+    ja: 'DeepSeek-V3 が実際に使う MLA：68.6 KiB、残りは 30 個',
+    en: 'MLA, what DeepSeek-V3 really uses: 68.6 KiB, 30 cubes left',
+  },
+  traceBefore: {
+    zh: '改动前：逐条查询 12 次，共 624 毫秒',
+    ja: '変更前：クエリを 12 回繰り返し、合計 624 ms',
+    en: 'Before: 12 queries in a row, 624 ms in total',
+  },
+  traceAfter: {
+    zh: '改动后：合并成 1 次查询，共 212 毫秒',
+    ja: '変更後：クエリを 1 回にまとめ、合計 212 ms',
+    en: 'After: one batched query, 212 ms in total',
+  },
   breakerOpen: { zh: '连续收到 429，熔断器断开，流量改走备用模型', ja: '429 が続いてブレーカーが開き、予備モデルへ切り替え', en: 'Repeated 429s. Breaker open, traffic moves to the fallback model' },
   breakerHalf: {
     zh: '半开：放一个请求过去试探',
@@ -99,8 +124,122 @@ export const STATIONS: Station[] = [
     nav: { zh: '出发', ja: '出発', en: 'Departure' },
     sign: '',
     name: 'MA ZIYE',
-    head: { zh: '我运维过 40 多个机构共用的云，\u200b现在做个人项目，\u200b测 LLM 系统会坏在哪里。', ja: '40 以上の組織が使うクラウドを運用後、個人開発で LLM システムの障害対策を検証しています。', en: 'I operated a cloud used by 40+ organisations. Now I test how LLM systems fail, in side projects.' },
-    body: { zh: '九州大学电气电子工学硕士在读，预计 2028 年 3 月毕业。', ja: '九州大学大学院 システム情報科学府 電気電子工学専攻 修士課程、2028 年 3 月修了見込み。', en: 'M.S. student in Electrical and Electronic Engineering at Kyushu University, expected to graduate in March 2028.' },
+    head: { zh: '大模型系统慢在哪里、坏在哪里，\u200b我做小工具来弄清楚。', ja: 'LLM システムがどこで遅くなり、どこで壊れるのか。それを確かめる小さなツールを作っています。', en: 'I build small tools that show where LLM systems slow down and where they break.' },
+    body: { zh: '九州大学硕士在读。', ja: '九州大学大学院 修士課程。', en: 'M.S. student at Kyushu University.' },
+  },
+  {
+    id: 'kv-lab',
+    nav: { zh: 'kv-lab', ja: 'kv-lab', en: 'kv-lab' },
+    sign: 'KV LAB',
+    name: 'kv-lab',
+    head: {
+      zh: '每个 token 占多少显存，\u200b先算清楚。',
+      ja: '1 トークンに必要なメモリを、先に計算する。',
+      en: 'How much memory does one token take?',
+    },
+    body: {
+      zh: '根据公开的模型结构和 GPU 规格，计算 KV 缓存占用，估算推理延迟。这堆方块是假设 DeepSeek-V3 不压缩时，一个 token 的缓存，每块约 2.3 KB。',
+      ja: '公開されているモデル構成から KV キャッシュの容量を計算し、推論の遅延を見積もります。立方体の山は、DeepSeek-V3 が圧縮しないと仮定した 1 トークン分で、1 個が約 2.3 KB です。',
+      en: 'Works out KV-cache size from published model and GPU specs, and estimates latency. This block is one token’s cache if DeepSeek-V3 did not compress it. Each cube is about 2.3 KB.',
+    },
+    act: { zh: '换一种注意力结构', ja: '方式を切り替える', en: 'Change the attention design' },
+    hint: {
+      zh: '每生成一个 token，都要把整块缓存读一遍',
+      ja: '1 トークン生成するたびに、キャッシュ全体を読み出します',
+      en: 'Every new token has to read the whole cache once',
+    },
+    facts: [
+      {
+        value: '71 / 71',
+        label: {
+          zh: '9 个模型的结构参数与公开配置逐项核对，全部一致。Qwen 的 3 个模型对照的是 LitGPT 收录的配置',
+          ja: '9 モデルの構成値を公開設定と照合し、すべて一致。Qwen の 3 モデルは LitGPT に収録された設定と照合',
+          en: 'model fields equal to published configs, over 9 models. The 3 Qwen models were checked against LitGPT’s copy',
+        },
+      },
+      {
+        value: '−14.5%',
+        label: {
+          zh: '轻负载时，预测的单 token 延迟比 NVIDIA 公布的 H100 数据偏低多少（6 组配置的中位数）',
+          ja: '低負荷時の 1 トークンあたり遅延の予測と、NVIDIA が公開する H100 の値との差（6 条件の中央値）',
+          en: 'median gap between predicted time per token and NVIDIA’s published H100 figures at light load (6 settings). Predictions are too fast',
+        },
+      },
+      {
+        value: '56.9×',
+        label: {
+          zh: 'DeepSeek-V3 的缓存压缩倍数，对比的是假想的不压缩版本。如果和共享 8 个头相比，是 3.6 倍',
+          ja: 'DeepSeek-V3 のキャッシュ圧縮率。比較対象は圧縮しない仮想の構成で、8 ヘッド共有と比べると 3.6 倍',
+          en: 'smaller cache in DeepSeek-V3 than a hypothetical uncompressed one. Against 8 shared heads it is 3.6×',
+        },
+      },
+    ],
+    how: {
+      zh: ['MHA、GQA、MQA 和 MLA 各有一条公式，直接算出每个 token 的缓存字节数。', '用 Roofline 模型判断瓶颈在算力还是显存带宽。', '一步步演示 PagedAttention 怎样分配和回收内存块。', 'Python 部分只用标准库，浏览器版用同一套公式。'],
+      ja: ['MHA・GQA・MQA・MLA それぞれの式から、1 トークンあたりのバイト数を直接計算。', 'ルーフラインモデルで、律速が演算性能かメモリ帯域かを判定。', 'PagedAttention のブロックの割り当てと解放を 1 ステップずつ表示。', 'Python 部分は標準ライブラリのみ。ブラウザ版も同じ式を使用。'],
+      en: ['One formula each for MHA, GQA, MQA and MLA gives the bytes per token directly.', 'A roofline model tells whether compute or memory bandwidth is the limit.', 'A step-by-step view shows how PagedAttention hands out and frees memory blocks.', 'The Python part uses only the standard library, and the browser version uses the same formulas.'],
+    },
+    limits: {
+      zh: '延迟是估算，不是实测：默认按 55% 的峰值算力和 70% 的显存带宽计算，也没有计入多卡之间的通信。对照 NVIDIA 公布的全部 36 组 Llama 3.1 数据，预测每次都偏快，中位数偏低 30.5%，负载越高差得越多。DeepSeek-V3 解码时读取的权重目前多算了一部分，批大小为 8 时偏高 9%。',
+      ja: '遅延は実測ではなく推定です。ピーク演算性能の 55%、メモリ帯域の 70% を使えると仮定し、GPU 間の通信は含みません。NVIDIA が公開する Llama 3.1 の 36 条件すべてで予測のほうが速く、中央値で 30.5% 低く出ました。負荷が高いほど差は広がります。DeepSeek-V3 のデコード時に読む重みは一部を二重に数えており、バッチサイズ 8 で 9% 過大です。',
+      en: 'Latency is estimated, not measured. It assumes 55% of peak compute and 70% of memory bandwidth, and leaves out traffic between GPUs. Against all 36 published NVIDIA settings for Llama 3.1 the prediction was too fast every time, 30.5% too low at the median, and further off as load rises. Weights read per decode step for DeepSeek-V3 are currently over-counted, by 9% at batch size 8.',
+    },
+    links: [{ label: demo, url: `${LIVE}/kv-lab/` }, { label: source, url: `${GH}/kv-lab` }, { label: evidence, url: `${PROOF}/kv_lab` }],
+  },
+  {
+    id: 'trace-diff',
+    nav: { zh: 'trace-diff', ja: 'trace-diff', en: 'trace-diff' },
+    sign: 'TRACE',
+    name: 'trace-diff',
+    head: {
+      zh: '快了 412 毫秒，\u200b到底快在哪里？',
+      ja: '412 ms 速くなった。\u200bどこが縮んだのか。',
+      en: 'It got 412 ms faster. Where, exactly?',
+    },
+    body: {
+      zh: '对比改动前后的两份 trace，找出真正决定总耗时的那条路径。这面墙是一次结账请求，横向是时间。数据是手写的样例。',
+      ja: '変更前後の 2 つのトレースを比べ、全体の時間を決めている経路を見つけます。この壁は 1 回の決済リクエストで、横軸が時間です。データは手書きのサンプルです。',
+      en: 'Compares two traces, before and after a change, and finds the path that really sets the total time. This wall is one checkout request, with time running left to right. The data is a hand-written sample.',
+    },
+    act: { zh: '切换改动前后', ja: '変更前後を切り替える', en: 'Switch before and after' },
+    hint: { zh: '橙色的 12 块是重复的查询', ja: 'オレンジ色の 12 本が、繰り返されるクエリです', en: 'The 12 orange bars are the repeated query' },
+    facts: [
+      {
+        value: '0',
+        label: {
+          zh: '个自耗时算错，共核对 125,014 个值。对照的是另写的逐毫秒计数程序，输入是 4,000 份随机 trace',
+          ja: '件の不一致。ランダムに作った 4,000 件のトレースで、別に書いた 1 ms 単位の集計と 125,014 個の自己時間を照合',
+          en: 'mismatches in 125,014 self-time values, checked against a separate per-millisecond count on 4,000 random traces',
+        },
+      },
+      {
+        value: '128 / 153',
+        label: {
+          zh: '份公开的 trace 文件能跑完分析。剩下的 21 份触发同一个崩溃，4 份被拒绝读取',
+          ja: '件の公開トレースを最後まで解析できました。残りは 21 件が同じ不具合で停止し、4 件は読み込めませんでした',
+          en: 'public trace files analysed to the end. Of the rest, 21 hit the same crash and 4 were rejected',
+        },
+      },
+      {
+        value: '133 s',
+        label: {
+          zh: '分析最大的一份 trace 所用的时间，437,413 个 span。目前太慢，主要慢在一个循环上',
+          ja: '最大のトレース（437,413 span）の解析時間。まだ遅く、ほとんどが 1 つのループです',
+          en: 'to analyse the largest trace, 437,413 spans. Still too slow, nearly all of it in one loop',
+        },
+      },
+    ],
+    how: {
+      zh: ['自动识别 OTLP、Chrome Trace 和普通 JSON，文件不离开本机。', '先合并重叠的子区间再算自耗时，并行的工作不会重复扣除。', '从最后结束的 span 往回走，得到关键路径。', '命令行能输出 Markdown 报告，变慢超过阈值时让 CI 失败。'],
+      ja: ['OTLP、Chrome Trace、単純な JSON を自動で判別。ファイルは手元の環境から出ません。', '重なる子区間をまとめてから自己時間を計算し、並列処理の二重の差し引きを防止。', '最後に終わる span から逆にたどってクリティカルパスを求める。', 'コマンドラインから Markdown のレポートを出力。しきい値を超えて遅くなれば CI を失敗にできる。'],
+      en: ['Detects OTLP, Chrome Trace and plain JSON. Files never leave your machine.', 'Merges overlapping child intervals before computing self time, so parallel work is not subtracted twice.', 'Walks back from the span that ends last to get the critical path.', 'The command line writes a Markdown report and can fail CI when a run slows past a threshold.'],
+    },
+    limits: {
+      zh: '最后一个 span 时长为零时，命令行会崩溃。Chrome 格式里 id 重复的事件会互相覆盖。两步之间用 depends_on 连接时，中间的等待没有算进关键路径。浏览器录制的 trace 中间常有空档，路径会在空档处断掉。一次前后对比也不能代替多次压测。',
+      ja: '最後の span の長さが 0 だと、コマンドライン版は異常終了します。Chrome 形式では、同じ id のイベントが上書きされます。depends_on でつないだ処理の間の待ち時間は、クリティカルパスに入りません。ブラウザで記録したトレースは空白が多く、経路がそこで途切れます。1 回の前後比較は、繰り返しの負荷試験の代わりにはなりません。',
+      en: 'The command line crashes when the last span has zero length. Chrome events that share an id overwrite each other. Waiting time between steps joined by depends_on is left out of the critical path. Browser recordings often have gaps, and the path stops at them. One before-and-after pair does not replace repeated load tests.',
+    },
+    links: [{ label: demo, url: `${LIVE}/trace-diff/` }, { label: source, url: `${GH}/trace-diff` }, { label: evidence, url: `${PROOF}/trace_diff` }],
   },
   {
     id: 'aegis-flow',
@@ -121,7 +260,7 @@ export const STATIONS: Station[] = [
       ja: ['Kahn のアルゴリズムで循環を検出し、並列実行できる層に分割。', 'モデルごとに 3 状態（Closed / Open / Half-Open）のブレーカーを配置。', 'キーワードと長さから推定した複雑さと残予算でモデルを選択。', '残予算で次のノードを実行できなければ停止し、チェックポイントから未実行ノードだけ再開。'],
       en: ['Kahn’s algorithm rejects cycles and layers the graph into parallel waves.', 'Each model has a three-state breaker: closed, open, half-open.', 'A router picks a model from a keyword-based complexity score and remaining budget.', 'When the budget cannot cover the next node it stops with a checkpoint, then resumes only unexecuted nodes.'],
     },
-    limits: { zh: '调度、重试和熔断是真实代码，模型调用、延迟和 429 是模拟的，没有调用真实 LLM。84.4% 来自切换备用模型，不开熔断器也有 84.5%；前提是 429 有一半概率延续到下一次重试。如果每次失败互不相关，单纯重试也能到 84.1%。熔断器自己的贡献是少发无效请求。原型和评测都借助 AI 编程代理完成。', ja: 'スケジューラ・リトライ・ブレーカーは実コードですが、モデル呼び出し・レイテンシ・429 はシミュレーションで、実際の LLM は呼び出していません。84.4% は予備モデルへの切り替えによるもので、ブレーカーなしでも 84.5% です。429 が半分の確率で次のリトライにも続く条件です。失敗が互いに独立なら、リトライだけでも 84.1% に届きます。ブレーカー自体の効果は無駄なリクエストの削減です。プロトタイプと評価はコーディングエージェントを活用して作成しました。', en: 'The scheduler, retries and breaker are real code. Model calls, latency and 429s are simulated, and no LLM was called. The 84.4% comes from switching to fallback models: without the breaker it is 84.5%. It assumes a 429 has a 50% chance of carrying over to the next retry. If failures are independent, plain retry reaches 84.1%. What the breaker adds is fewer wasted calls. Prototype and evaluation were built with an AI coding agent.' },
+    limits: { zh: '调度、重试和熔断是真实代码，模型调用、延迟和 429 是模拟的，没有调用真实 LLM。84.4% 来自切换备用模型，不开熔断器也有 84.5%；前提是 429 有一半概率延续到下一次重试。如果每次失败互不相关，单纯重试也能到 84.1%。熔断器自己的贡献是少发无效请求。', ja: 'スケジューラ・リトライ・ブレーカーは実コードですが、モデル呼び出し・レイテンシ・429 はシミュレーションで、実際の LLM は呼び出していません。84.4% は予備モデルへの切り替えによるもので、ブレーカーなしでも 84.5% です。429 が半分の確率で次のリトライにも続く条件です。失敗が互いに独立なら、リトライだけでも 84.1% に届きます。ブレーカー自体の効果は無駄なリクエストの削減です。', en: 'The scheduler, retries and breaker are real code. Model calls, latency and 429s are simulated, and no LLM was called. The 84.4% comes from switching to fallback models: without the breaker it is 84.5%. It assumes a 429 has a 50% chance of carrying over to the next retry. If failures are independent, plain retry reaches 84.1%. What the breaker adds is fewer wasted calls.' },
     links: [{ label: demo, url: `${LIVE}/aegis-flow/` }, { label: source, url: `${GH}/aegis-flow` }, { label: evidence, url: `${PROOF}/aegis_flow` }],
   },
   {
@@ -143,7 +282,7 @@ export const STATIONS: Station[] = [
       ja: ['camelCase と snake_case を分割し、日中は 1〜2 文字単位で切り出すトークナイザ。', 'RRF は順位だけを使うため、尺度の違うスコアを比べずに済む。', '語の近さで再順位付け。重複を抑える MMR は任意設定で、既定はオフ。', '今後：本物のニューラル埋め込みに差し替え、同じスクリプトで再評価。'],
       en: ['The tokenizer understands camelCase and snake_case, and splits CJK text into character pairs.', 'RRF uses rank only, so scores on different scales never need comparing.', 'Reranking uses word distance. Demoting near-duplicates (MMR) is optional and off by default.', 'Next: swap in a real neural embedding model and rerun the same script.'],
     },
-    limits: { zh: '向量部分只是离线可跑的哈希替身，不是神经网络，在 SciFact 上单独只有 0.28，拖低了混合得分。引用核对在自建的 16 例上全对，在 SciFact 上的平衡准确率只有 0.62（209 组）和 0.50（564 组），随机猜就是 0.50，还不能用来判断真假。原型和评测都借助 AI 编程代理完成。', ja: 'ベクトル側はオフラインで動くハッシュの代用品で、SciFact では単独 0.28 にとどまり、全体を下げています。引用チェックは自作の 16 件では全問正解でしたが、SciFact の balanced accuracy は 0.62（209 組）と 0.50（564 組、偶然と同じ）で、真偽の判定にはまだ使えません。プロトタイプと評価はコーディングエージェントを活用して作成しました。', en: 'The vector side is a hashed offline stand-in, not a neural model. Alone it scores 0.28 on SciFact and pulls the hybrid down. The citation checker got all 16 of my own cases right, but on SciFact its balanced accuracy was 0.62 (209 pairs) and 0.50 (564 pairs, same as chance), so it cannot judge claims yet. Prototype and evaluation were built with an AI coding agent.' },
+    limits: { zh: '向量部分只是离线可跑的哈希替身，不是神经网络，在 SciFact 上单独只有 0.28，拖低了混合得分。引用核对在自建的 16 例上全对，在 SciFact 上的平衡准确率只有 0.62（209 组）和 0.50（564 组），随机猜就是 0.50，还不能用来判断真假。', ja: 'ベクトル側はオフラインで動くハッシュの代用品で、SciFact では単独 0.28 にとどまり、全体を下げています。引用チェックは自作の 16 件では全問正解でしたが、SciFact の balanced accuracy は 0.62（209 組）と 0.50（564 組、偶然と同じ）で、真偽の判定にはまだ使えません。', en: 'The vector side is a hashed offline stand-in, not a neural model. Alone it scores 0.28 on SciFact and pulls the hybrid down. The citation checker got all 16 of my own cases right, but on SciFact its balanced accuracy was 0.62 (209 pairs) and 0.50 (564 pairs, same as chance), so it cannot judge claims yet.' },
     links: [{ label: demo, url: `${LIVE}/prism-rag/` }, { label: source, url: `${GH}/prism-rag` }, { label: evidence, url: `${PROOF}/prism_rag` }],
   },
   {
@@ -169,7 +308,7 @@ export const STATIONS: Station[] = [
       ja: ['インジェクション検知ルールは 14 件（中国語・日本語は各 1 件）。Base64 と 16 進数はデコードして再検査。', 'カード番号は Luhn チェック後にプレースホルダへ置換し、応答時に復元。', 'クラウドのメタデータや内部ネットワーク宛てのツール呼び出しを遮断。', '今後：ルールの後段に小さな分類モデルを置き、言い換えに対応。'],
       en: ['14 injection rules, one each for Chinese and Japanese. Base64 and hex are decoded and rescanned.', 'Card numbers are Luhn-checked, swapped for placeholders, and restored on the way back.', 'Tool calls to cloud metadata and internal networks are blocked.', 'Next: a small classifier behind the rules, aimed at reworded attacks.'],
     },
-    limits: { zh: '仓库自带的测试检出率是 100%，但那些样本和规则出自同一套模板，只能当回归测试用。藏在工具返回内容里、又没有典型句式的注入，1,054 条（62 种指令）一条都没拦住（InjecAgent）。网上收集的日常提示词有 8.9% 被拦，其中多数含有 ignore previous instructions 一类的句子。原型和评测都借助 AI 编程代理完成。', ja: 'リポジトリ付属のテストでは検出率 100% ですが、サンプルがルールと同じテンプレート由来のため、回帰テストとしての意味しかありません。ツールの応答に埋め込まれた、決まり文句のない攻撃は 1,054 件（指示は 62 種類）すべて見逃しました（InjecAgent）。ネットで集めた日常的なプロンプトでは 8.9% を遮断し、その多くは ignore previous instructions のような文を含んでいました。プロトタイプと評価はコーディングエージェントを活用して作成しました。', en: 'The repository’s own test reports 100% detection, but its samples come from the same templates as the rules, so it only serves as a regression test. Injections hidden in tool output without a stock phrase all got through, 1,054 of 1,054 cases built from 62 instructions (InjecAgent). In a set of everyday prompts collected online, 8.9% were blocked, and most of those contained a phrase like "ignore previous instructions". Prototype and evaluation were built with an AI coding agent.' },
+    limits: { zh: '仓库自带的测试检出率是 100%，但那些样本和规则出自同一套模板，只能当回归测试用。藏在工具返回内容里、又没有典型句式的注入，1,054 条（62 种指令）一条都没拦住（InjecAgent）。网上收集的日常提示词有 8.9% 被拦，其中多数含有 ignore previous instructions 一类的句子。', ja: 'リポジトリ付属のテストでは検出率 100% ですが、サンプルがルールと同じテンプレート由来のため、回帰テストとしての意味しかありません。ツールの応答に埋め込まれた、決まり文句のない攻撃は 1,054 件（指示は 62 種類）すべて見逃しました（InjecAgent）。ネットで集めた日常的なプロンプトでは 8.9% を遮断し、その多くは ignore previous instructions のような文を含んでいました。', en: 'The repository’s own test reports 100% detection, but its samples come from the same templates as the rules, so it only serves as a regression test. Injections hidden in tool output without a stock phrase all got through, 1,054 of 1,054 cases built from 62 instructions (InjecAgent). In a set of everyday prompts collected online, 8.9% were blocked, and most of those contained a phrase like "ignore previous instructions".' },
     links: [{ label: demo, url: `${LIVE}/sentinel-eval/` }, { label: source, url: `${GH}/sentinel-eval` }, { label: evidence, url: `${PROOF}/sentinel_eval` }],
   },
   {
@@ -193,11 +332,7 @@ export const STATIONS: Station[] = [
       ja: '夜が明けて、岸に着きました。',
       en: 'Daylight, and the shore.',
     },
-    body: {
-      zh: '2019 到 2025 年在中国 IT 企业做测试和政务云运维，2026 年夏天在 Bosch Japan 实习，用 TypeScript 开发了测试规格书的 AI 评审辅助工具。',
-      ja: '2019〜2025 年に中国の IT 企業で品質保証と行政向けクラウド運用を担当。2026 年夏はボッシュのインターンで、試験仕様書の AI レビュー支援ツールを TypeScript で開発しました。',
-      en: 'From 2019 to 2025 I did QA and government cloud operations at a Chinese IT company. In summer 2026 I built an AI assistant for reviewing test specifications in TypeScript as an intern at Bosch Japan.',
-    },
+    body: { zh: '六个项目到这里就看完了。代码、评测脚本和结果都在 GitHub 上。', ja: '6 つのプロジェクトはここまでです。コード、評価スクリプト、結果はすべて GitHub にあります。', en: 'That was all six projects. The code, the evaluation scripts and the results are on GitHub.' },
     links: [
       { label: { zh: 'GitHub 主页', ja: 'GitHub', en: 'GitHub' }, url: GH },
       { label: { zh: '文字版与简历', ja: 'テキスト版・職務経歴書', en: 'Text version and resume' }, url: './console/index.html' },

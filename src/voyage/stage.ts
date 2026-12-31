@@ -7,6 +7,8 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { pane, NOISE, clamp01, damp, glow, material, shared, smooth, type Frame, type Installation } from './kit';
 import type { LOG } from './content';
 import { departure } from './scenes/departure';
+import { cache } from './scenes/cache';
+import { trace } from './scenes/trace';
 import { aegis } from './scenes/aegis';
 import { prism } from './scenes/prism';
 import { sentinel } from './scenes/sentinel';
@@ -28,14 +30,20 @@ interface Mood {
   bloom: number;
   dawn: number;
   density: number;
+  /** Where the moon stands: across, up. */
+  moon: [number, number];
+  /** Horizontal aim on narrow screens. */
+  tallLook?: number;
 }
 const MOODS: Mood[] = [
-  { cam: [0, 2.3, 20], look: [0, 5.0, 0], side: 0, span: 25, top: '#02060c', fog: '#16323d', disc: '#dcece8', bloom: 0.55, dawn: 0, density: 0.0165 },
-  { cam: [-2.5, 3.6, 21], look: [0, 4.6, 0], side: 0.21, span: 17, top: '#01080b', fog: '#07434a', disc: '#a9efe4', bloom: 0.7, dawn: 0, density: 0.0165 },
-  { cam: [2.5, 3, 21], look: [0.6, 4.4, 0], side: 0.17, span: 17, top: '#040406', fog: '#1d1f29', disc: '#e6e9f5', bloom: 0.5, dawn: 0, density: 0.0165 },
-  { cam: [-1.5, 2.6, 20], look: [0, 4.6, 0], side: 0.19, span: 12.5, top: '#0b0305', fog: '#571a10', disc: '#ffb08a', bloom: 0.65, dawn: 0, density: 0.018 },
-  { cam: [1, 2.2, 19], look: [0, 5, 0], side: 0.19, span: 10.5, top: '#01030d', fog: '#0b2360', disc: '#9fc0ff', bloom: 0.55, dawn: 0, density: 0.0175 },
-  { cam: [1.5, 2.2, 24], look: [0.8, 5.6, 0], side: 0.16, span: 14, top: '#4f7fb5', fog: '#f0a070', disc: '#ffe9bd', bloom: 0.22, dawn: 1, density: 0.0068 },
+  { cam: [0, 2.3, 20], look: [0, 5.0, 0], side: 0, span: 25, top: '#02060c', fog: '#16323d', disc: '#dcece8', bloom: 0.55, dawn: 0, density: 0.0165, moon: [0, 0.19] },
+  { cam: [-2, 3.4, 21], look: [0, 4.6, 0], side: 0.19, span: 15.5, top: '#05020e', fog: '#2a1a52', disc: '#dccfff', bloom: 0.55, dawn: 0, density: 0.0165, moon: [0.34, 0.27] },
+  { cam: [2, 3.2, 21], look: [0, 4.5, 0], side: 0.19, span: 17, top: '#030604', fog: '#1f3320', disc: '#ffe9b8', bloom: 0.5, dawn: 0, density: 0.0165, moon: [0.03, 0.35] },
+  { cam: [-2.5, 3.6, 21], look: [0, 4.6, 0], side: 0.21, span: 17, top: '#01080b', fog: '#07434a', disc: '#a9efe4', bloom: 0.7, dawn: 0, density: 0.0165, moon: [0.32, 0.24] },
+  { cam: [2.5, 3, 21], look: [0.6, 4.4, 0], tallLook: 1, side: 0.17, span: 17, top: '#040406', fog: '#1d1f29', disc: '#e6e9f5', bloom: 0.5, dawn: 0, density: 0.0165, moon: [-0.3, 0.3] },
+  { cam: [-1.5, 2.6, 20], look: [0, 4.6, 0], side: 0.19, span: 12.5, top: '#0b0305', fog: '#571a10', disc: '#ffb08a', bloom: 0.65, dawn: 0, density: 0.018, moon: [-0.17, 0.21] },
+  { cam: [1, 2.2, 19], look: [0, 5, 0], side: 0.19, span: 10.5, top: '#01030d', fog: '#0b2360', disc: '#9fc0ff', bloom: 0.55, dawn: 0, density: 0.0175, moon: [0.34, 0.13] },
+  { cam: [1.5, 2.2, 24], look: [0.8, 5.6, 0], side: 0.16, span: 14, top: '#4f7fb5', fog: '#f0a070', disc: '#ffe9bd', bloom: 0.22, dawn: 1, density: 0.0068, moon: [0.02, 0.115] },
 ];
 
 const FINAL = {
@@ -153,9 +161,11 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
   Object.assign((sea.material as THREE.ShaderMaterial).uniforms, shared, { uRing: { value: rings } });
   scene.add(sea);
 
-  const things: Installation[] = [departure(small), aegis(say), prism(say), sentinel(say), flame(small), dawn()];
-  // Real screens of the three projects, hung along the crossings
+  const things: Installation[] = [departure(small), cache(say, small), trace(say), aegis(say), prism(say), sentinel(say), flame(small), dawn()];
+  // Real screens of the five projects, hung along the crossings
   const screens = [
+    new URL('./shots/kv-lab.jpg', import.meta.url).href,
+    new URL('./shots/trace-diff.jpg', import.meta.url).href,
     new URL('./shots/aegis-flow.jpg', import.meta.url).href,
     new URL('./shots/prism-rag.jpg', import.meta.url).href,
     new URL('./shots/sentinel-eval.jpg', import.meta.url).href,
@@ -322,7 +332,7 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
     const back = Math.max(1, m.span / visible);
     reach[i] = back;
     outP.set(portrait ? 0 : m.cam[0], m.cam[1] * Math.min(back, 1.5), m.cam[2] * back - i * GAP);
-    outL.set(portrait && i === 2 ? 1 : portrait ? 0 : m.look[0], m.look[1], m.look[2] - i * GAP);
+    outL.set(portrait ? (m.tallLook ?? 0) : m.look[0], m.look[1], m.look[2] - i * GAP);
   }
 
   function tick(now: number) {
@@ -391,9 +401,7 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
     const dawnK = mix('dawn');
     shared.uDawn.value = dawnK;
     // The moon goes down over the voyage, then the sun comes up in the same place
-    const moon = [0.19, 0.24, 0.3, 0.21, 0.13, 0.115];
-    const across = [0, 0.32, -0.3, -0.17, 0.34, 0.02];
-    shared.uDiscDir.value.set(across[i] + (across[i + 1] - across[i]) * f, moon[i] + (moon[i + 1] - moon[i]) * f, -1).normalize();
+shared.uDiscDir.value.set(m.moon[0] + (n.moon[0] - m.moon[0]) * f, m.moon[1] + (n.moon[1] - m.moon[1]) * f, -1).normalize();
     sky.position.copy(camera.position);
     sea.position.set(camera.position.x, 0, camera.position.z - 300);
 
@@ -409,7 +417,7 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
       frame.near = clamp01(1 - Math.max(0, away - 0.12) / 0.55);
       s.update(frame);
       // Keep the installation alive when nobody touches it
-      if (away < 0.1 && j > 0 && j < 3 && t - acted > 8) {
+      if (away < 0.1 && j > 0 && j < 5 && t - acted > 8) {
         acted = t;
         s.act?.(frame, false);
       }

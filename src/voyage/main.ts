@@ -34,12 +34,15 @@ function link(l: { label: T; url: string }, parent: HTMLElement) {
 }
 
 const SHOTS: Record<string, string> = {
+  'kv-lab': new URL('./shots/kv-lab.jpg', import.meta.url).href,
+  'trace-diff': new URL('./shots/trace-diff.jpg', import.meta.url).href,
   'aegis-flow': new URL('./shots/aegis-flow.jpg', import.meta.url).href,
   'prism-rag': new URL('./shots/prism-rag.jpg', import.meta.url).href,
   'sentinel-eval': new URL('./shots/sentinel-eval.jpg', import.meta.url).href,
 };
 const main = $('main');
 const route = $('#route');
+route.style.setProperty('--n', String(STATIONS.length));
 const logs: HTMLElement[] = [];
 
 STATIONS.forEach((s, i) => {
@@ -63,7 +66,7 @@ STATIONS.forEach((s, i) => {
     b.type = 'button';
     b.addEventListener('click', () => {
       stage?.run(i);
-      sound.bell(330 + i * 60);
+      sound.bell(330 + i * 45);
     });
   }
   if (s.how) {
@@ -206,7 +209,7 @@ function onScroll() {
     pin.style.visibility = o < 0.02 ? 'hidden' : '';
   });
   const now = Math.round(p);
-  document.documentElement.classList.toggle('dawn', p > 4.55);
+  document.documentElement.classList.toggle('dawn', p > t.length - 1.45);
   route.style.setProperty('--p', String(p / (t.length - 1)));
   if (now !== here || !route.querySelector('[aria-current]')) {
     here = now;

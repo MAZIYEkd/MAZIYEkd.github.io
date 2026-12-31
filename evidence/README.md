@@ -1,6 +1,6 @@
 # Evidence
 
-The re-tested figures on the site come from this folder. Results on my own test sets are in each repository’s `benchmarks/`. Each project was re-tested on 2026-12-31 with default settings and no tuning. The scripts and the evaluation were written with an AI coding agent. Each `results.json` records the commit tested, the sample sizes and the confidence intervals.
+The re-tested figures on the site come from this folder. Results on my own test sets are in the `benchmarks/` folders of Aegis-Flow, Prism-RAG and Sentinel-Eval. All five projects were tested on 2026-12-31 with default settings and no tuning. The scripts and the evaluation were written with an AI coding agent. Each `results.json` records the commit tested, the sample sizes and, where a rate or a mean is estimated, the confidence intervals. Rows without an interval are exact counts, comparisons or timings.
 
 | Project | What was measured | Result | 95% CI |
 | :-- | :-- | :-- | :-- |
@@ -19,6 +19,16 @@ The re-tested figures on the site come from this folder. Results on my own test 
 | Sentinel-Eval | Everyday prompts collected online that were blocked (13,199) | 8.9%, most contain "ignore previous instructions" boilerplate | 8.5 to 9.4 |
 | Sentinel-Eval | Indirect injections without a trigger phrase that were blocked (InjecAgent base, 1,054) | 0 | 0 to 0.4% |
 | Sentinel-Eval | Time per text over 69,942 texts | p50 0.04 ms, p99 3.0 ms | |
+| kv-lab | Model dimensions compared with published configs, nine models | 71 of 71 fields equal | |
+| kv-lab | KV-cache bytes per token, recomputed from those configs | equal for 9 of 9 models | |
+| kv-lab | Predicted time per output token against NVIDIA's published H100 figures at 2 requests/s, Llama 3.1 8B and 70B (6 settings) | 14.5% too low at the median (1.4% to 27.3%) | |
+| kv-lab | Same, all published loads (36 settings) | 30.5% too low at the median, up to 96.5% | |
+| trace-diff | Self time against a brute-force count on 4,000 random traces (125,014 values) | 0 wrong | |
+| trace-diff | Critical path adds up to the wall time, 2,000 random nested traces | 2,000 of 2,000 | |
+| trace-diff | Same with `depends_on` links between spans, 2,000 traces | 1,245 of 2,000 | |
+| trace-diff | Public trace files with spans that could be analysed (153 files) | 128. 21 crash on one bug, 4 are rejected | |
+| trace-diff | Summed self time on public files where both readers see the same spans | OTLP 30 of 30 equal, Chrome 50 of 66 | |
+| trace-diff | Largest public trace, 437,413 spans, 128 MB | 133 s after loading the JSON, 128 s of it in one slow loop | |
 
 ## What changed from the earlier figures
 
@@ -31,8 +41,15 @@ The re-tested figures on the site come from this folder. Results on my own test 
 
 - Aegis-Flow figures are simulations. No LLM was called. The 84.4% assumes a retry has a 50% chance of hitting the same 429. When failures are independent, plain retry does about as well. The gain comes from the fallback models. The breaker's own contribution is fewer wasted calls.
 - The dense side of Prism-RAG is a hashed stand-in, not a neural embedding model.
-- Datasets are downloaded from their publishers and are not redistributed here. Licences are listed in the scripts.
+- kv-lab assumes 55% of peak compute and 70% of peak bandwidth. These are defaults, not measurements. It leaves out communication and scheduling, so it is optimistic: all 36 published values are slower.
+- Qwen 2.5 (three of the nine models) was checked against LitGPT's copy of the configs, because Alibaba's own files could not be reached. GPU figures were checked for H100, A100, L40S and L4. RTX 4090, M4 Max, power and prices were not.
+- The 56.9× cache reduction for DeepSeek-V3 is relative to a hypothetical version that stores all 128 heads uncompressed. Against 8 shared KV heads of the same size it is 3.6×. Per token, V3 stores 4.7× less than Llama 3.1 70B.
+- The three trace-diff sample pairs (624 ms to 212 ms and so on) are written by hand. The arithmetic is right, but nothing was measured.
+- trace-diff crashes when the last span to end has zero length, and drops spans when Chrome events share an id. 12 of the 4,000 random traces hit that crash and are not in the self-time count. In 16 Chrome files its self time differs from the independent reader, by 0.4% at the median, because parent links are missed or read differently.
+- On 72 Chrome recordings the trace-diff critical path covers 0.01% of the wall time at the median. It stops at the first moment in which nothing runs, so it explains almost nothing in browser traces.
+- The public OTLP files are small test fixtures (59 spans at most). The Chrome files are mostly browser recordings from the Catapult, Lighthouse and DevTools test suites.
+- Datasets are downloaded from their publishers and are not redistributed here. Licences are listed in the scripts, for trace-diff in [`sources.json`](trace_diff/sources.json).
 
 ## Run it again
 
-Each script starts with its exact commands: [`aegis_flow`](aegis_flow/evaluate.py), [`prism_rag`](prism_rag/evaluate.py), [`sentinel_eval`](sentinel_eval/evaluate.py).
+Each script starts with its exact commands: [`aegis_flow`](aegis_flow/evaluate.py), [`prism_rag`](prism_rag/evaluate.py), [`sentinel_eval`](sentinel_eval/evaluate.py), [`kv_lab`](kv_lab/evaluate.py), [`trace_diff`](trace_diff/evaluate.py). The projects’ own tests pass (kv-lab 29, trace-diff 28) but do not cover the trace-diff bugs above.

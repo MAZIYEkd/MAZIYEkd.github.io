@@ -322,6 +322,7 @@ header button:hover {
 }
 #route {
   --p: 0;
+  --n: 8;
   position: relative;
   display: grid;
   grid-auto-flow: column;
@@ -345,7 +346,7 @@ header button:hover {
   height: 2px;
   background: var(--ink);
   transform-origin: left;
-  transform: scaleX(calc((var(--p) * 5 + 1) / 6));
+  transform: scaleX(calc((var(--p) * (var(--n) - 1) + 1) / var(--n)));
 }
 #route a {
   display: flex;
@@ -566,6 +567,11 @@ html:not(.ready) :is(main, header, .route) {
   #panel dl div {
     grid-template-columns: 1fr;
     gap: 2px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  #route {
+    font-size: 13px;
   }
 }
 @media (max-width: 420px) {

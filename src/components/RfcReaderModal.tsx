@@ -56,7 +56,7 @@ export const RfcReaderModal: React.FC<RfcReaderModalProps> = ({ rfc, locale, onC
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
               <span className={`code-pill mono pill-${rfc.accent}`}>{rfc.code}</span>
-              <span className="telemetry-badge mono">{rfc.keyMetricBadge}</span>
+              <span className="telemetry-badge mono">{t(rfc.keyMetricBadge, locale)}</span>
               <span className="mono" style={{ fontSize: '11.5px', color: 'var(--text-dim)' }}>
                 {t(rfc.readingTime, locale)}
               </span>
@@ -94,8 +94,8 @@ export const RfcReaderModal: React.FC<RfcReaderModalProps> = ({ rfc, locale, onC
                 border: '1px solid var(--border-strong)',
                 fontSize: '12.8px',
                 color: 'var(--text-primary)',
-                overflowX: 'auto',
-                whiteSpace: 'pre',
+                whiteSpace: 'pre-wrap',
+                overflowWrap: 'anywhere',
               }}
             >
               {rfc.formulaDisplay}

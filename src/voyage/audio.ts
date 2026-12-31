@@ -1,6 +1,8 @@
 /** Everything you hear is synthesised here: surf, a slow chord per station, and small bells. */
 const CHORDS = [
   [55, 82.4, 110, 164.8],
+  [61.7, 92.5, 123.5, 185],
+  [46.2, 69.3, 92.5, 174.6],
   [58.3, 87.3, 116.5, 174.6],
   [65.4, 98, 130.8, 196],
   [51.9, 77.8, 103.8, 155.6],
