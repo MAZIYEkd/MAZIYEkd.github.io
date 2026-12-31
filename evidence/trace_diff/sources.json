@@ -1,0 +1,1380 @@
+{
+ "note": "Traces used by evaluate.py. Selected by path before the first run; see the protocol there.",
+ "licences": {
+  "open-telemetry/opentelemetry-proto": "Apache-2.0",
+  "jaegertracing/jaeger": "Apache-2.0",
+  "jaegertracing/jaeger-ui": "Apache-2.0",
+  "grafana/tempo": "AGPL-3.0",
+  "google/perfetto": "Apache-2.0",
+  "jlfwong/speedscope": "MIT",
+  "catapult-project/catapult": "BSD-3-Clause",
+  "GoogleChrome/lighthouse": "Apache-2.0",
+  "ChromeDevTools/devtools-frontend": "BSD-3-Clause"
+ },
+ "files": [
+  {
+   "repo": "open-telemetry/opentelemetry-proto",
+   "commit": "0373fe874d44dc914aff4d7e9bc1e064d4a10a50",
+   "path": "examples/trace.json",
+   "bytes": 1229,
+   "sha256": "f8f2870852b247f734a53ca7f022d4d942bd29732df54440494948af181bd373"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "cmd/jaeger/internal/extension/jaegerquery/internal/apiv3/snapshots/FindSpans.json",
+   "bytes": 550,
+   "sha256": "2304c28cb2a0577565096f9701c719a618c6f344f794112bfd5e90e9f471871c"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "cmd/jaeger/internal/extension/jaegerquery/internal/apiv3/snapshots/FindTraces.json",
+   "bytes": 487,
+   "sha256": "5cbb67871a6730ef74ae51013990df2063ac68c1f5bb2be2dd17453bef6763f4"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/error_timeout_masked.json",
+   "bytes": 72702,
+   "sha256": "1667cc2be323fe90eeb825bba6627673611d9d6c46acae99ef5ba67d36b45852"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/n_plus_one_full_concurrent.json",
+   "bytes": 110866,
+   "sha256": "c346edde9d8ff055114843d546f2f84836740881648b5e4109440fb9163245ed"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/n_plus_one_full_serial.json",
+   "bytes": 110862,
+   "sha256": "c1d9bd9a2bdd0aa188a695ecded8c4cff8295a30226d0be2279873e13abf8872"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/n_plus_one_near_miss.json",
+   "bytes": 32328,
+   "sha256": "9eec7bdd35b0de9669154ae2752d0ea6c485035bf8bbeb454e30510573a9b69b"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/n_plus_one_positive.json",
+   "bytes": 44500,
+   "sha256": "c5671ee295877443a51aff2823923715e81713c0a227414d6064129123ba8dd4"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/sibling_errors.json",
+   "bytes": 3956,
+   "sha256": "688fa42e5e9636d17e5380ccd5ae5168885b9a954b3f5b4a1283b0e5a7b03a6b"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "internal/servicehops/fixtures/F01-chain.otlp.json",
+   "bytes": 4919,
+   "sha256": "d0b7fd89cfac24facb687d0f59fb21622a76f2cc0bdd0adc0791deaa3e4bc974"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "internal/servicehops/fixtures/F02-boundaries.otlp.json",
+   "bytes": 10643,
+   "sha256": "42ce90bef683531f94621f6e3bda07c20e821502f1749db0f26bf88a9a10e3d5"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "internal/servicehops/fixtures/F03-synthetic-nodes.otlp.json",
+   "bytes": 12052,
+   "sha256": "eeb3e82211ad151fc111b78af97abe18307be40a3bf3c4f94f7ce44e0f162463"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "internal/servicehops/fixtures/F04-synthetic-names.otlp.json",
+   "bytes": 14779,
+   "sha256": "f4ac1b23086f155ebbe315714ac225b9eb1cfef97a3154ded739621b05805d69"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "internal/servicehops/fixtures/F05-merging.otlp.json",
+   "bytes": 10517,
+   "sha256": "d7c9588fab2aee83369dc57246e5d239fc6bd81a4b3c20d114b0941d374d4f50"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "internal/servicehops/fixtures/F06-statistics.otlp.json",
+   "bytes": 14881,
+   "sha256": "8442bf3ed0fbe1584651a108f31c6d792372e3327992d878d713d6d326876ec4"
+  },
+  {
+   "repo": "jaegertracing/jaeger",
+   "commit": "97b81eebf8bd78730efdafa5c490d7adef8704bc",
+   "path": "internal/storage/v2/cassandra/tracestore/fixtures/otel_traces_01.json",
+   "bytes": 3412,
+   "sha256": "d426b5699025022b38502444243e2da1f41b855ce6601deb21e4adafce08da3c"
+  },
+  {
+   "repo": "jaegertracing/jaeger-ui",
+   "commit": "ba9177f137297b8a3352f8192091251a76866dfd",
+   "path": "packages/jaeger-ui/src/api/v3/v3-trace-input.json",
+   "bytes": 4359,
+   "sha256": "772b3bf4fb7b5573a4dda163ae04f6aa7e621d83b14ced01b1e57b3a76c9ed56"
+  },
+  {
+   "repo": "jaegertracing/jaeger-ui",
+   "commit": "ba9177f137297b8a3352f8192091251a76866dfd",
+   "path": "packages/jaeger-ui/src/api/v3/v3-trace-output.json",
+   "bytes": 3399,
+   "sha256": "d01e9e77119e07fd7f28e17864cc011c0bd4b9ba991e474507da1f54513114c7"
+  },
+  {
+   "repo": "jaegertracing/jaeger-ui",
+   "commit": "ba9177f137297b8a3352f8192091251a76866dfd",
+   "path": "packages/jaeger-ui/src/components/TracePage/TraceFlamegraph/pyroscopeTrace.json",
+   "bytes": 11825,
+   "sha256": "ab7b2655f271d974ed2ca2e898aff572115d3185f7e47729143a5afe921a0ae6"
+  },
+  {
+   "repo": "jaegertracing/jaeger-ui",
+   "commit": "ba9177f137297b8a3352f8192091251a76866dfd",
+   "path": "packages/jaeger-ui/src/components/TracePage/TraceTimelineViewer/genaiTestTrace.json",
+   "bytes": 80485,
+   "sha256": "b2950dd6871e2d9c9abe807b2b1d5ca80840749ede8696b1089969f92c785f00"
+  },
+  {
+   "repo": "jaegertracing/jaeger-ui",
+   "commit": "ba9177f137297b8a3352f8192091251a76866dfd",
+   "path": "packages/jaeger-ui/src/components/TracePage/testTrace.json",
+   "bytes": 6857,
+   "sha256": "ab7c3dc23a04cf2896892cf5c2a44998b89c864ba994e570148b10eea9d82a65"
+  },
+  {
+   "repo": "jaegertracing/jaeger-ui",
+   "commit": "ba9177f137297b8a3352f8192091251a76866dfd",
+   "path": "packages/jaeger-ui/src/utils/fixtures/otlp-upload-numeric.json",
+   "bytes": 2210,
+   "sha256": "506b85208f30048212320913a5ed7aa13e0f2707e493dfc2b2a3198872f14fab"
+  },
+  {
+   "repo": "jaegertracing/jaeger-ui",
+   "commit": "ba9177f137297b8a3352f8192091251a76866dfd",
+   "path": "packages/jaeger-ui/src/utils/fixtures/otlp-upload-unsafe-timestamp.json",
+   "bytes": 529,
+   "sha256": "7da4583f3e1c1cccf7db497d82b9161c9c5e95c05bb9527a4e06159b60899224"
+  },
+  {
+   "repo": "jaegertracing/jaeger-ui",
+   "commit": "ba9177f137297b8a3352f8192091251a76866dfd",
+   "path": "packages/jaeger-ui/src/utils/fixtures/otlp2jaeger-in.json",
+   "bytes": 2034,
+   "sha256": "0d161778ba720a88c1a7abc24b781f9106931bf9168665c9fcfbe116d5ddc71e"
+  },
+  {
+   "repo": "jaegertracing/jaeger-ui",
+   "commit": "ba9177f137297b8a3352f8192091251a76866dfd",
+   "path": "packages/jaeger-ui/src/utils/fixtures/otlp2jaeger-multi-in-combined.json",
+   "bytes": 4800,
+   "sha256": "75ff451dcb4fdcd0c2719b3c4ce4ec69d11f3bddebb78808028d0ea8c889f058"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "cmd/tempo-vulture/testdata/trace.json",
+   "bytes": 19301,
+   "sha256": "ba95148b114ec3d60e4fdb8b3005ccd96dc80d2fa38eb88c509e85d582361073"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-both-db-attributes.json",
+   "bytes": 43450,
+   "sha256": "d59648dfb0664ce7326c70ba60554fc4d9fe8cca4eddbf7b93ab27dd296c0c46"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-db-namespace.json",
+   "bytes": 43275,
+   "sha256": "7f83934b0656d4a676a7d4a2266d19a0cd29e87816c6f0543b06de07d70cc3ae"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-db-system-and-system-name.json",
+   "bytes": 43288,
+   "sha256": "fe14044e91200a6281638f7c08296c3bf66d766ccf71ba2340c838ebfc7a75a1"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-db-system-name.json",
+   "bytes": 43111,
+   "sha256": "2f80b02f6c25215378d3e4c7d46b71b084df33b23970749bcbae3ae177207a59"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-expired-edges.json",
+   "bytes": 2983,
+   "sha256": "18b168b199a95d395b7e3da0a8d5fb2b9024dab317202585236cb8d0682e1355"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-failed-requests.json",
+   "bytes": 34167,
+   "sha256": "dd3a4d4ba1cae4d3f281f147dc7c52230942c7504a58f48c896a8da18037e5e3"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-queue-database.json",
+   "bytes": 43274,
+   "sha256": "08e0c8b2e982c7a36c33db582723d6ac507b957605244988f6cdecbbda00180d"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-queue-database2.json",
+   "bytes": 43273,
+   "sha256": "29960f67e7f8def6e2282ae204a765dfebba0cf05958ca60c732773368e30d42"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-queue-database3.json",
+   "bytes": 43271,
+   "sha256": "7e8b5c7fa4ab42f63dff4aa4567df8802880e5808a2adcca13ef5132940ea13b"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-queue-database4.json",
+   "bytes": 43285,
+   "sha256": "08e5c4baebb6f3aa8c9457ce649395efbc8aa2129f3560b552a30069d5a2ae24"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-queue-database5.json",
+   "bytes": 43114,
+   "sha256": "36b342f46033b0ecbf775ff03f051f2fbe917f956fbb7c8e1b5667e7ee85fddc"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-with-virtual-nodes.json",
+   "bytes": 3063,
+   "sha256": "682598cd517f595d1db984f1855bd767ba05f7e478c198c1ee4f09b4927cd384"
+  },
+  {
+   "repo": "grafana/tempo",
+   "commit": "ce479ba53b49b60de68f6da4b37bb8a6941373a0",
+   "path": "modules/generator/processor/servicegraphs/testdata/trace-without-database-name.json",
+   "bytes": 43105,
+   "sha256": "ae89fbd095e2908eaddb5ebdd6dad6168a9c2f3f1f7e6111d997743b87d71cba"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/trace_processor/diff_tests/parser/parsing/flow_events_json_v1.json",
+   "bytes": 2241,
+   "sha256": "fad0f93797486b11927dbbb1ce961f51e1757475c5dfbd3f68d817cbca28437e"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/trace_processor/diff_tests/parser/parsing/flow_events_json_v2.json",
+   "bytes": 2084,
+   "sha256": "515a89d5468a98d91ad36e1e1be771c6e4fec2574121a417c204ecc76fc0e470"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/async-trace-1.json",
+   "bytes": 5591,
+   "sha256": "758ad1ffc85d002ec1168b40bc3733793799d4ff6719341ef4f92d469c6e4d01",
+   "url": "https://storage.googleapis.com/perfetto/test_data/async-trace-1.json-758ad1ffc85d002ec1168b40bc3733793799d4ff6719341ef4f92d469c6e4d01"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/async-trace-2.json",
+   "bytes": 11749,
+   "sha256": "2da7fa65cce487d602e2ccfb333c9ecab298ef6e45b745c95240cebed150b577",
+   "url": "https://storage.googleapis.com/perfetto/test_data/async-trace-2.json-2da7fa65cce487d602e2ccfb333c9ecab298ef6e45b745c95240cebed150b577"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/counters.json",
+   "bytes": 241,
+   "sha256": "5c8a3e8bd3c5e0fb2eec5acd5e11ddb0ab129727f288c35fac3f545708904c35",
+   "url": "https://storage.googleapis.com/perfetto/test_data/counters.json-5c8a3e8bd3c5e0fb2eec5acd5e11ddb0ab129727f288c35fac3f545708904c35"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/gecko_preprocessed_dav1d.json",
+   "bytes": 3035717,
+   "sha256": "c62ee179535f384d219c4e3518f72d0350170dee5e45b455b06903c427dc06b6",
+   "url": "https://storage.googleapis.com/perfetto/test_data/gecko_preprocessed_dav1d.json-c62ee179535f384d219c4e3518f72d0350170dee5e45b455b06903c427dc06b6"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/gecko_shared_resources.json.gz",
+   "bytes": 26055,
+   "sha256": "8beadd3b7d20612893753f330c02f96c3a469b0e7cc9ec2f932b3acbfd2d59bd",
+   "url": "https://storage.googleapis.com/perfetto/test_data/gecko_shared_resources.json.gz-8beadd3b7d20612893753f330c02f96c3a469b0e7cc9ec2f932b3acbfd2d59bd"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/instants.json",
+   "bytes": 487,
+   "sha256": "c0b0a3e1da04657ca7bdc00ed6905b3856930e82293c90f4ce3eb5caa5c024f3",
+   "url": "https://storage.googleapis.com/perfetto/test_data/instants.json-c0b0a3e1da04657ca7bdc00ed6905b3856930e82293c90f4ce3eb5caa5c024f3"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/json_sort_index_test.json",
+   "bytes": 2611,
+   "sha256": "61b121ff864240ca3b29f971a51940cf7e0637e42fe64428023978dcac250f79",
+   "url": "https://storage.googleapis.com/perfetto/test_data/json_sort_index_test.json-61b121ff864240ca3b29f971a51940cf7e0637e42fe64428023978dcac250f79"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/sfgate-gzip-multi-stream.json.gz",
+   "bytes": 656237,
+   "sha256": "c46a162875fd826893daec6f1271f8d98710d7ae9a096c108c4a0635b06f14ac",
+   "url": "https://storage.googleapis.com/perfetto/test_data/sfgate-gzip-multi-stream.json.gz-c46a162875fd826893daec6f1271f8d98710d7ae9a096c108c4a0635b06f14ac"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/sfgate.json",
+   "bytes": 8336397,
+   "sha256": "56fddbeea278ce21eb314206797a81ae6758a8fe1309b5064f8c64f33873410c",
+   "url": "https://storage.googleapis.com/perfetto/test_data/sfgate.json-56fddbeea278ce21eb314206797a81ae6758a8fe1309b5064f8c64f33873410c"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/simpleperf_as_gecko.json",
+   "bytes": 4639604,
+   "sha256": "225e86a03ada87e586c4cf053a7369516f8f124318495e2109022e72389d0b68",
+   "url": "https://storage.googleapis.com/perfetto/test_data/simpleperf_as_gecko.json-225e86a03ada87e586c4cf053a7369516f8f124318495e2109022e72389d0b68"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/trace_processor_perf_as_gecko.json",
+   "bytes": 4223821,
+   "sha256": "8e2b7d825d190f12bd87fee90220ec2b91110c056ca9f55c5e00dd0d1f3455c5",
+   "url": "https://storage.googleapis.com/perfetto/test_data/trace_processor_perf_as_gecko.json-8e2b7d825d190f12bd87fee90220ec2b91110c056ca9f55c5e00dd0d1f3455c5"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/unsorted_trace.json",
+   "bytes": 244,
+   "sha256": "360b23ca6419ef1ce27de35b9e46fc4202db30f5093596e2dca841e547d13ccd",
+   "url": "https://storage.googleapis.com/perfetto/test_data/unsorted_trace.json-360b23ca6419ef1ce27de35b9e46fc4202db30f5093596e2dca841e547d13ccd"
+  },
+  {
+   "repo": "google/perfetto",
+   "commit": "615e61ba984c2c92c7796936189f0846eaa4fb9c",
+   "path": "test/data/v8-samples.json",
+   "bytes": 21094970,
+   "sha256": "b0714096a2112ed161bda0aa4bbd6ab80f0ac195c72ff2be1a1a57272fd14735",
+   "url": "https://storage.googleapis.com/perfetto/test_data/v8-samples.json-b0714096a2112ed161bda0aa4bbd6ab80f0ac195c72ff2be1a1a57272fd14735"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/bex-interaction.json",
+   "bytes": 1144,
+   "sha256": "3d4681fbcadcc14b3025d191d64692bafa071307cac14c37a69d148c1513745b"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/end-event-with-empty-stack.json",
+   "bytes": 185,
+   "sha256": "92cd40fc38749330be63203b1e198bf355a357926e49de48272b6a2b737cde6a"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/end-non-top-of-stack.json",
+   "bytes": 315,
+   "sha256": "ceeeb645e9d3940a4d9866588187afdee856e00e5c8383b4e185f65d91ef38ff"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/event-reordering-name-match.json",
+   "bytes": 407,
+   "sha256": "4c657ec589e5595205a9ac9c7cc43c3eae0931fe0a246eb426d881647ed3ff62"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/hermes-multiple-frames.json",
+   "bytes": 3185,
+   "sha256": "616005c32ceb8798b674b8e207631bc032249daf57c782eec496c674e5ea9c6d"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/invalid-x-nesting.json",
+   "bytes": 149,
+   "sha256": "c12b3ce93c9c77308f500a876c79c56beecf924dc01561d9ae6a03dfc0181124"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/matching-x.json",
+   "bytes": 366,
+   "sha256": "801bf87e899102934a0bffc1baccb20a9fe48c78682637f35f2d205fc5412dfc"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/mismatched-args.json",
+   "bytes": 153,
+   "sha256": "835920ba4cf273aeac6506d635361ac3cdd238b9aff448cbb8439582eec572d4"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/mismatched-name.json",
+   "bytes": 125,
+   "sha256": "507f1dc8064aae714aa5feedffa7c04d5339e3a8a19458c56583b55cfb62b4e9"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/multi-thread-with-samples.json",
+   "bytes": 2830,
+   "sha256": "42f389c26734957cadc0b0c3d8382d4384b50dc1bdcdf170b9f919cdc4225d17"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/multiprocess.json",
+   "bytes": 1323,
+   "sha256": "4ee0af2dff97170083b491c9c8e5d245cc39bf0ee81346db1ac9280e9e5a6629"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/must-retain-original-order.json",
+   "bytes": 802,
+   "sha256": "c3f30632632ca831825ff2ca5c3370721701ca736a6ad6aa23b8ffe8a6bc99f0"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/not-enough-end-events.json",
+   "bytes": 239,
+   "sha256": "b242216e456ad2665bbb68cd89f6d30a5b7e719c653df9f9423e6652fd21b3b6"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/only-begin-events.json",
+   "bytes": 228,
+   "sha256": "b2df73421178b2c9c080849a295fad74ed9e5e026f6108e60b056bd9813e1021"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/out-of-order-unbalanced-name.json",
+   "bytes": 245,
+   "sha256": "4b132063cd792c882959398c8bbe0223603a5525720ba441486091a9c1178050"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/out-of-order.json",
+   "bytes": 348,
+   "sha256": "2e7370a33a7b0a17a91f0a07ccc3aecfa0c8f2d2d3c6c8915d16c864e39ec6d3"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/simple-hermes.json",
+   "bytes": 1674,
+   "sha256": "16284d58378665947e2de21a65b1a4370bcb3deb0637bb40b02b84574993d185"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/simple-object.json",
+   "bytes": 335,
+   "sha256": "c4110cea0dc22f9e8b4e4f9eb1919eccde0f84475b75f3b177fc0579c5414838"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/simple-partial-trailing-comma.json",
+   "bytes": 420,
+   "sha256": "e34f46a70f80697c6ae8524aebc197de0b5a67a6a7bab9bed1920d6a4c9f5783"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/simple-partial-whitespace.json",
+   "bytes": 427,
+   "sha256": "42ef72c16f3fcc434aae2ab6f826b80a0bc33d8d7624849deff1aee6550e6733"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/simple-partial.json",
+   "bytes": 419,
+   "sha256": "187bd0aa4afbf8322c3ecadb51ef3e15f08757cd3da8f66a54c4c880476271ab"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/simple-with-samples.json",
+   "bytes": 2371,
+   "sha256": "8abce0a81c467a1a1eb3b6c327cf7ef5ca9dc70a86c60311449d27aaeff9304d"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/simple.json",
+   "bytes": 422,
+   "sha256": "36f659e00dc8226c572ad9be5b6475ca8d069dbcdd2414c15974741c8aa3687c"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/simultaneous-anonymous-calls.json",
+   "bytes": 1032,
+   "sha256": "979d88c150d057d092b2dc5d645fdc44336fbe18d2ac21c3b287117720e49786"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/too-many-end-events.json",
+   "bytes": 369,
+   "sha256": "a516474a3efa01e5bedf597b68cf6cbbcbb5ef501e6e69ef1fea1bd8dfb3a8b9"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/unbalanced-args.json",
+   "bytes": 304,
+   "sha256": "8d25fc03bb34a41c986f1d98bc5027bc60ee8fab1e17a0471055f3828dcc3f24"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/unbalanced-name.json",
+   "bytes": 246,
+   "sha256": "1e7fa641df5d1391c14a4e20177a59aa1931f15955723b2044e2a1a320eb2b76"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/x-events-matching-end.json",
+   "bytes": 663,
+   "sha256": "93205b8676d316840056f3a3f56496b49b6687982281f65e32d82825e933ad2f"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/x-events-matching-start.json",
+   "bytes": 662,
+   "sha256": "2cf7a68e7063ae752bded0189f4123a7e54c8c2f51a2357dd31ba98a46f1fd80"
+  },
+  {
+   "repo": "jlfwong/speedscope",
+   "commit": "fe804e6281cf847713448c2c3e0faec3e1f62b2d",
+   "path": "sample/profiles/trace-event/zero-duration-events.json",
+   "bytes": 413,
+   "sha256": "a3db97501f1d73dd988d891231a1b1ae644d0f0a1b2cc240be866049706d2564"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/async_begin_end.json",
+   "bytes": 2728,
+   "sha256": "11bb4b766d2e25c579df07f09a027a3cbfe688124a8acc4f11e99563a288fd91"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/battor_chrome.json",
+   "bytes": 19815139,
+   "sha256": "419c7db218894ae04ad70cbbfacaf9e971abfccfb64fd4a2c29317c0b15bb68b"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/big_trace.json",
+   "bytes": 237341,
+   "sha256": "cc21107aad1d0bca872013c2b749a622edc8ec94a50e51c7524086b7cbe8a934"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/chromeos_system_trace.json",
+   "bytes": 14857,
+   "sha256": "14f729ad6e39267c095b30001e8d6128ca13c9c70f8d55cd8a1e42244e0274d0"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/dashboard_test_points.json",
+   "bytes": 8026,
+   "sha256": "c28559cf14a7af8504b321396357e743ebb71fb985b85fcba1fac7e1d25dd392"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/display-item-list.json",
+   "bytes": 1032187,
+   "sha256": "9aa1bd1ca934a084572c860b750b8262651c811db426ebfec3d5df6f1867b88c"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/flow.json",
+   "bytes": 690902,
+   "sha256": "b17fa02df4a8584d230ad1014ef3578c2f141795681a8c682a644cf7eaf9d1f2"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/flow_big.json",
+   "bytes": 10962349,
+   "sha256": "82ecf730d86aa3296014c67e0d72cab9d7677326dcf477419322c406d0a7a21c"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/flow_simple.json",
+   "bytes": 2017,
+   "sha256": "b7575097bfc1506921316c5cd8b4ecb79c7bbb79c26cc42adcc29a962b3fcdcd"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/fuchsia_trace.json.gz",
+   "bytes": 1350730,
+   "sha256": "a197182ac29a6b012866f5b3660143fbd46246ae136dabb0c07eb2e3e4b834c4"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/fuchsia_with_images.json",
+   "bytes": 4758251,
+   "sha256": "96db8b0647ea0ab0fd3f6be7666ae76a6a3863508341cdc581f086f70488ac05"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/google_cloud_trace.json",
+   "bytes": 1303,
+   "sha256": "67b16fc22c5b43dcd1f40c3bb1c2c4a4a0fcd510905bae6dcf1f620086c79eff"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/google_highlight.json",
+   "bytes": 1779424,
+   "sha256": "15003886c368c2338d4205318b72214828a16f74429e5dba3eee2f498c97e378"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/gpu_state_trace.json",
+   "bytes": 678,
+   "sha256": "6d647fc3898cbc33cc0994a3f256623ee665f78e943022a21439ae191ec9e01a"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/huge_trace.json",
+   "bytes": 13246074,
+   "sha256": "362c167c1e78f1b07b2bab75b0a22365c329c0f6217f82b56f9d9d154ba86271"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/instance_counters.json",
+   "bytes": 1359,
+   "sha256": "57d0e210940d68c466cea6ba0ce8f2099cc377603ca2d31537f5618cf4bfa4a5"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/instant_events.json",
+   "bytes": 1861,
+   "sha256": "07844aaf2a59c53c8fb53114ec688c83185959f0d6a1ae0964e849742e2b72fe"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/layout_trees.json.gz",
+   "bytes": 5193513,
+   "sha256": "9c13a1d1104bf65093e4b896d73972bb3c1fdb95c144e84ec5b81a04487ae438"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/lthi_cats.json.gz",
+   "bytes": 2380004,
+   "sha256": "dca31e1909bbbd076120098656efdcc7a78170886639f5f7b7a54d6af0b7daa5"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/main_thread_has_unclosed_slices.json",
+   "bytes": 497228,
+   "sha256": "df2d016c2ce116be21162cc14a1616d8df8d0ee56c7a7b699bda3684cc4c6de8"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/memory_dumps.json",
+   "bytes": 32848071,
+   "sha256": "ebba204fb970be03f59c03c457ccc85189b80065a527e067d3631b8cede2c69d"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/multiple_input_latency.json",
+   "bytes": 3613627,
+   "sha256": "457be36024889fc8a9a7fce716ab6bd512157c2751ef77e28b0218dfc4b29985"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/nanoseconds.json",
+   "bytes": 1075,
+   "sha256": "03f281bd96510d20ef68ba8bccefb882ffb13006b538491721dc1c10b064c10d"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/nestable_async.json",
+   "bytes": 3490,
+   "sha256": "53e35e2df89c790c1e26729a0fc3b6dd9d964d575b3df4cca7e06cc17f6e53e5"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/nestable_async_annotation.json",
+   "bytes": 4135,
+   "sha256": "4195f0af269a0b8a8e3197296f9066c0252233e2fcec91ea502cd86f23567860"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/perf_sampling_trace.json",
+   "bytes": 5419551,
+   "sha256": "b8cced96284b9cbe01d0c145b755a8327703fc81db4b6c3605d7fb5c9581aa47"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/perf_sampling_trace_with_trace_events.json.gz",
+   "bytes": 1315044,
+   "sha256": "635c22cd446bf9994e6e3b0a5198f806c5433ee35afa73aac3711fa00e4d0972"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/picture_trace.json",
+   "bytes": 1882,
+   "sha256": "f06086496b1145dcddc713135509eb2308e30d6d75cf6818aeccb7c57e29fb7b"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/quads.json",
+   "bytes": 941649,
+   "sha256": "84028ddf7c9ef4a61d20679769dd428609ee0e83b0cb23e54cbbeea69a73238e"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/quads_with_render_passes.json",
+   "bytes": 40261,
+   "sha256": "ec65765b24c77f0f4cc53f36cb7944b1f5d9b4b5c9060375f599eb86419aff88"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/repaints_on_scroll_region.json",
+   "bytes": 9616749,
+   "sha256": "f5c35b8d2f126725576413e2ef280c4de37ce24f145d750672afcc0376b99539"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/simple_trace.json",
+   "bytes": 4735,
+   "sha256": "8a4abe5f6535485ee7e74aaf1a4b19ca47eda9f4706030818e9d57d153d3beb4"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/tall_trace.json",
+   "bytes": 3685,
+   "sha256": "e5fca43e055d2375315d2c77067c4965d624c01e54ac804820328075cf6f2e9e"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/tcmalloc_multi_renderer.json",
+   "bytes": 10555630,
+   "sha256": "9012ed49c909706b63ebac2308179dbf11c941be270db58499c8267676b497f0"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/tcmalloc_trace.json",
+   "bytes": 1357716,
+   "sha256": "3b4225ea736b27ab0f74f447e39a21ab7278c2b388f8baae4039f84a345af6d4"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/theverge_trace.json",
+   "bytes": 54370856,
+   "sha256": "2a6d7ea2220fb997a333492f3439e0acc108d91f4ba05458bb33cfd4889dbe29"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/thread_time_visualisation.json.gz",
+   "bytes": 767854,
+   "sha256": "94310f8138d46748ece5c1c00a43c785773b6f2b3a2d95ef2abf3c3a5eb13603"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/trace-with-bad-world-bounds.json",
+   "bytes": 92539,
+   "sha256": "dfaa75eef3575d759b737ade06f6f551992f4520aae23841ec69bbd02e40812e"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/traceviewify.json",
+   "bytes": 342588,
+   "sha256": "cf54f36ef9fb432b063c37f7ee1b04467ea2ca1c1514013ad3667975e7caedf5"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/trivial_trace.json",
+   "bytes": 374,
+   "sha256": "80731f995ad85d161ddfc8be614536eb8ce81f51ee79bbf87dcc2e1886911a6b"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/v8_runtime_call_stats.json",
+   "bytes": 351933,
+   "sha256": "257529ca12451b128c439bb1250ae99801c8e37b5f77d0eac0f96fbf08ce0d28"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/webview.json.gz",
+   "bytes": 173659,
+   "sha256": "9d2047662c83a6a447705819a1be5910c09a3b8c9c2e88270753e47ed2d7be82"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/windows_etw_cswitch.json",
+   "bytes": 4822773,
+   "sha256": "29bef4da28af5b70e0c1cd08627b56adffbd1083a80ead5f3f1b4de9e1e62d13"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/wtf.json",
+   "bytes": 7821178,
+   "sha256": "c89b2521aa71d8d42a0a5b844c98551b712ef4b0630ff7e06c57fd402558bc9d"
+  },
+  {
+   "repo": "catapult-project/catapult",
+   "commit": "6fd8bbe723677254ff1130a1a416988b8b3e285e",
+   "path": "tracing/test_data/x_event_trace.json",
+   "bytes": 610838,
+   "sha256": "3d20a6bff031a225e29ede54fc91ef97f5dadcf21de01ea6e714acb42085750c"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/amp/trace.json.gz",
+   "bytes": 1075131,
+   "sha256": "36933af5a26a8677998cfc068865213157f1d5bb8631dd5189046d610d918e43"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/animation/trace.json.gz",
+   "bytes": 582035,
+   "sha256": "853c99ca30dd11ab8c86b3440f1efd37f6ba387e0c3e671b2baf7121c3b193f0"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/blocking-time/trace.json.gz",
+   "bytes": 98392,
+   "sha256": "ee4c85f6db424fcf60d490b621a9e79e924f3887bb6cae5b3d54da510ba1e8e1"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/cnn/trace.json.gz",
+   "bytes": 21518320,
+   "sha256": "57084cb298b5227c21a1b40e0743f13fbe91e1120cae8e8a6f02e4cce8a4e05d"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/iframe/trace.json",
+   "bytes": 1284358,
+   "sha256": "19d944072f00acaf83446bfa76f9e3b44d5a153731617abfef256d4543ae61a3"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/intercom-widget/trace.json.gz",
+   "bytes": 482152,
+   "sha256": "bdaa61fc7315b2adf0a15d8581a21227f55dc2c18411c519f1d37089990752ee"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/lr/trace.json.gz",
+   "bytes": 989388,
+   "sha256": "f589fd9809a9ee94797ec48d42122e0acfabc907d4b7ad8dc9660d6d13a144b5"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/paul/trace.json",
+   "bytes": 5835782,
+   "sha256": "eb2212824979171d64671a4e32bda3d9b1c62de956a0c629a41fde526e714e4e"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/perflog/trace.json",
+   "bytes": 2051,
+   "sha256": "fef66b88fb5120f72f78b57b5269a2d0e6a9ca99eaa5f4460a6cbe6c9b8842ee"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/progressive-app/trace.json",
+   "bytes": 46682445,
+   "sha256": "1e03731955c34c019b1cb45ef55489685fd646a3ae71474c2e5717b12f5ea140"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/redirect/trace.json",
+   "bytes": 9372230,
+   "sha256": "e807b18f8a42b57f9eb0bdd78fe73d94171b582a41a6f4688b41bbf5e39960d4"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/render-blocking/trace.json",
+   "bytes": 778504,
+   "sha256": "4f7ae3d48ce273572b7aca1fbfc83d76158583bde1514df276b48c88fa00081b"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/speedindex-1ms/trace.json.gz",
+   "bytes": 3138012,
+   "sha256": "2d5e335302f9140764d51b2fa80938283351ce2d4beb9171cbeac465341a219b"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/user-timing/trace.json",
+   "bytes": 507982,
+   "sha256": "20769dad3981be7019d28a857546f86a9b3ffed076c0f6e9af1d2f914003ee4c"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/artifacts/video-embed/trace.json.gz",
+   "bytes": 991282,
+   "sha256": "d68082e6216390a668230fb73a6ec4bd66467732460a5bcf226cb39c4c726fe0"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/airhorner_no_fcp.json",
+   "bytes": 1889,
+   "sha256": "34ee73420a6ab7a2f4ccdb8a34cd67f9e0c0e66b7c458b9add3d0f1efa6d43da"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/amp-m86.devtoolslog.json",
+   "bytes": 533967,
+   "sha256": "a4572df3fb36d7b9085e2c16378e26d3f906e4aa0b66d1e6c1cc4b654fce04a0"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/amp-m86.trace.json",
+   "bytes": 3765009,
+   "sha256": "2eb48c5850a2be4eb14828ddfbbb5fbaf9a705924d1ea03c7384b35ea191f849"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/backgrounded-tab-missing-paints.json",
+   "bytes": 5029,
+   "sha256": "89e922fd4c2fbc044ae647dacea3e9ef82ba9222ad06525e6c7549156a008276"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/bad-nav-start-ts.json",
+   "bytes": 742497,
+   "sha256": "0d8018d730abd75fa659a7224e4ae9cb1e9d57de4b211da392145a5d459b80bf"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/cpu-profiler-m86.trace.json",
+   "bytes": 571399,
+   "sha256": "2d6e46b02e3246e9a321c39921d92c1b92c06e6d1255026d27ca18d39f37d147"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/cutoff-load-m83.devtoolslog.json",
+   "bytes": 34082,
+   "sha256": "fefc6e4192c4852a9b99be7e72e6fa97978cfc3b25073f4521a3e2e01d26e1f9"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/cutoff-load-m83.trace.json",
+   "bytes": 531826,
+   "sha256": "fca7fa1bb9377c3a40494fe5362086edec201aa274233b2dbb9be40bf895077f"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/frame-metrics-m89.devtools.log.json",
+   "bytes": 15621,
+   "sha256": "adcb5b9495090d639cf49eaaad5c9d961b8bb2330866d1d0132631555926e10d"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/frame-metrics-m89.json",
+   "bytes": 117510,
+   "sha256": "32bd489bafb17bbb6e1e964b7624eeb536ea8c20abed156d086d76bd9c7f2e3f"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/frame-metrics-m90.devtools.log.json",
+   "bytes": 16421,
+   "sha256": "75322bbb4a33ec21f4f3ada7722a8b602d38f36cb32c90599c169ea9a281e48e"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/frame-metrics-m90.json",
+   "bytes": 70762,
+   "sha256": "7a11a2b4abbef0f89de67941d19a7c12bf44681f9a45e483dcdee368c8ed2527"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/jumpy-cls-m90.devtoolslog.json",
+   "bytes": 9614,
+   "sha256": "f89adcee21290ab41601cdbf57210fc0eb0905cd115eea5b72ec547f3fe87633"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/jumpy-cls-m90.json",
+   "bytes": 174601,
+   "sha256": "f61dc920eeb0be21f2b591f7a35ff2c903c457a2693c24b517be7bd477329cfc"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/lcp-m78.devtools.log.json",
+   "bytes": 273424,
+   "sha256": "fff68ed29af19fd40ca88fd115405bbfd5380269eae8cd78661706975ab32b6c"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/lcp-m78.json",
+   "bytes": 250511,
+   "sha256": "db53b6ac71e2b84108da43357db6168fa3ef9dbcfb53e04c7971bbdac6d4290b"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/load.json",
+   "bytes": 1880920,
+   "sha256": "5519211f2638344f290011998e2519170d2940d2f79d28979bbd438b211266ec"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/no-tracingstarted-m74.json",
+   "bytes": 399528,
+   "sha256": "433c7fa6c5e644a0b6b600e349c9b78b760b44399893d988795c9a73795632a3"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/no_fmp_event.json",
+   "bytes": 1911,
+   "sha256": "94b1de4eb886e6022f28244dc23d8647c9c8a7d60420f05dfd47ee70786829d2"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/no_navstart_event.json",
+   "bytes": 1670,
+   "sha256": "c4a3a1e2bf7bc47d91c4815c1467704c2bf0c8383a7e361d6b437b023c57563d"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/pid-change.json",
+   "bytes": 2070516,
+   "sha256": "feea5fa23f875675534dd8988680500300559901117ee977e979c7683fac4b01"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/progressive-app-m60.devtools.log.json",
+   "bytes": 405782,
+   "sha256": "740d026b696c09b6f6c12005800e01753b67b81e079bce112fb85b215bc8339b"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/progressive-app-m60.json",
+   "bytes": 5848335,
+   "sha256": "06f006d78ad597f93152ea832a9c823f2c883e57790ef9d11178f6c4fc4b7f27"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/progressive-app.json",
+   "bytes": 2981464,
+   "sha256": "47cc5ed9fdf84b335c45c7877821657db93a0831218e1af3a3f7f218e469ada7"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/threeframes-blank_content_more.json",
+   "bytes": 56791,
+   "sha256": "cc4b4201a606fb9a347180174e8708f79dd983514450a166e90244c57ae5a711"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/timespan-responsiveness-m103.trace.json",
+   "bytes": 248030,
+   "sha256": "80767ecb125f79cc1829f0fb3953717efefcfd20f2d16bfaab4b8a344edbd72a"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/timespan-trace-m91.json",
+   "bytes": 13192,
+   "sha256": "0aa909e576ad76eea2d2ca2630bb0af20e001371c6645427047bc784546ae308"
+  },
+  {
+   "repo": "GoogleChrome/lighthouse",
+   "commit": "bae573ffaf7a096377d67e3d21f8cdaaf165a51d",
+   "path": "core/test/fixtures/traces/tracingstarted-after-navstart.json",
+   "bytes": 1082133,
+   "sha256": "59e81587961a694be7d8c401839a8e1b6cbfb44f25d816f8a6a5a713bdca273b"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/about-blank-first.json.gz",
+   "bytes": 762470,
+   "sha256": "7d4a6d1808624e70a62eabaa01506d8af5df49ac41faf6e0738eb6194dd1a180"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/cached-request-unpkg.json.gz",
+   "bytes": 327838,
+   "sha256": "a0dd071611675c94d15ed21ee50f914c67943949db5c0406504ef6255d16e41a"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/cls-multiple-frames.json.gz",
+   "bytes": 811212,
+   "sha256": "176765fe1ec62c892db9652993b51ff1eafab030845f9835afac1e10b3a2f415"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/display-item-list-instant-snapshot.json.gz",
+   "bytes": 449,
+   "sha256": "ee55de9d9652ecd5a783b5921436fd4456f8f222015a55d0dc099a995db38608"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/enhanced-paul.json.gz",
+   "bytes": 1100480,
+   "sha256": "b973c3c06b7a4a53e420bc8c00edeb9097912c56896abad34f22e88f0abedd85"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/forced-reflow.json.gz",
+   "bytes": 10414670,
+   "sha256": "e8f4d7e184f0e920f17501b7f2cc7f5b43db4c534c6af030764ed131da3927f4"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/image-delivery.json.gz",
+   "bytes": 3715234,
+   "sha256": "bba8a0e793161c41fa073c57f39e4a47be6a97cb04a52ae3d37d6a7e5d41feba"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/lantern/paul/trace.json.gz",
+   "bytes": 532267,
+   "sha256": "d2c54dcdcf1bceb4c0c8007c874f3f6a873e71f87236a1a34af434b3b1becddd"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/layout-shifts-root-causes.json.gz",
+   "bytes": 390549,
+   "sha256": "72e21b0beb1d6b09a54e2ea262cdb633aff07bd7235d9ba8a5e6c3d2f140cff4"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/lcp-late-paint-event.json.gz",
+   "bytes": 1236993,
+   "sha256": "9214dcf7b9a1352ec8929295e642ac4b70f81675c6cc1a78d2b9e968674d8cd3"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/long-task-from-worker-thread.json.gz",
+   "bytes": 77508,
+   "sha256": "2926389bf9611b3974c181024aa33a13febb94ad1b877f042df75de6eb4bb8d1"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/multi-frame-dom-stats.json.gz",
+   "bytes": 763709,
+   "sha256": "60ed8f17bdff584e5fbc1ffa16dcc34970a1ccb3b169a002ccdc811e71ed018d"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/multiple-top-level-renderers.json.gz",
+   "bytes": 877818,
+   "sha256": "a1c57c46355777190d7b6d2ccf2465dd3d0c5e459f42ee58a350dc966ddda563"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/one-second-interaction.json.gz",
+   "bytes": 124967,
+   "sha256": "b5508a97e364c0438793cca9133340407aacb3746470fe207ebf8ac350a0fc28"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/react-console-timestamp.json.gz",
+   "bytes": 1877150,
+   "sha256": "f88ad8640e121fe8658d074a40c14dc0979e930e5b7152388a11383be7820e1a"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/reload-and-trace-page.json.gz",
+   "bytes": 77944,
+   "sha256": "a72601691ad79622c6f766cd049f555be5b6b6384c1e158d0a431a3c5f3fd7ff"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/scheduler-post-task.json.gz",
+   "bytes": 79426,
+   "sha256": "ce559ab1c9750d4540e898346a18fdd151b41af0a955cc1c9a225ee1286d0a83"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/slow-interaction-keydown.json.gz",
+   "bytes": 292518,
+   "sha256": "8a968cc9ebd26f6ca1aa7334ba528bdf457c65b1267bfdb12ba8e0ea8f5456d6"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/timings-track.json.gz",
+   "bytes": 531048,
+   "sha256": "b7546aeb8586c91ce7d9a3cfbf4941ec28ddc964e717361cd17874ef3b74a6e6"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/user-timings.json.gz",
+   "bytes": 148686,
+   "sha256": "8e5cc3fce24c3486ad05a5cc0297c729195da11e44c5db07e3f5bb5abe0ac872"
+  },
+  {
+   "repo": "ChromeDevTools/devtools-frontend",
+   "commit": "c289ff278c7137da4184579f6111cf3867c10b0a",
+   "path": "front_end/panels/timeline/fixtures/traces/web-dev-with-advanced-instrumentation.json.gz",
+   "bytes": 16910896,
+   "sha256": "4c6e3f9980d3b0cf73ce7ca1240a20a4579912949c05ba54a34d2b7f51408ae6"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-name: CI — Portfolio Integrity & Web Bundle
+name: CI
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify:
-    name: Verify Suite Metrics, TypeScript & Vite Bundle
+    name: Tests, type check and build
     runs-on: ubuntu-latest
 
     steps:

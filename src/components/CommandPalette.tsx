@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
-  ArrowUpRight,
   BookOpen,
   Calculator,
   FileText,
   GitBranch,
   Globe2,
+  Home,
   Layers,
   Play,
   Search,
@@ -64,13 +64,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     const rfcGroup = t(UI_COPY.commandPalette.groups.rfcs, locale);
     const langGroup = t(UI_COPY.commandPalette.groups.language, locale);
     const repoGroup = t(UI_COPY.commandPalette.groups.repos, locale);
+    const colon = locale === 'en' ? ': ' : '：';
 
     return [
       ...PROFILE_CONFIG.featuredTools.map((tool) => ({
         id: `featured-${tool.id}`,
         group: featuredGroup,
-        title: `${tool.name} — ${t(tool.category, locale)}`,
-        badge: 'TOOL ↗',
+        title: `${tool.name}${colon}${t(tool.category, locale)}`,
+        badge: t(UI_COPY.commandPalette.toolBadge, locale),
         keywords: `${tool.name} ${tool.id} ${tool.techStack.join(' ')} kv roofline pagedattention flamegraph otlp trace chrome`,
         icon: tool.id === 'kv-lab' ? <Calculator size={14} /> : <Activity size={14} />,
         onSelect: () => {
@@ -81,13 +82,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'jump-kv-calc',
         group: actionGroup,
-        title:
-          locale === 'ja'
-            ? 'KVキャッシュ & VRAM計算機へ移動'
-            : locale === 'zh'
-              ? '跳转到主页 KV 缓存与显存计算器'
-              : 'Jump to live KV-cache & VRAM calculator',
-        badge: 'CALC',
+        title: t(UI_COPY.commandPalette.calculator, locale),
+        badge: t(UI_COPY.commandPalette.calculatorBadge, locale),
         keywords: 'kv cache vram h100 llama qwen deepseek mla roofline',
         icon: <Calculator size={14} />,
         onSelect: () => {
@@ -99,7 +95,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'resume-a4',
         group: actionGroup,
         title: t(UI_COPY.actions.printableResume, locale),
-        badge: 'A4 PDF',
+        badge: 'A4',
         keywords: 'resume cv pdf print 简历 職務経歴書 履歴書 a4',
         icon: <FileText size={14} />,
         onSelect: () => {
@@ -111,24 +107,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: 'jump-simulator',
         group: actionGroup,
         title: t(UI_COPY.simulatorSection.runButton, locale),
-        badge: 'DEMO',
+        badge: t(UI_COPY.commandPalette.simulationBadge, locale),
         keywords: 'simulator walkthrough pipeline 追踪 トレース',
         icon: <Play size={14} />,
         onSelect: () => {
           onClose();
+          window.dispatchEvent(new Event('open-simulator'));
           document.getElementById('live-simulator')?.scrollIntoView({ behavior: 'smooth' });
         },
       },
       {
         id: 'toggle-theme',
         group: actionGroup,
-        title:
-          locale === 'ja'
-            ? 'ライト / ダーク テーマ切り替え'
-            : locale === 'zh'
-              ? '切换 纯白 / 暗色 主题'
-              : 'Toggle Light / Dark Theme',
-        badge: 'THEME',
+        title: t(UI_COPY.commandPalette.theme, locale),
+        badge: t(UI_COPY.commandPalette.themeBadge, locale),
         keywords: 'theme dark light mode 主题 暗色 浅色 テーマ',
         icon: <SunMoon size={14} />,
         onSelect: () => {
@@ -136,11 +128,20 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           onClose();
         },
       },
+      {
+        id: 'go-home',
+        group: actionGroup,
+        title: t(UI_COPY.actions.backHome, locale),
+        badge: '3D',
+        keywords: 'home voyage webgl 3d 首页 トップ',
+        icon: <Home size={14} />,
+        onSelect: () => window.location.assign(PROFILE_CONFIG.homeUrl),
+      },
       ...PROFILE_CONFIG.flagshipProjects.map((p) => ({
         id: `studio-${p.id}`,
         group: studioGroup,
-        title: `${p.name} — ${t(p.category, locale)}`,
-        badge: 'DEMO ↗',
+        title: `${p.name}${colon}${t(p.category, locale)}`,
+        badge: t(UI_COPY.commandPalette.demoBadge, locale),
         keywords: `${p.name} ${p.id} studio live demo ${p.techStack.join(' ')}`,
         icon: <Layers size={14} />,
         onSelect: () => {
@@ -152,8 +153,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         id: `rfc-${rfc.id}`,
         group: rfcGroup,
         title: t(rfc.title, locale),
-        badge: rfc.keyMetricBadge,
-        keywords: `${rfc.id} ${rfc.canonicalTitle} ${rfc.subsystem} rfc note ablation`,
+        badge: rfc.subsystem,
+        keywords: `${rfc.id} ${rfc.canonicalTitle} ${rfc.subsystem} rfc design note 设计笔记 設計ノート`,
         icon: <BookOpen size={14} />,
         onSelect: () => {
           onClose();
@@ -163,8 +164,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'lang-en',
         group: langGroup,
-        title: 'Switch to English (EN)',
-        badge: locale === 'en' ? 'ACTIVE' : 'EN',
+        title: 'English',
+        badge: locale === 'en' ? t(UI_COPY.commandPalette.current, locale) : 'EN',
         keywords: 'english en language locale',
         icon: <Globe2 size={14} />,
         onSelect: () => {
@@ -175,8 +176,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'lang-zh',
         group: langGroup,
-        title: '切换为简体中文 (中文)',
-        badge: locale === 'zh' ? 'ACTIVE' : '中文',
+        title: '中文',
+        badge: locale === 'zh' ? t(UI_COPY.commandPalette.current, locale) : 'ZH',
         keywords: 'chinese zh 中文 汉语 language',
         icon: <Globe2 size={14} />,
         onSelect: () => {
@@ -187,8 +188,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'lang-ja',
         group: langGroup,
-        title: '日本語に切り替え (日本語)',
-        badge: locale === 'ja' ? 'ACTIVE' : '日本語',
+        title: '日本語',
+        badge: locale === 'ja' ? t(UI_COPY.commandPalette.current, locale) : 'JA',
         keywords: 'japanese ja 日本語 language',
         icon: <Globe2 size={14} />,
         onSelect: () => {
@@ -199,8 +200,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       {
         id: 'repo-profile',
         group: repoGroup,
-        title: `GitHub Profile · @${PROFILE_CONFIG.githubHandle}`,
-        badge: 'GITHUB ↗',
+        title: `${t(UI_COPY.commandPalette.githubProfile, locale)} @${PROFILE_CONFIG.githubHandle}`,
+        badge: 'GitHub',
         keywords: `github profile ${PROFILE_CONFIG.githubHandle} ${PROFILE_CONFIG.alternateHandle}`,
         icon: <GitBranch size={14} />,
         onSelect: () => {
@@ -208,22 +209,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           onClose();
         },
       },
-      {
-        id: 'repo-tokyogas',
+      ...PROFILE_CONFIG.additionalPrototypes.map((proto) => ({
+        id: `repo-${proto.id}`,
         group: repoGroup,
-        title: 'tokyogas_workshop_F — Tokyo Gas Winter Workshop Team F',
-        badge: 'GITHUB ↗',
+        title: proto.name,
+        badge: 'GitHub',
         keywords: 'tokyo gas workshop team f prototype 東京ガス 东京燃气',
-        icon: <ArrowUpRight size={14} />,
+        icon: <GitBranch size={14} />,
         onSelect: () => {
-          window.open(
-            PROFILE_CONFIG.additionalPrototypes[0].repoUrl,
-            '_blank',
-            'noopener,noreferrer',
-          );
+          window.open(proto.repoUrl, '_blank', 'noopener,noreferrer');
           onClose();
         },
-      },
+      })),
     ];
   }, [locale, onChangeLocale, onClose, onOpenResume, onOpenRfc, onToggleTheme]);
 
@@ -260,7 +257,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       }}
       role="dialog"
       aria-modal="true"
-      aria-label="Command Palette"
+      aria-label={t(UI_COPY.commandPalette.title, locale)}
     >
       <div
         className="cmdk-panel"
@@ -286,10 +283,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="text"
             className="cmdk-input"
             placeholder={t(UI_COPY.commandPalette.placeholder, locale)}
+            aria-label={t(UI_COPY.commandPalette.placeholder, locale)}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <span className="kbd-badge mono">ESC</span>
+          <span className="kbd-badge mono">Esc</span>
         </div>
 
         <div className="cmdk-list">
@@ -338,7 +336,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             background: 'var(--bg-subtle)',
           }}
         >
-          <span>↑↓ Navigate · ↵ Select · Esc Close</span>
+          <span>{t(UI_COPY.commandPalette.keys, locale)}</span>
           <span>@{PROFILE_CONFIG.githubHandle}</span>
         </div>
       </div>

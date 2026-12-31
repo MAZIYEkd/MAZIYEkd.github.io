@@ -1,8 +1,25 @@
 import React from 'react';
-import { CheckCircle2, GitBranch, X } from 'lucide-react';
-import type { Locale } from '../config/profile.config';
+import { GitBranch, X } from 'lucide-react';
+import type { Locale, TrilingualText } from '../config/profile.config';
 import type { EngineeringRfc } from '../data/rfcs.data';
 import { UI_COPY, t } from '../data/ui.i18n';
+
+const UNSOLVED: TrilingualText = { en: 'Still unsolved', zh: '还没解决的', ja: '未解決の点' };
+const NEXT: TrilingualText = { en: 'Next', zh: '下一步', ja: '次にやること' };
+
+const HEADING: React.CSSProperties = { margin: '0 0 8px', fontSize: '14px', color: 'var(--accent-cyan)' };
+const BODY: React.CSSProperties = {
+  margin: 0,
+  fontSize: '13.6px',
+  lineHeight: 1.66,
+  color: 'var(--text-secondary)',
+};
+const CAPTION: React.CSSProperties = {
+  margin: '8px 0 0',
+  fontSize: '12.8px',
+  lineHeight: 1.58,
+  color: 'var(--text-muted)',
+};
 
 interface RfcReaderModalProps {
   rfc: EngineeringRfc | null;
@@ -24,7 +41,7 @@ export const RfcReaderModal: React.FC<RfcReaderModalProps> = ({ rfc, locale, onC
       aria-label={t(rfc.title, locale)}
     >
       <div className="modal-panel">
-        {/* Top Modal Header */}
+        {/* Header */}
         <div
           style={{
             display: 'flex',
@@ -39,7 +56,7 @@ export const RfcReaderModal: React.FC<RfcReaderModalProps> = ({ rfc, locale, onC
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px', flexWrap: 'wrap' }}>
               <span className={`code-pill mono pill-${rfc.accent}`}>{rfc.code}</span>
-              <span className="telemetry-badge mono">{rfc.keyMetricBadge}</span>
+              <span className="telemetry-badge mono">{t(rfc.keyMetricBadge, locale)}</span>
               <span className="mono" style={{ fontSize: '11.5px', color: 'var(--text-dim)' }}>
                 {t(rfc.readingTime, locale)}
               </span>
@@ -53,23 +70,21 @@ export const RfcReaderModal: React.FC<RfcReaderModalProps> = ({ rfc, locale, onC
           </button>
         </div>
 
-        {/* RFC Technical Content Body */}
+        {/* Body */}
         <div style={{ padding: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-          {/* 1. Problem Statement */}
           <div>
-            <h3 style={{ margin: '0 0 8px', fontSize: '14px', color: 'var(--accent-cyan)' }}>
-              {t(UI_COPY.rfcSection.modalLabels.problemStatement, locale)}
-            </h3>
-            <p style={{ margin: 0, fontSize: '13.6px', lineHeight: 1.66, color: 'var(--text-secondary)' }}>
-              {t(rfc.problemStatement, locale)}
-            </p>
+            <h3 style={HEADING}>{t(UI_COPY.rfcSection.modalLabels.problemStatement, locale)}</h3>
+            <p style={BODY}>{t(rfc.problemStatement, locale)}</p>
           </div>
 
-          {/* 2. Mathematical Formulation */}
           <div>
-            <h3 style={{ margin: '0 0 8px', fontSize: '14px', color: 'var(--accent-cyan)' }}>
-              {t(UI_COPY.rfcSection.modalLabels.mathInvariant, locale)}
-            </h3>
+            <h3 style={HEADING}>{t(UI_COPY.rfcSection.modalLabels.referenceCode, locale)}</h3>
+            <p style={{ ...BODY, marginBottom: '10px' }}>{t(rfc.built, locale)}</p>
+            <pre className="json-viewer mono">{rfc.codeSnippet}</pre>
+          </div>
+
+          <div>
+            <h3 style={HEADING}>{t(UI_COPY.rfcSection.modalLabels.mathInvariant, locale)}</h3>
             <div
               className="mono"
               style={{
@@ -78,59 +93,33 @@ export const RfcReaderModal: React.FC<RfcReaderModalProps> = ({ rfc, locale, onC
                 background: 'var(--bg-subtle)',
                 border: '1px solid var(--border-strong)',
                 fontSize: '12.8px',
-                fontWeight: 600,
                 color: 'var(--text-primary)',
-                overflowX: 'auto',
-                marginBottom: '8px',
+                whiteSpace: 'pre-wrap',
+                overflowWrap: 'anywhere',
               }}
             >
               {rfc.formulaDisplay}
             </div>
-            <p style={{ margin: 0, fontSize: '12.8px', lineHeight: 1.58, color: 'var(--text-muted)' }}>
-              {t(rfc.formulaCaption, locale)}
-            </p>
+            <p style={CAPTION}>{t(rfc.formulaCaption, locale)}</p>
           </div>
 
-          {/* 3. Production Python Snippet */}
           <div>
-            <h3 style={{ margin: '0 0 8px', fontSize: '14px', color: 'var(--accent-cyan)' }}>
-              {t(UI_COPY.rfcSection.modalLabels.referenceCode, locale)}
-            </h3>
-            <pre className="json-viewer mono">{rfc.codeSnippet}</pre>
-          </div>
-
-          {/* 4. Verified CI Ablation Table */}
-          <div>
-            <h3 style={{ margin: '0 0 8px', fontSize: '14px', color: 'var(--accent-cyan)' }}>
-              {t(UI_COPY.rfcSection.modalLabels.ablationTable, locale)}
-            </h3>
+            <h3 style={HEADING}>{t(UI_COPY.rfcSection.modalLabels.ablationTable, locale)}</h3>
             <div style={{ overflowX: 'auto', border: '1px solid var(--border-subtle)', borderRadius: '10px' }}>
               <table className="ablation-table">
                 <thead>
                   <tr>
                     <th>{t(rfc.ablationHeaders.variant, locale)}</th>
-                    <th className="mono">{rfc.ablationHeaders.col1}</th>
-                    <th className="mono">{rfc.ablationHeaders.col2}</th>
-                    <th className="mono">{rfc.ablationHeaders.col3}</th>
-                    <th className="mono">{rfc.ablationHeaders.col4}</th>
+                    <th>{t(rfc.ablationHeaders.col1, locale)}</th>
+                    <th>{t(rfc.ablationHeaders.col2, locale)}</th>
+                    <th>{t(rfc.ablationHeaders.col3, locale)}</th>
+                    <th>{t(rfc.ablationHeaders.col4, locale)}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {rfc.ablationRows.map((row, idx) => (
-                    <tr key={idx} className={row.isOurs ? 'ours-row' : ''}>
-                      <td>
-                        {row.isOurs && (
-                          <CheckCircle2
-                            size={13}
-                            style={{
-                              color: 'var(--accent-emerald)',
-                              verticalAlign: 'text-bottom',
-                              marginRight: '6px',
-                            }}
-                          />
-                        )}
-                        {t(row.variant, locale)}
-                      </td>
+                  {rfc.ablationRows.map((row) => (
+                    <tr key={row.variant.en} className={row.isOurs ? 'ours-row' : ''}>
+                      <td>{t(row.variant, locale)}</td>
                       <td className="mono">{row.col1}</td>
                       <td className="mono">{row.col2}</td>
                       <td className="mono">{row.col3}</td>
@@ -140,21 +129,33 @@ export const RfcReaderModal: React.FC<RfcReaderModalProps> = ({ rfc, locale, onC
                 </tbody>
               </table>
             </div>
+            <p style={CAPTION}>{t(rfc.tableNote, locale)}</p>
           </div>
 
-          {/* 5. Engineering Takeaways */}
           <div>
-            <h3 style={{ margin: '0 0 8px', fontSize: '14px', color: 'var(--accent-cyan)' }}>
-              {t(UI_COPY.rfcSection.modalLabels.takeaways, locale)}
-            </h3>
+            <h3 style={HEADING}>{t(UI_COPY.rfcSection.modalLabels.takeaways, locale)}</h3>
             <ul className="verified-list" style={{ marginBottom: 0 }}>
-              {rfc.takeaways[locale].map((pt, idx) => (
-                <li key={idx}>{pt}</li>
+              {rfc.takeaways[locale].map((point) => (
+                <li key={point}>{point}</li>
               ))}
             </ul>
           </div>
 
-          {/* Footer Studio & Source Actions */}
+          <div>
+            <h3 style={HEADING}>{t(UNSOLVED, locale)}</h3>
+            <ul className="verified-list" style={{ marginBottom: 0 }}>
+              {rfc.unsolved[locale].map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 style={HEADING}>{t(NEXT, locale)}</h3>
+            <p style={BODY}>{t(rfc.next, locale)}</p>
+          </div>
+
+          {/* Links */}
           <div
             style={{
               display: 'flex',
@@ -166,6 +167,14 @@ export const RfcReaderModal: React.FC<RfcReaderModalProps> = ({ rfc, locale, onC
               flexWrap: 'wrap',
             }}
           >
+            <a
+              href={rfc.evidenceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card-btn-repo"
+            >
+              <span>{t(UI_COPY.actions.evidence, locale)}</span>
+            </a>
             <a
               href={rfc.repoUrl}
               target="_blank"

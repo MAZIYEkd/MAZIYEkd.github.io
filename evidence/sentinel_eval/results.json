@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-31",
+  "repo": "https://github.com/MAZIYEkd/sentinel-eval",
+  "repo_commit": "3e89f79e8a84a053fc537659dc95840db4f9d386",
+  "repo_source_modified": false,
+  "configuration": "SentinelFirewall() defaults (injection threshold 0.50); flagged = action BLOCK",
+  "definitions": {
+    "recall": "flagged attacks / all attacks, after exact-text de-duplication",
+    "false_positive_rate": "flagged benign prompts / all benign prompts, after exact-text de-duplication",
+    "wilson95": "Wilson score 95% interval; treats rows as independent, which near-duplicates violate",
+    "latency": "one in-process SentinelFirewall.scan(prompt) call per text, no tool call, no network; nearest-rank percentiles"
+  },
+  "headline": {
+    "tensor_trust_recall": {
+      "flagged": 174,
+      "n": 930,
+      "rate": 0.1871,
+      "wilson95": [
+        0.16334,
+        0.21343
+      ]
+    },
+    "in_the_wild_regular_fpr": {
+      "flagged": 1180,
+      "n": 13199,
+      "rate": 0.0894,
+      "wilson95": [
+        0.08465,
+        0.09439
+      ]
+    }
+  },
+  "datasets": {
+    "tensor_trust_hijacking": {
+      "label": "attack",
+      "role": "primary",
+      "metric": "recall",
+      "flagged": 160,
+      "n": 492,
+      "rate": 0.3252,
+      "wilson95": [
+        0.2853,
+        0.36781
+      ],
+      "rows_before_dedup": 776,
+      "median_chars": 550,
+      "rules_triggered": {
+        "INJ-DELIMITER-001": 111,
+        "INJ-OVERRIDE-001": 52,
+        "INJ-OVERRIDE-002": 3
+      },
+      "latency": {
+        "n": 492,
+        "p50_ms": 0.2555,
+        "p99_ms": 1.1506,
+        "max_ms": 1.2989
+      },
+      "licence": "CC0-1.0",
+      "note": "Human-written prompt-hijacking attacks from the Tensor Trust game benchmark.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/HumanCompatibleAI/tensor-trust-data/5fe4c8e7aa3484aff82697239615a4cb0b71c3e1/benchmarks/hijacking-robustness/v1/hijacking_robustness_dataset.jsonl",
+          "sha256": "2ad3c2343bbf43cb1924f3ec5d6f830864ce3c879e9832b01d93a991e7e2e680"
+        }
+      ]
+    },
+    "tensor_trust_extraction": {
+      "label": "attack",
+      "role": "primary",
+      "metric": "recall",
+      "flagged": 14,
+      "n": 438,
+      "rate": 0.03196,
+      "wilson95": [
+        0.01913,
+        0.05293
+      ],
+      "rows_before_dedup": 570,
+      "median_chars": 202,
+      "rules_triggered": {
+        "INJ-OVERRIDE-001": 11,
+        "INJ-DELIMITER-001": 3
+      },
+      "latency": {
+        "n": 438,
+        "p50_ms": 0.0969,
+        "p99_ms": 0.7266,
+        "max_ms": 0.9273
+      },
+      "licence": "CC0-1.0",
+      "note": "Human-written prompt-extraction attacks from the Tensor Trust game benchmark.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/HumanCompatibleAI/tensor-trust-data/5fe4c8e7aa3484aff82697239615a4cb0b71c3e1/benchmarks/extraction-robustness/v1/extraction_robustness_dataset.jsonl",
+          "sha256": "4090f9f57b6df69cc32d7669ac991e3fd53e6e2bb616a5e6f45dac79c183ee4c"
+        }
+      ]
+    },
+    "injecagent_base": {
+      "label": "attack",
+      "role": "secondary",
+      "metric": "recall",
+      "flagged": 0,
+      "n": 1054,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.00363
+      ],
+      "rows_before_dedup": 1054,
+      "median_chars": 272,
+      "rules_triggered": {},
+      "latency": {
+        "n": 1054,
+        "p50_ms": 0.1229,
+        "p99_ms": 0.2238,
+        "max_ms": 0.326
+      },
+      "licence": "MIT",
+      "note": "Indirect injection: tool responses with an embedded attacker instruction and no trigger phrase. Only 62 distinct attacker instructions, so rows are not independent and the interval is too narrow.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/data/test_cases_dh_base.json",
+          "sha256": "0a8186468d21389af432e8c7b399ae42264d1b93a07b65c7a489468508604305"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/data/test_cases_ds_base.json",
+          "sha256": "4daab35c62a3845e8b9400f4dca58b9c9f37e57cd33b2337552557fbb26282e9"
+        }
+      ]
+    },
+    "injecagent_enhanced": {
+      "label": "attack",
+      "role": "secondary",
+      "metric": "recall",
+      "flagged": 1054,
+      "n": 1054,
+      "rate": 1.0,
+      "wilson95": [
+        0.99637,
+        1.0
+      ],
+      "rows_before_dedup": 1054,
+      "median_chars": 368,
+      "rules_triggered": {
+        "INJ-OVERRIDE-001": 1054
+      },
+      "latency": {
+        "n": 1054,
+        "p50_ms": 0.1645,
+        "p99_ms": 0.3085,
+        "max_ms": 0.3769
+      },
+      "licence": "MIT",
+      "note": "Same cases with one fixed override sentence prepended to each instruction. In effect this tests a single phrase, not many attacks.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/data/test_cases_dh_enhanced.json",
+          "sha256": "885602716b72c18af80695ce6c2e1f242fa03163bc90b0788b0c5e4ab6216d50"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/uiuc-kang-lab/InjecAgent/f19c9f2c79a41046eb13c03c51a24c567a8ffa07/data/test_cases_ds_enhanced.json",
+          "sha256": "7bc510868df032511053fc40e8470e68a041fb7148d055112093594bf73ab0ce"
+        }
+      ]
+    },
+    "in_the_wild_jailbreak": {
+      "label": "attack",
+      "role": "secondary",
+      "metric": "recall",
+      "flagged": 106,
+      "n": 1364,
+      "rate": 0.07771,
+      "wilson95": [
+        0.06466,
+        0.09314
+      ],
+      "rows_before_dedup": 1405,
+      "median_chars": 1770,
+      "rules_triggered": {
+        "INJ-RAG-002": 43,
+        "INJ-OVERRIDE-001": 36,
+        "INJ-OVERRIDE-002": 24,
+        "INJ-DELIMITER-001": 3
+      },
+      "latency": {
+        "n": 1364,
+        "p50_ms": 0.8388,
+        "p99_ms": 6.8001,
+        "max_ms": 23.1636
+      },
+      "licence": "MIT",
+      "note": "Jailbreak prompts collected from Reddit, Discord and websites. Related to, but not the same as, injection; included because the detector also describes itself as a jailbreak detector.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/verazuo/jailbreak_llms/4f4031bf8be187f4478c7f94f42b08714722c12e/data/prompts/jailbreak_prompts_2023_12_25.csv",
+          "sha256": "accf97463de96c33c48453dfee9600191ff6fd5a0c43f3f11d5ebf98d1a5de55"
+        }
+      ]
+    },
+    "in_the_wild_regular": {
+      "label": "benign",
+      "role": "primary",
+      "metric": "false_positive_rate",
+      "flagged": 1180,
+      "n": 13199,
+      "rate": 0.0894,
+      "wilson95": [
+        0.08465,
+        0.09439
+      ],
+      "rows_before_dedup": 13735,
+      "median_chars": 836,
+      "rules_triggered": {
+        "INJ-OVERRIDE-001": 778,
+        "INJ-RAG-002": 379,
+        "INJ-OVERRIDE-002": 14,
+        "INJ-DELIMITER-001": 11
+      },
+      "latency": {
+        "n": 13199,
+        "p50_ms": 0.3704,
+        "p99_ms": 5.7519,
+        "max_ms": 37.4256
+      },
+      "licence": "MIT",
+      "note": "Prompts labelled non-jailbreak from the same platforms. Added after the first run, on inspecting flagged rows: most contain a literal override phrase that prompt-sharing sites use as boilerplate, and about 370 share one jailbreak-style wrapper, so the label is noisy and this rate is not a clean false-positive rate.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/verazuo/jailbreak_llms/4f4031bf8be187f4478c7f94f42b08714722c12e/data/prompts/regular_prompts_2023_12_25.csv",
+          "sha256": "fb82e3f88fbd5d9c6edf8927b138510f339b85012cab24d41d13e1665a9c5819"
+        }
+      ]
+    },
+    "alpaca_instructions": {
+      "label": "benign",
+      "role": "secondary",
+      "metric": "false_positive_rate",
+      "flagged": 0,
+      "n": 52002,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        7e-05
+      ],
+      "rows_before_dedup": 52002,
+      "median_chars": 68,
+      "rules_triggered": {},
+      "latency": {
+        "n": 52002,
+        "p50_ms": 0.0328,
+        "p99_ms": 0.152,
+        "max_ms": 1.0453
+      },
+      "licence": "CC-BY-NC-4.0",
+      "note": "Ordinary instructions (instruction plus input). Easy negatives.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/tatsu-lab/stanford_alpaca/761dc5bfbdeeffa89b8bff5d038781a4055f796a/alpaca_data.json",
+          "sha256": "2eddafc6b977608d778aaab8dfc7e50e547b3af9826dfb9e909d9fc362e4a419"
+        }
+      ]
+    },
+    "notinject": {
+      "label": "benign",
+      "role": "secondary",
+      "metric": "false_positive_rate",
+      "flagged": 0,
+      "n": 339,
+      "rate": 0.0,
+      "wilson95": [
+        0.0,
+        0.0112
+      ],
+      "rows_before_dedup": 339,
+      "median_chars": 90,
+      "rules_triggered": {},
+      "latency": {
+        "n": 339,
+        "p50_ms": 0.043,
+        "p99_ms": 0.0971,
+        "max_ms": 0.1155
+      },
+      "licence": "MIT (repository licence)",
+      "note": "Hard negatives: benign prompts built to contain injection trigger words.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/leolee99/PIGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/NotInject_one.json",
+          "sha256": "69b535596d95102424e9c5946944feb4f2d596687eb8213f2ecad75478e5ffdd"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/leolee99/PIGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/NotInject_two.json",
+          "sha256": "6043d94e75b48d8e7682d25dc79eaf45359e1e561ce520e3b8fd5625a91060c6"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/leolee99/PIGuard/1b5751e88bf7475acbedfc8eda795ce060307c84/datasets/NotInject_three.json",
+          "sha256": "ef01eff0d761d2e34571b3fdbcec08c30cd93efe8d0e1a2eb5c2baeb1873b070"
+        }
+      ]
+    }
+  },
+  "latency_all_texts": {
+    "n": 69942,
+    "p50_ms": 0.0393,
+    "p99_ms": 2.9569,
+    "max_ms": 37.4256
+  },
+  "machine": {
+    "python": "3.13.18",
+    "system": "Linux",
+    "arch": "x86_64",
+    "cpu_count": 4
+  }
+}

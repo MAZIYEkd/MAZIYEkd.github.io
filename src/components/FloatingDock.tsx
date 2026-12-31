@@ -43,7 +43,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
   const items: DockAction[] = [
     {
       id: 'home',
-      label: locale === 'ja' ? 'トップ' : locale === 'zh' ? '顶部' : 'Home',
+      label: locale === 'ja' ? 'トップ' : locale === 'zh' ? '顶部' : 'Top',
       icon: <Home size={18} strokeWidth={1.7} />,
       onClick: () => window.scrollTo({ top: 0, behavior: 'smooth' }),
     },
@@ -55,13 +55,13 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
     },
     {
       id: 'kv-calc',
-      label: locale === 'ja' ? 'KV計算機' : locale === 'zh' ? 'KV 计算器' : 'KV Calculator',
+      label: locale === 'ja' ? 'KV の計算' : locale === 'zh' ? 'KV 计算器' : 'KV calculator',
       icon: <Calculator size={18} strokeWidth={1.7} />,
       onClick: () => document.getElementById('kv-calculator')?.scrollIntoView({ behavior: 'smooth' }),
     },
     {
       id: 'notes',
-      label: locale === 'ja' ? '設計ノート' : locale === 'zh' ? '笔记' : 'Notes',
+      label: locale === 'ja' ? '設計ノート' : locale === 'zh' ? '设计笔记' : 'Notes',
       icon: <BookOpen size={18} strokeWidth={1.7} />,
       onClick: () => document.getElementById('engineering-rfcs')?.scrollIntoView({ behavior: 'smooth' }),
     },
@@ -74,7 +74,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
     },
     {
       id: 'cmdk',
-      label: locale === 'ja' ? '検索 (⌘K)' : locale === 'zh' ? '命令 (⌘K)' : 'Search (⌘K)',
+      label: locale === 'ja' ? '検索 (⌘K)' : locale === 'zh' ? '搜索 (⌘K)' : 'Search (⌘K)',
       icon: <Command size={18} strokeWidth={1.7} />,
       onClick: onOpenCommandPalette,
     },
@@ -120,7 +120,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
   };
 
   return (
-    <div className="dock-anchor no-print" role="navigation" aria-label="Floating Navigation Dock">
+    <div className="dock-anchor no-print" role="navigation" aria-label={locale === 'ja' ? 'ページ内の移動' : locale === 'zh' ? '页面导航' : 'Page navigation'}>
       <div
         ref={dockRef}
         className="floating-dock"

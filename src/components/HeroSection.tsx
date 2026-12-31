@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, FileText, Terminal } from 'lucide-react';
 import { PROFILE_CONFIG, type Locale } from '../config/profile.config';
-import { t } from '../data/ui.i18n';
+import { UI_COPY, t } from '../data/ui.i18n';
 
 interface HeroSectionProps {
   locale: Locale;
@@ -9,37 +9,12 @@ interface HeroSectionProps {
   onOpenCommandPalette: () => void;
 }
 
-const FUN_STATUSES: Record<Locale, string[]> = {
-  en: [
-    'Checking KV math by hand',
-    'Diffing OTel traces locally',
-    'Reading GPU datasheets',
-    'Fukuoka, JP · UTC+9',
-  ],
-  zh: [
-    '在手推 KV 缓存显存公式',
-    '本地对比 OTel Trace 火焰图',
-    '翻 GPU 硬件手册中',
-    '日本福冈 · UTC+9',
-  ],
-  ja: [
-    'KVメモリ式を手計算で検証中',
-    'ローカルでOTelトレース比較中',
-    'GPUデータシート読書中',
-    '福岡 · UTC+9',
-  ],
-};
-
 export const HeroSection: React.FC<HeroSectionProps> = ({
   locale,
   onOpenResume,
   onOpenCommandPalette,
 }) => {
-  const [statusIdx, setStatusIdx] = useState(0);
   const [copied, setCopied] = useState(false);
-
-  const statuses = FUN_STATUSES[locale];
-  const currentStatus = statuses[statusIdx % statuses.length];
 
   const handleCopyHandle = async () => {
     try {
@@ -79,27 +54,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span className="meta-sep" aria-hidden="true">
                 ·
               </span>
-              {locale === 'ja'
-                ? 'LLM推論解析 / ローカルプロファイリング / 分散システム'
-                : locale === 'zh'
-                  ? 'LLM 推理分析 / 本地追踪调试 / 分布式系统'
-                  : 'LLM inference physics, local profiling & reliable systems'}
+              {t(PROFILE_CONFIG.focus, locale)}
             </p>
 
-            <p className="hero-tagline">
-              {locale === 'ja'
-                ? 'GPUデータシートの厳密計算ツール、ブラウザ完結のトレース差分アナライザ、制約事項まで明記した小さな実験リポジトリを作っています。'
-                : locale === 'zh'
-                  ? '把大模型推理里容易含糊的显存、延迟和故障问题，做成零假数据、能直接在浏览器里验证的小工具。'
-                  : 'I build small, inspectable tools you can run in your browser — analytical KV-cache math, local-first trace diffing, and honest offline experiments.'}
-            </p>
+            <p className="hero-tagline">{t(PROFILE_CONFIG.heroTagline, locale)}</p>
 
             <div className="hero-actions">
               <button type="button" className="pill-btn pill-btn-dark" onClick={onOpenResume}>
                 <FileText size={14} />
-                <span>
-                  {locale === 'ja' ? '職務経歴書' : locale === 'zh' ? '单页简历' : 'Resume'}
-                </span>
+                <span>{t(UI_COPY.actions.resumeShort, locale)}</span>
               </button>
 
               <a
@@ -112,16 +75,15 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <ArrowUpRight size={13} />
               </a>
 
-              <button type="button" className="pill-btn mono" onClick={handleCopyHandle}>
+              <button
+                type="button"
+                className="pill-btn mono"
+                onClick={handleCopyHandle}
+                title={t(UI_COPY.actions.copyHandle, locale)}
+              >
                 {copied ? <Check size={13} /> : <Copy size={13} />}
-                <span>
-                  {copied
-                    ? locale === 'zh'
-                      ? '已复制'
-                      : locale === 'ja'
-                        ? 'コピー済'
-                        : 'Copied'
-                    : `@${PROFILE_CONFIG.githubHandle}`}
+                <span aria-live="polite">
+                  {copied ? t(UI_COPY.actions.copied, locale) : `@${PROFILE_CONFIG.githubHandle}`}
                 </span>
               </button>
 
@@ -129,7 +91,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 type="button"
                 className="pill-btn mono"
                 onClick={onOpenCommandPalette}
-                aria-label="Open command palette"
+                aria-label={t(UI_COPY.commandPalette.title, locale)}
               >
                 <Terminal size={13} />
                 <span>⌘K</span>
@@ -138,44 +100,44 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           <div className="hero-avatar-col">
-            <button
-              type="button"
-              className="avatar-trigger"
-              onClick={() => setStatusIdx((prev) => prev + 1)}
-              title={
-                locale === 'ja'
-                  ? 'クリックでステータス切替'
-                  : locale === 'zh'
-                    ? '点一下切换状态'
-                    : 'Click to cycle status'
-              }
-            >
-              <span className="avatar-circle mono">MZ</span>
-              <span className="avatar-status-bubble">{currentStatus}</span>
-            </button>
+            <div className="avatar-trigger">
+              <span className="avatar-circle mono" aria-hidden="true">
+                MZ
+              </span>
+              <span className="avatar-status-bubble">
+                {locale === 'ja' ? '福岡、日本 (UTC+9)' : locale === 'zh' ? '日本福冈 (UTC+9)' : 'Fukuoka, Japan (UTC+9)'}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Quiet hairline metric row */}
-        <div className="metric-strip" aria-label="Selected figures">
-          {PROFILE_CONFIG.verifiedTelemetry.map((card) => (
-            <a
-              key={card.id}
-              href={card.id === 'mla-compression' ? '#kv-calculator' : '#systems'}
-              className="metric-cell"
-            >
-              <div className="metric-num mono">{card.value}</div>
-              <div className="metric-lbl">{t(card.label, locale)}</div>
-              <div className="metric-src mono">{card.sourceProject}</div>
+        {/* One result per project, next to what it was compared against */}
+        <div
+          className="metric-strip"
+          role="group"
+          aria-label={locale === 'ja' ? '主な数値' : locale === 'zh' ? '主要数据' : 'Selected figures'}
+        >
+          {PROFILE_CONFIG.headlineFigures.map((figure) => (
+            <a key={figure.project} href={figure.href} className="metric-cell">
+              <div className="metric-num mono">{figure.value}</div>
+              <div className="metric-lbl">{t(figure.label, locale)}</div>
+              <div className="metric-src mono">{figure.project}</div>
             </a>
           ))}
         </div>
         <p className="metric-footnote">
           {locale === 'ja'
-            ? 'kv-lab は公開仕様値からの厳密な解析計算、trace-diff は実JSONのローカル解析。システム実験群（aegis-flow / prism-rag / sentinel-eval）は模擬障害・小規模評価セットによる計測で、各READMEに限界を明記しています。'
+            ? 'kv-lab は公開仕様からの計算、aegis-flow はシミュレーション、prism-rag と sentinel-eval は公開データセットでの測定です（2026-12-31、既定の設定のまま）。'
             : locale === 'zh'
-              ? 'kv-lab 为公开参数解析计算，trace-diff 为本地真实 JSON 解析；系统实验仓库（aegis-flow / prism-rag / sentinel-eval）基于模拟故障与自建小样本集，各 README 均已如实写明局限。'
-              : 'kv-lab uses exact analytical math from published specs and trace-diff parses real JSON locally. The three systems lab repos use simulated faults, a small curated corpus, and template payloads — trade-offs are documented in each README.'}
+              ? 'kv-lab 是根据公开规格算出来的，aegis-flow 是模拟结果，prism-rag 和 sentinel-eval 用公开数据集测得（2026-12-31，默认设置，没有调参）。'
+              : 'kv-lab is calculated from published specifications, aegis-flow is simulated, and prism-rag and sentinel-eval were measured on public datasets (2026-12-31, default settings, no tuning). '}
+          <a href={PROFILE_CONFIG.evidenceUrl} target="_blank" rel="noopener noreferrer" className="underline-link">
+            {locale === 'ja'
+              ? 'スクリプト、信頼区間、制約'
+              : locale === 'zh'
+                ? '脚本、置信区间与局限'
+                : 'Scripts, confidence intervals and limits'}
+          </a>
         </p>
       </div>
     </section>

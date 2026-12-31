@@ -1,0 +1,4156 @@
+{
+ "date": "2026-12-31",
+ "repo": "https://github.com/MAZIYEkd/trace-diff",
+ "repo_commit": "8bf1b6b0c94f7ad0bad7964a0093c8bc081e3255",
+ "repo_source_modified": false,
+ "random_trees_nested": {
+  "trees": 2000,
+  "spans": 31181,
+  "crashes": {},
+  "self_time_checks": 62362,
+  "self_time_mismatches": 0,
+  "wall_mismatches": 0,
+  "critical_path_checks": 4000,
+  "critical_path_equals_wall": 4000,
+  "critical_path_equals_time_with_any_span_running": 4000,
+  "critical_path_rule_breaks": {},
+  "examples": []
+ },
+ "random_trees_overhanging_children": {
+  "trees": 2000,
+  "spans": 31482,
+  "crashes": {
+   "ValueError: min() iterable argument is empty": 24
+  },
+  "self_time_checks": 62652,
+  "self_time_mismatches": 0,
+  "wall_mismatches": 0,
+  "critical_path_checks": 3976,
+  "critical_path_equals_wall": 1034,
+  "critical_path_equals_time_with_any_span_running": 1250,
+  "critical_path_rule_breaks": {
+   "gap or overlap": 2942,
+   "sum differs from wall": 2942,
+   "left a span before its start": 1762
+  },
+  "examples": [
+   {
+    "tree": 60,
+    "format": "otlp",
+    "errors": [
+     "gap or overlap",
+     "sum differs from wall"
+    ],
+    "self_time_wrong": [],
+    "spans": [
+     [
+      "s2",
+      "s0",
+      1,
+      21
+     ],
+     [
+      "s0",
+      null,
+      0,
+      77
+     ],
+     [
+      "s1",
+      "s0",
+      91,
+      99
+     ]
+    ],
+    "segments": [
+     [
+      "s0",
+      0.0,
+      1.0
+     ],
+     [
+      "s2",
+      1.0,
+      21.0
+     ],
+     [
+      "s0",
+      21.0,
+      77.0
+     ],
+     [
+      "s1",
+      91.0,
+      99.0
+     ]
+    ]
+   },
+   {
+    "tree": 60,
+    "format": "flat",
+    "errors": [
+     "gap or overlap",
+     "sum differs from wall"
+    ],
+    "self_time_wrong": [],
+    "spans": [
+     [
+      "s2",
+      "s0",
+      1,
+      21
+     ],
+     [
+      "s0",
+      null,
+      0,
+      77
+     ],
+     [
+      "s1",
+      "s0",
+      91,
+      99
+     ]
+    ],
+    "segments": [
+     [
+      "s0",
+      0.0,
+      1.0
+     ],
+     [
+      "s2",
+      1.0,
+      21.0
+     ],
+     [
+      "s0",
+      21.0,
+      77.0
+     ],
+     [
+      "s1",
+      91.0,
+      99.0
+     ]
+    ]
+   },
+   {
+    "tree": 65,
+    "format": "otlp",
+    "errors": [
+     "gap or overlap",
+     "sum differs from wall"
+    ],
+    "self_time_wrong": [],
+    "spans": [
+     [
+      "s1",
+      "s0",
+      89,
+      122
+     ],
+     [
+      "s2",
+      "s1",
+      131,
+      158
+     ],
+     [
+      "s0",
+      null,
+      0,
+      75
+     ],
+     [
+      "s3",
+      "s2",
+      165,
+      168
+     ]
+    ],
+    "segments": [
+     [
+      "s0",
+      0.0,
+      75.0
+     ],
+     [
+      "s1",
+      89.0,
+      122.0
+     ],
+     [
+      "s2",
+      131.0,
+      158.0
+     ],
+     [
+      "s3",
+      165.0,
+      168.0
+     ]
+    ]
+   }
+  ]
+ },
+ "random_trees_with_depends_on": {
+  "trees_with_an_edge": 2000,
+  "critical_path_equals_wall": 1245,
+  "path_shorter_than_wall": 755,
+  "path_longer_than_wall": 0,
+  "smallest_share_of_wall": 0.097
+ },
+ "minimal_cases": {
+  "gap before a depends_on predecessor is lost": {
+   "expected": "critical path 100 ms",
+   "got": "3 spans, wall 100 ms, critical path 80 ms"
+  },
+  "two Chrome events that share an id": {
+   "expected": "2 spans, wall 3 ms",
+   "got": "1 spans, wall 1 ms, critical path 1 ms"
+  },
+  "zero-length span after everything else": {
+   "expected": "2 spans, wall 5 ms",
+   "got": "ValueError: min() iterable argument is empty"
+  },
+  "1,100 levels of nesting": {
+   "expected": "critical path 2200 ms",
+   "got": "RecursionError: maximum recursion depth exceeded"
+  }
+ },
+ "nanosecond_precision": {
+  "spans": 10000,
+  "tool_max_error_ns": 0.0,
+  "naive_float_max_error_ns": 472.1,
+  "naive_float_median_error_ns": 101.5,
+  "note": "Naive float subtraction is wrong by less than half a microsecond, so exact integers only matter for very short spans."
+ },
+ "bundled_samples": {
+  "note": "Written by hand by the author; not measurements.",
+  "pairs": [
+   {
+    "pair": "checkout_n1",
+    "baseline_wall_ms": 624.0,
+    "baseline_tool_wall_ms": 624.0,
+    "candidate_wall_ms": 212.0,
+    "candidate_tool_wall_ms": 212.0,
+    "change_pct": -66.0
+   },
+   {
+    "pair": "rag_pipeline",
+    "baseline_wall_ms": 1840.0,
+    "baseline_tool_wall_ms": 1840.0,
+    "candidate_wall_ms": 712.0,
+    "candidate_tool_wall_ms": 712.0,
+    "change_pct": -61.3
+   },
+   {
+    "pair": "ci_build",
+    "baseline_wall_ms": 14200.0,
+    "baseline_tool_wall_ms": 14200.0,
+    "candidate_wall_ms": 20160.0,
+    "candidate_tool_wall_ms": 20160.0,
+    "change_pct": 42.0
+   }
+  ]
+ },
+ "public_traces": {
+  "files_listed": 193,
+  "in_scope": 176,
+  "by_status": {
+   "parsed": 128,
+   "failed": 25,
+   "no_duration_events": 23
+  },
+  "by_format": {
+   "otlp": {
+    "parsed": 31,
+    "failed": 5
+   },
+   "chrome": {
+    "parsed": 97,
+    "no_duration_events": 23,
+    "failed": 20
+   }
+  },
+  "failure_reasons": {
+   "ValueError": 22,
+   "not strict JSON": 3
+  },
+  "spans_total": 1810764,
+  "agreement_all_parsed_files": {
+   "span_count": 96,
+   "wall": 116,
+   "sum_self": 82,
+   "out_of": 128
+  },
+  "files_with_unclosed_begin_events": {
+   "files": 27,
+   "note": "The tool closes these spans at the end of the trace and warns; this script leaves them out. Not comparable, not counted as an error."
+  },
+  "files_in_which_spans_were_dropped_because_ids_repeat": [
+   {
+    "path": "packages/jaeger-ui/src/utils/fixtures/otlp2jaeger-in.json",
+    "events_kept": 1,
+    "events_in_file": 2
+   },
+   {
+    "path": "tracing/test_data/big_trace.json",
+    "events_kept": 522,
+    "events_in_file": 933
+   },
+   {
+    "path": "tracing/test_data/fuchsia_trace.json.gz",
+    "events_kept": 65818,
+    "events_in_file": 66373
+   },
+   {
+    "path": "tracing/test_data/fuchsia_with_images.json",
+    "events_kept": 17782,
+    "events_in_file": 18127
+   },
+   {
+    "path": "tracing/test_data/huge_trace.json",
+    "events_kept": 49230,
+    "events_in_file": 53223
+   },
+   {
+    "path": "tracing/test_data/main_thread_has_unclosed_slices.json",
+    "events_kept": 1643,
+    "events_in_file": 1684
+   },
+   {
+    "path": "core/test/fixtures/traces/tracingstarted-after-navstart.json",
+    "events_kept": 2161,
+    "events_in_file": 2189
+   },
+   {
+    "path": "front_end/panels/timeline/fixtures/traces/forced-reflow.json.gz",
+    "events_kept": 344479,
+    "events_in_file": 344480
+   }
+  ],
+  "same_spans_in_both_readers": {
+   "otlp": {
+    "files": 30,
+    "wall_agrees": 30,
+    "sum_self_agrees": 30,
+    "sum_self_difference_pct_where_it_differs": null
+   },
+   "chrome": {
+    "files": 66,
+    "wall_agrees": 65,
+    "sum_self_agrees": 50,
+    "sum_self_difference_pct_where_it_differs": {
+     "median": 0.38,
+     "max": 180.0
+    }
+   }
+  },
+  "critical_path_share_of_wall": {
+   "note": "Reported, not judged. Time in which nothing runs, or that no parent link explains, is not on the path.",
+   "otlp": {
+    "files": 31,
+    "equal_to_wall": 20,
+    "median_pct_of_wall": 100.0,
+    "median_pct_of_time_with_any_span_running": 100.0
+   },
+   "chrome": {
+    "files": 96,
+    "equal_to_wall": 26,
+    "median_pct_of_wall": 1.87,
+    "median_pct_of_time_with_any_span_running": 10.19
+   },
+   "chrome_without_speedscope": {
+    "files": 72,
+    "equal_to_wall": 4,
+    "median_pct_of_wall": 0.01,
+    "median_pct_of_time_with_any_span_running": 0.2
+   }
+  },
+  "largest_parsed": {
+   "repo": "GoogleChrome/lighthouse",
+   "path": "core/test/fixtures/artifacts/cnn/trace.json.gz",
+   "bytes": 128427091,
+   "spans": 437413,
+   "json_load": "not included",
+   "parse_s": 2.826,
+   "analyze_s": 129.727,
+   "note": "Run once more on its own."
+  },
+  "files": [
+   {
+    "repo": "open-telemetry/opentelemetry-proto",
+    "path": "examples/trace.json",
+    "bytes": 1229,
+    "format": "otlp",
+    "oracle_spans": 1,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 1,
+    "wall_ms": 1000.0,
+    "oracle_wall_ms": 1000.0,
+    "sum_self_ms": 1000.0,
+    "oracle_sum_self_ms": 1000.0,
+    "critical_path_ms": 1000.0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "cmd/jaeger/internal/extension/jaegerquery/internal/apiv3/snapshots/FindSpans.json",
+    "bytes": 550,
+    "format": "otlp",
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "cmd/jaeger/internal/extension/jaegerquery/internal/apiv3/snapshots/FindTraces.json",
+    "bytes": 487,
+    "format": "otlp",
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/error_timeout_masked.json",
+    "bytes": 72702,
+    "format": "otlp",
+    "oracle_spans": 26,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 26,
+    "wall_ms": 15080.701963,
+    "oracle_wall_ms": 15080.701963,
+    "sum_self_ms": 15081.806108,
+    "oracle_sum_self_ms": 15081.806108,
+    "critical_path_ms": 15080.701963,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.002,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/n_plus_one_full_concurrent.json",
+    "bytes": 110866,
+    "format": "otlp",
+    "oracle_spans": 40,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 40,
+    "wall_ms": 693.999329,
+    "oracle_wall_ms": 693.999329,
+    "sum_self_ms": 1010.652067,
+    "oracle_sum_self_ms": 1010.652067,
+    "critical_path_ms": 693.999329,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/n_plus_one_full_serial.json",
+    "bytes": 110862,
+    "format": "otlp",
+    "oracle_spans": 40,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 40,
+    "wall_ms": 1116.967287,
+    "oracle_wall_ms": 1116.967287,
+    "sum_self_ms": 1116.967287,
+    "oracle_sum_self_ms": 1116.967287,
+    "critical_path_ms": 1116.967287,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.001,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/n_plus_one_near_miss.json",
+    "bytes": 32328,
+    "format": "otlp",
+    "oracle_spans": 12,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 12,
+    "wall_ms": 1723.560194,
+    "oracle_wall_ms": 1723.560194,
+    "sum_self_ms": 2040.888203,
+    "oracle_sum_self_ms": 2040.888203,
+    "critical_path_ms": 1723.560194,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/n_plus_one_positive.json",
+    "bytes": 44500,
+    "format": "otlp",
+    "oracle_spans": 16,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 16,
+    "wall_ms": 1684.896164,
+    "oracle_wall_ms": 1684.896164,
+    "sum_self_ms": 1684.896164,
+    "oracle_sum_self_ms": 1684.896164,
+    "critical_path_ms": 1684.896164,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "cmd/jaeger/internal/extension/jaegerquery/internal/mcptools/internal/handlers/testdata/skills/sibling_errors.json",
+    "bytes": 3956,
+    "format": "otlp",
+    "oracle_spans": 6,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 6,
+    "wall_ms": 200.0,
+    "oracle_wall_ms": 200.0,
+    "sum_self_ms": 200.0,
+    "oracle_sum_self_ms": 200.0,
+    "critical_path_ms": 200.0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "internal/servicehops/fixtures/F01-chain.otlp.json",
+    "bytes": 4919,
+    "format": "otlp",
+    "oracle_spans": 10,
+    "oracle_notes": {},
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "internal/servicehops/fixtures/F02-boundaries.otlp.json",
+    "bytes": 10643,
+    "format": "otlp",
+    "oracle_spans": 22,
+    "oracle_notes": {},
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "internal/servicehops/fixtures/F03-synthetic-nodes.otlp.json",
+    "bytes": 12052,
+    "format": "otlp",
+    "oracle_spans": 23,
+    "oracle_notes": {},
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "internal/servicehops/fixtures/F04-synthetic-names.otlp.json",
+    "bytes": 14779,
+    "format": "otlp",
+    "oracle_spans": 20,
+    "oracle_notes": {},
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "internal/servicehops/fixtures/F05-merging.otlp.json",
+    "bytes": 10517,
+    "format": "otlp",
+    "oracle_spans": 17,
+    "oracle_notes": {},
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "internal/servicehops/fixtures/F06-statistics.otlp.json",
+    "bytes": 14881,
+    "format": "otlp",
+    "oracle_spans": 29,
+    "oracle_notes": {
+     "end_before_start": 1
+    },
+    "status": "parsed",
+    "spans": 29,
+    "wall_ms": 1000.0,
+    "oracle_wall_ms": 1000.0,
+    "sum_self_ms": 1100.0,
+    "oracle_sum_self_ms": 1100.0,
+    "critical_path_ms": 1000.0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 1,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger",
+    "path": "internal/storage/v2/cassandra/tracestore/fixtures/otel_traces_01.json",
+    "bytes": 3412,
+    "format": "otlp",
+    "oracle_spans": 1,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 1,
+    "wall_ms": 0.005,
+    "oracle_wall_ms": 0.005,
+    "sum_self_ms": 0.005,
+    "oracle_sum_self_ms": 0.005,
+    "critical_path_ms": 0.005,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger-ui",
+    "path": "packages/jaeger-ui/src/api/v3/v3-trace-input.json",
+    "bytes": 4359,
+    "format": "otlp",
+    "oracle_spans": 3,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 3,
+    "wall_ms": 1.0,
+    "oracle_wall_ms": 1.0,
+    "sum_self_ms": 1.0,
+    "oracle_sum_self_ms": 1.0,
+    "critical_path_ms": 1.0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger-ui",
+    "path": "packages/jaeger-ui/src/api/v3/v3-trace-output.json",
+    "bytes": 3399,
+    "format": "otlp",
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "jaegertracing/jaeger-ui",
+    "path": "packages/jaeger-ui/src/components/TracePage/TraceFlamegraph/pyroscopeTrace.json",
+    "bytes": 11825,
+    "format": "otlp",
+    "oracle_spans": 4,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 4,
+    "wall_ms": 1181.596,
+    "oracle_wall_ms": 1181.596,
+    "sum_self_ms": 1181.596,
+    "oracle_sum_self_ms": 1181.596,
+    "critical_path_ms": 1181.596,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger-ui",
+    "path": "packages/jaeger-ui/src/components/TracePage/TraceTimelineViewer/genaiTestTrace.json",
+    "bytes": 80485,
+    "format": "otlp",
+    "oracle_spans": 59,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 59,
+    "wall_ms": 28476.745,
+    "oracle_wall_ms": 28476.745,
+    "sum_self_ms": 28476.745,
+    "oracle_sum_self_ms": 28476.745,
+    "critical_path_ms": 28476.745,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger-ui",
+    "path": "packages/jaeger-ui/src/components/TracePage/testTrace.json",
+    "bytes": 6857,
+    "format": "otlp",
+    "oracle_spans": 11,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 11,
+    "wall_ms": 1000.0,
+    "oracle_wall_ms": 1000.0,
+    "sum_self_ms": 598.0,
+    "oracle_sum_self_ms": 598.0,
+    "critical_path_ms": 520.0,
+    "idle_ms": 410.0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger-ui",
+    "path": "packages/jaeger-ui/src/utils/fixtures/otlp-upload-numeric.json",
+    "bytes": 2210,
+    "format": "otlp",
+    "oracle_spans": 1,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 1,
+    "wall_ms": 1.0,
+    "oracle_wall_ms": 1.0,
+    "sum_self_ms": 1.0,
+    "oracle_sum_self_ms": 1.0,
+    "critical_path_ms": 1.0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger-ui",
+    "path": "packages/jaeger-ui/src/utils/fixtures/otlp-upload-unsafe-timestamp.json",
+    "bytes": 529,
+    "format": "otlp",
+    "oracle_spans": 1,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 1,
+    "wall_ms": 100.0,
+    "oracle_wall_ms": 100.0,
+    "sum_self_ms": 100.0,
+    "oracle_sum_self_ms": 100.0,
+    "critical_path_ms": 100.0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger-ui",
+    "path": "packages/jaeger-ui/src/utils/fixtures/otlp2jaeger-in.json",
+    "bytes": 2034,
+    "format": "otlp",
+    "oracle_spans": 2,
+    "oracle_notes": {
+     "repeated_span_ids": 1
+    },
+    "status": "parsed",
+    "spans": 1,
+    "wall_ms": 0.123,
+    "oracle_wall_ms": 0.123,
+    "sum_self_ms": 0.123,
+    "oracle_sum_self_ms": 0.246,
+    "critical_path_ms": 0.123,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "jaegertracing/jaeger-ui",
+    "path": "packages/jaeger-ui/src/utils/fixtures/otlp2jaeger-multi-in-combined.json",
+    "bytes": 4800,
+    "format": "otlp",
+    "oracle_spans": 4,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 4,
+    "wall_ms": 176.321958,
+    "oracle_wall_ms": 176.321958,
+    "sum_self_ms": 176.321958,
+    "oracle_sum_self_ms": 176.321958,
+    "critical_path_ms": 176.321958,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "cmd/tempo-vulture/testdata/trace.json",
+    "bytes": 19301,
+    "format": "otlp",
+    "oracle_spans": 6,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 6,
+    "wall_ms": 0.092,
+    "oracle_wall_ms": 0.092,
+    "sum_self_ms": 0.183,
+    "oracle_sum_self_ms": 0.183,
+    "critical_path_ms": 0.092,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-both-db-attributes.json",
+    "bytes": 43450,
+    "format": "otlp",
+    "oracle_spans": 19,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 19,
+    "wall_ms": 85.769472,
+    "oracle_wall_ms": 85.769472,
+    "sum_self_ms": 104.867328,
+    "oracle_sum_self_ms": 104.867328,
+    "critical_path_ms": 75.887872,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-db-namespace.json",
+    "bytes": 43275,
+    "format": "otlp",
+    "oracle_spans": 19,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 19,
+    "wall_ms": 85.769472,
+    "oracle_wall_ms": 85.769472,
+    "sum_self_ms": 104.867328,
+    "oracle_sum_self_ms": 104.867328,
+    "critical_path_ms": 75.887872,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-db-system-and-system-name.json",
+    "bytes": 43288,
+    "format": "otlp",
+    "oracle_spans": 19,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 19,
+    "wall_ms": 85.769472,
+    "oracle_wall_ms": 85.769472,
+    "sum_self_ms": 104.867328,
+    "oracle_sum_self_ms": 104.867328,
+    "critical_path_ms": 75.887872,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-db-system-name.json",
+    "bytes": 43111,
+    "format": "otlp",
+    "oracle_spans": 19,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 19,
+    "wall_ms": 85.769472,
+    "oracle_wall_ms": 85.769472,
+    "sum_self_ms": 104.867328,
+    "oracle_sum_self_ms": 104.867328,
+    "critical_path_ms": 75.887872,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-expired-edges.json",
+    "bytes": 2983,
+    "format": "otlp",
+    "oracle_spans": 5,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 5,
+    "wall_ms": 45.834496,
+    "oracle_wall_ms": 45.834496,
+    "sum_self_ms": 47.24608,
+    "oracle_sum_self_ms": 47.24608,
+    "critical_path_ms": 45.834496,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-failed-requests.json",
+    "bytes": 34167,
+    "format": "otlp",
+    "oracle_spans": 15,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 15,
+    "wall_ms": 25.62304,
+    "oracle_wall_ms": 25.62304,
+    "sum_self_ms": 54.220032,
+    "oracle_sum_self_ms": 54.220032,
+    "critical_path_ms": 25.62304,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-queue-database.json",
+    "bytes": 43274,
+    "format": "otlp",
+    "oracle_spans": 19,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 19,
+    "wall_ms": 85.769472,
+    "oracle_wall_ms": 85.769472,
+    "sum_self_ms": 104.867328,
+    "oracle_sum_self_ms": 104.867328,
+    "critical_path_ms": 75.887872,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-queue-database2.json",
+    "bytes": 43273,
+    "format": "otlp",
+    "oracle_spans": 19,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 19,
+    "wall_ms": 85.769472,
+    "oracle_wall_ms": 85.769472,
+    "sum_self_ms": 104.867328,
+    "oracle_sum_self_ms": 104.867328,
+    "critical_path_ms": 75.887872,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-queue-database3.json",
+    "bytes": 43271,
+    "format": "otlp",
+    "oracle_spans": 19,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 19,
+    "wall_ms": 85.769472,
+    "oracle_wall_ms": 85.769472,
+    "sum_self_ms": 104.867328,
+    "oracle_sum_self_ms": 104.867328,
+    "critical_path_ms": 75.887872,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-queue-database4.json",
+    "bytes": 43285,
+    "format": "otlp",
+    "oracle_spans": 19,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 19,
+    "wall_ms": 85.769472,
+    "oracle_wall_ms": 85.769472,
+    "sum_self_ms": 104.867328,
+    "oracle_sum_self_ms": 104.867328,
+    "critical_path_ms": 75.887872,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-queue-database5.json",
+    "bytes": 43114,
+    "format": "otlp",
+    "oracle_spans": 19,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 19,
+    "wall_ms": 85.769472,
+    "oracle_wall_ms": 85.769472,
+    "sum_self_ms": 104.867328,
+    "oracle_sum_self_ms": 104.867328,
+    "critical_path_ms": 75.887872,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-with-virtual-nodes.json",
+    "bytes": 3063,
+    "format": "otlp",
+    "oracle_spans": 3,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 3,
+    "wall_ms": 45.834496,
+    "oracle_wall_ms": 45.834496,
+    "sum_self_ms": 46.540288,
+    "oracle_sum_self_ms": 46.540288,
+    "critical_path_ms": 45.834496,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "grafana/tempo",
+    "path": "modules/generator/processor/servicegraphs/testdata/trace-without-database-name.json",
+    "bytes": 43105,
+    "format": "otlp",
+    "oracle_spans": 19,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 19,
+    "wall_ms": 85.769472,
+    "oracle_wall_ms": 85.769472,
+    "sum_self_ms": 104.867328,
+    "oracle_sum_self_ms": 104.867328,
+    "critical_path_ms": 75.887872,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/trace_processor/diff_tests/parser/parsing/flow_events_json_v1.json",
+    "bytes": 2241,
+    "format": "chrome",
+    "oracle_spans": 5,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 5,
+    "wall_ms": 3.731,
+    "oracle_wall_ms": 3.731,
+    "sum_self_ms": 1.02,
+    "oracle_sum_self_ms": 1.02,
+    "critical_path_ms": 0.531,
+    "idle_ms": 3.08,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/trace_processor/diff_tests/parser/parsing/flow_events_json_v2.json",
+    "bytes": 2084,
+    "format": "chrome",
+    "oracle_spans": 6,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 6,
+    "wall_ms": 4.33,
+    "oracle_wall_ms": 4.33,
+    "sum_self_ms": 2.017,
+    "oracle_sum_self_ms": 2.017,
+    "critical_path_ms": 1.13,
+    "idle_ms": 3.08,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/async-trace-1.json",
+    "bytes": 5591,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/async-trace-2.json",
+    "bytes": 11749,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/counters.json",
+    "bytes": 241,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/gecko_preprocessed_dav1d.json",
+    "bytes": 3035717,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/gecko_shared_resources.json.gz",
+    "bytes": 117804,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/instants.json",
+    "bytes": 487,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/json_sort_index_test.json",
+    "bytes": 2611,
+    "format": "chrome",
+    "oracle_spans": 5,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 5,
+    "wall_ms": 210.0,
+    "oracle_wall_ms": 210.0,
+    "sum_self_ms": 30.0,
+    "oracle_sum_self_ms": 30.0,
+    "critical_path_ms": 10.0,
+    "idle_ms": 180.0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/sfgate-gzip-multi-stream.json.gz",
+    "bytes": 8336397,
+    "format": "chrome",
+    "oracle_spans": 39830,
+    "oracle_notes": {
+     "x_without_dur": 2
+    },
+    "status": "parsed",
+    "spans": 39830,
+    "wall_ms": 40532.526,
+    "oracle_wall_ms": 40532.526,
+    "sum_self_ms": 20372.425072,
+    "oracle_sum_self_ms": 20372.425,
+    "critical_path_ms": 0.02,
+    "idle_ms": 20306.377,
+    "parse_s": 0.145,
+    "analyze_s": 1.313,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/sfgate.json",
+    "bytes": 8336397,
+    "format": "chrome",
+    "oracle_spans": 39830,
+    "oracle_notes": {
+     "x_without_dur": 2
+    },
+    "status": "parsed",
+    "spans": 39830,
+    "wall_ms": 40532.526,
+    "oracle_wall_ms": 40532.526,
+    "sum_self_ms": 20372.425072,
+    "oracle_sum_self_ms": 20372.425,
+    "critical_path_ms": 0.02,
+    "idle_ms": 20306.377,
+    "parse_s": 0.159,
+    "analyze_s": 1.308,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/simpleperf_as_gecko.json",
+    "bytes": 4639604,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/trace_processor_perf_as_gecko.json",
+    "bytes": 4223821,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/unsorted_trace.json",
+    "bytes": 244,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 2,
+    "wall_ms": 0.5,
+    "oracle_wall_ms": 0.5,
+    "sum_self_ms": 0.5,
+    "oracle_sum_self_ms": 0.5,
+    "critical_path_ms": 0.5,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "google/perfetto",
+    "path": "test/data/v8-samples.json",
+    "bytes": 21094970,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/bex-interaction.json",
+    "bytes": 1144,
+    "format": "chrome",
+    "oracle_spans": 12,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 12,
+    "wall_ms": 0.052,
+    "oracle_wall_ms": 0.052,
+    "sum_self_ms": 0.012,
+    "oracle_sum_self_ms": 0.012,
+    "critical_path_ms": 0.002,
+    "idle_ms": 0.04,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/end-event-with-empty-stack.json",
+    "bytes": 185,
+    "format": "chrome",
+    "oracle_spans": 1,
+    "oracle_notes": {
+     "e_without_b": 1
+    },
+    "status": "parsed",
+    "spans": 1,
+    "wall_ms": 0.001,
+    "oracle_wall_ms": 0.001,
+    "sum_self_ms": 0.001,
+    "oracle_sum_self_ms": 0.001,
+    "critical_path_ms": 0.001,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 1,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/end-non-top-of-stack.json",
+    "bytes": 315,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "parsed",
+    "spans": 3,
+    "wall_ms": 0.011,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.011,
+    "oracle_sum_self_ms": 0.01,
+    "critical_path_ms": 0.011,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/event-reordering-name-match.json",
+    "bytes": 407,
+    "format": "chrome",
+    "oracle_spans": 3,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 3,
+    "wall_ms": 0.01,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.01,
+    "oracle_sum_self_ms": 0.01,
+    "critical_path_ms": 0.01,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/hermes-multiple-frames.json",
+    "bytes": 3185,
+    "format": "chrome",
+    "oracle_spans": 4,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 4,
+    "wall_ms": 0.014,
+    "oracle_wall_ms": 0.014,
+    "sum_self_ms": 0.02,
+    "oracle_sum_self_ms": 0.014,
+    "critical_path_ms": 0.014,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/invalid-x-nesting.json",
+    "bytes": 149,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {
+     "partial_overlaps": 1
+    },
+    "status": "parsed",
+    "spans": 2,
+    "wall_ms": 0.015,
+    "oracle_wall_ms": 0.015,
+    "sum_self_ms": 0.02,
+    "oracle_sum_self_ms": 0.02,
+    "critical_path_ms": 0.015,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/matching-x.json",
+    "bytes": 366,
+    "format": "chrome",
+    "oracle_spans": 5,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 5,
+    "wall_ms": 0.01,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.01,
+    "oracle_sum_self_ms": 0.01,
+    "critical_path_ms": 0.01,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/mismatched-args.json",
+    "bytes": 153,
+    "format": "chrome",
+    "oracle_spans": 1,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 1,
+    "wall_ms": 0.01,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.01,
+    "oracle_sum_self_ms": 0.01,
+    "critical_path_ms": 0.01,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/mismatched-name.json",
+    "bytes": 125,
+    "format": "chrome",
+    "oracle_spans": 1,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 1,
+    "wall_ms": 0.01,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.01,
+    "oracle_sum_self_ms": 0.01,
+    "critical_path_ms": 0.01,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/multi-thread-with-samples.json",
+    "bytes": 2830,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 2,
+    "wall_ms": 0.0,
+    "oracle_wall_ms": 0.0,
+    "sum_self_ms": 0.0,
+    "oracle_sum_self_ms": 0.0,
+    "critical_path_ms": 0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/multiprocess.json",
+    "bytes": 1323,
+    "format": "chrome",
+    "oracle_spans": 8,
+    "oracle_notes": {},
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "Unrecognized trace format. Expected OpenTelemetry OTLP JSON ('resourceSpans'), C"
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/must-retain-original-order.json",
+    "bytes": 802,
+    "format": "chrome",
+    "oracle_spans": 7,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 7,
+    "wall_ms": 0.01,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.009,
+    "oracle_sum_self_ms": 0.009,
+    "critical_path_ms": 0.006,
+    "idle_ms": 0.001,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/not-enough-end-events.json",
+    "bytes": 239,
+    "format": "chrome",
+    "oracle_spans": 1,
+    "oracle_notes": {
+     "b_without_e": 2
+    },
+    "status": "parsed",
+    "spans": 3,
+    "wall_ms": 0.011,
+    "oracle_wall_ms": 0.001,
+    "sum_self_ms": 0.011,
+    "oracle_sum_self_ms": 0.001,
+    "critical_path_ms": 0.011,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 2,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/only-begin-events.json",
+    "bytes": 228,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {
+     "b_without_e": 3
+    },
+    "status": "parsed",
+    "spans": 3,
+    "wall_ms": 0.002,
+    "oracle_wall_ms": 0.0,
+    "sum_self_ms": 0.002,
+    "oracle_sum_self_ms": 0.0,
+    "critical_path_ms": 0.002,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 3,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/out-of-order-unbalanced-name.json",
+    "bytes": 245,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 2,
+    "wall_ms": 0.01,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.01,
+    "oracle_sum_self_ms": 0.01,
+    "critical_path_ms": 0.01,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 4,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/out-of-order.json",
+    "bytes": 348,
+    "format": "chrome",
+    "oracle_spans": 3,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 3,
+    "wall_ms": 0.01,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.01,
+    "oracle_sum_self_ms": 0.01,
+    "critical_path_ms": 0.01,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/simple-hermes.json",
+    "bytes": 1674,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 2,
+    "wall_ms": 0.014,
+    "oracle_wall_ms": 0.014,
+    "sum_self_ms": 0.014,
+    "oracle_sum_self_ms": 0.014,
+    "critical_path_ms": 0.014,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/simple-object.json",
+    "bytes": 335,
+    "format": "chrome",
+    "oracle_spans": 3,
+    "oracle_notes": {
+     "x_without_dur": 1
+    },
+    "status": "parsed",
+    "spans": 3,
+    "wall_ms": 0.014,
+    "oracle_wall_ms": 0.014,
+    "sum_self_ms": 0.014,
+    "oracle_sum_self_ms": 0.014,
+    "critical_path_ms": 0.014,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/simple-partial-trailing-comma.json",
+    "bytes": 420,
+    "format": "chrome",
+    "status": "failed",
+    "reason": "not strict JSON",
+    "detail": "Expecting value: line 7 column 62 (char 420)"
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/simple-partial-whitespace.json",
+    "bytes": 427,
+    "format": "chrome",
+    "status": "failed",
+    "reason": "not strict JSON",
+    "detail": "Expecting value: line 14 column 1 (char 427)"
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/simple-partial.json",
+    "bytes": 419,
+    "format": "chrome",
+    "status": "failed",
+    "reason": "not strict JSON",
+    "detail": "Expecting ',' delimiter: line 7 column 61 (char 419)"
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/simple-with-samples.json",
+    "bytes": 2371,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/simple.json",
+    "bytes": 422,
+    "format": "chrome",
+    "oracle_spans": 4,
+    "oracle_notes": {
+     "x_without_dur": 1
+    },
+    "status": "parsed",
+    "spans": 4,
+    "wall_ms": 0.014,
+    "oracle_wall_ms": 0.014,
+    "sum_self_ms": 0.014,
+    "oracle_sum_self_ms": 0.014,
+    "critical_path_ms": 0.014,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/simultaneous-anonymous-calls.json",
+    "bytes": 1032,
+    "format": "chrome",
+    "oracle_spans": 6,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 6,
+    "wall_ms": 0.005,
+    "oracle_wall_ms": 0.005,
+    "sum_self_ms": 0.005,
+    "oracle_sum_self_ms": 0.005,
+    "critical_path_ms": 0.005,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/too-many-end-events.json",
+    "bytes": 369,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {
+     "e_without_b": 2
+    },
+    "status": "parsed",
+    "spans": 2,
+    "wall_ms": 0.014,
+    "oracle_wall_ms": 0.005,
+    "sum_self_ms": 0.014,
+    "oracle_sum_self_ms": 0.005,
+    "critical_path_ms": 0.014,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 2,
+    "agree": {
+     "span_count": true,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/unbalanced-args.json",
+    "bytes": 304,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 2,
+    "wall_ms": 0.01,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.01,
+    "oracle_sum_self_ms": 0.01,
+    "critical_path_ms": 0.01,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/unbalanced-name.json",
+    "bytes": 246,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 2,
+    "wall_ms": 0.01,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.01,
+    "oracle_sum_self_ms": 0.01,
+    "critical_path_ms": 0.01,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/x-events-matching-end.json",
+    "bytes": 663,
+    "format": "chrome",
+    "oracle_spans": 9,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 9,
+    "wall_ms": 0.02,
+    "oracle_wall_ms": 0.02,
+    "sum_self_ms": 0.02,
+    "oracle_sum_self_ms": 0.02,
+    "critical_path_ms": 0.02,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/x-events-matching-start.json",
+    "bytes": 662,
+    "format": "chrome",
+    "oracle_spans": 9,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 9,
+    "wall_ms": 0.02,
+    "oracle_wall_ms": 0.02,
+    "sum_self_ms": 0.02,
+    "oracle_sum_self_ms": 0.02,
+    "critical_path_ms": 0.02,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "jlfwong/speedscope",
+    "path": "sample/profiles/trace-event/zero-duration-events.json",
+    "bytes": 413,
+    "format": "chrome",
+    "oracle_spans": 4,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 4,
+    "wall_ms": 0.01,
+    "oracle_wall_ms": 0.01,
+    "sum_self_ms": 0.01,
+    "oracle_sum_self_ms": 0.01,
+    "critical_path_ms": 0.01,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/async_begin_end.json",
+    "bytes": 2728,
+    "format": "chrome",
+    "oracle_spans": 3,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 3,
+    "wall_ms": 0.23,
+    "oracle_wall_ms": 0.23,
+    "sum_self_ms": 0.18,
+    "oracle_sum_self_ms": 0.18,
+    "critical_path_ms": 0.13,
+    "idle_ms": 0.05,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/battor_chrome.json",
+    "bytes": 19815139,
+    "format": "chrome",
+    "oracle_spans": 82178,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 82178,
+    "wall_ms": 15731.353,
+    "oracle_wall_ms": 15731.353,
+    "sum_self_ms": 7035.358018,
+    "oracle_sum_self_ms": 6793.746,
+    "critical_path_ms": 0.059,
+    "idle_ms": 11247.552,
+    "parse_s": 0.37,
+    "analyze_s": 3.159,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/big_trace.json",
+    "bytes": 237341,
+    "format": "chrome",
+    "oracle_spans": 933,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 522,
+    "wall_ms": 3616.893,
+    "oracle_wall_ms": 3616.893,
+    "sum_self_ms": 1108.823,
+    "oracle_sum_self_ms": 1061.022,
+    "critical_path_ms": 12.74,
+    "idle_ms": 3010.879,
+    "parse_s": 0.003,
+    "analyze_s": 0.001,
+    "warnings": 411,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/chromeos_system_trace.json",
+    "bytes": 14857,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/dashboard_test_points.json",
+    "bytes": 8026,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/display-item-list.json",
+    "bytes": 1032187,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/flow.json",
+    "bytes": 690902,
+    "format": "chrome",
+    "oracle_spans": 1622,
+    "oracle_notes": {
+     "b_without_e": 3
+    },
+    "status": "parsed",
+    "spans": 1625,
+    "wall_ms": 8589.29,
+    "oracle_wall_ms": 8581.699,
+    "sum_self_ms": 5647.535,
+    "oracle_sum_self_ms": 777.96,
+    "critical_path_ms": 4960.013,
+    "idle_ms": 3135.161,
+    "parse_s": 0.005,
+    "analyze_s": 0.007,
+    "warnings": 3,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/flow_big.json",
+    "bytes": 10962349,
+    "format": "chrome",
+    "oracle_spans": 30249,
+    "oracle_notes": {
+     "e_without_b": 1,
+     "b_without_e": 7
+    },
+    "status": "parsed",
+    "spans": 30256,
+    "wall_ms": 11913.498,
+    "oracle_wall_ms": 11913.478,
+    "sum_self_ms": 11089.602001,
+    "oracle_sum_self_ms": 3309.056,
+    "critical_path_ms": 8492.63,
+    "idle_ms": 3187.664,
+    "parse_s": 0.2,
+    "analyze_s": 0.522,
+    "warnings": 8,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/flow_simple.json",
+    "bytes": 2017,
+    "format": "chrome",
+    "oracle_spans": 5,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 5,
+    "wall_ms": 3.731,
+    "oracle_wall_ms": 3.731,
+    "sum_self_ms": 1.02,
+    "oracle_sum_self_ms": 1.02,
+    "critical_path_ms": 0.531,
+    "idle_ms": 3.08,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/fuchsia_trace.json.gz",
+    "bytes": 18803466,
+    "format": "chrome",
+    "oracle_spans": 66373,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 65818,
+    "wall_ms": 2552.647203,
+    "oracle_wall_ms": 2552.647204,
+    "sum_self_ms": 943.580388,
+    "oracle_sum_self_ms": 816.496383,
+    "critical_path_ms": 0.025656,
+    "idle_ms": 2006.005581,
+    "parse_s": 0.257,
+    "analyze_s": 2.482,
+    "warnings": 555,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/fuchsia_with_images.json",
+    "bytes": 4758251,
+    "format": "chrome",
+    "oracle_spans": 18127,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 17782,
+    "wall_ms": 29992.29932,
+    "oracle_wall_ms": 29992.299319,
+    "sum_self_ms": 5974.985469,
+    "oracle_sum_self_ms": 5971.117797,
+    "critical_path_ms": 0.008476,
+    "idle_ms": 25441.714429,
+    "parse_s": 0.061,
+    "analyze_s": 0.091,
+    "warnings": 345,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/google_cloud_trace.json",
+    "bytes": 1303,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/google_highlight.json",
+    "bytes": 1779424,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/gpu_state_trace.json",
+    "bytes": 678,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/huge_trace.json",
+    "bytes": 13246074,
+    "format": "chrome",
+    "oracle_spans": 53222,
+    "oracle_notes": {
+     "e_without_b": 1,
+     "b_without_e": 1
+    },
+    "status": "parsed",
+    "spans": 49230,
+    "wall_ms": 42530.648,
+    "oracle_wall_ms": 42530.648,
+    "sum_self_ms": 47110.216,
+    "oracle_sum_self_ms": 25375.261,
+    "critical_path_ms": 35929.853,
+    "idle_ms": 5722.968,
+    "parse_s": 0.245,
+    "analyze_s": 3.569,
+    "warnings": 3995,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/instance_counters.json",
+    "bytes": 1359,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 2,
+    "wall_ms": 0.107,
+    "oracle_wall_ms": 0.107,
+    "sum_self_ms": 0.038,
+    "oracle_sum_self_ms": 0.038,
+    "critical_path_ms": 0.002,
+    "idle_ms": 0.069,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/instant_events.json",
+    "bytes": 1861,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/layout_trees.json.gz",
+    "bytes": 86866567,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/lthi_cats.json.gz",
+    "bytes": 29425524,
+    "format": "chrome",
+    "oracle_spans": 56050,
+    "oracle_notes": {
+     "x_without_dur": 13,
+     "e_without_b": 1,
+     "b_without_e": 1
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/main_thread_has_unclosed_slices.json",
+    "bytes": 497228,
+    "format": "chrome",
+    "oracle_spans": 1680,
+    "oracle_notes": {
+     "b_without_e": 4
+    },
+    "status": "parsed",
+    "spans": 1643,
+    "wall_ms": 5051.809,
+    "oracle_wall_ms": 5003.01,
+    "sum_self_ms": 20073.294,
+    "oracle_sum_self_ms": 7537.025,
+    "critical_path_ms": 5051.809,
+    "idle_ms": 0,
+    "parse_s": 0.005,
+    "analyze_s": 0.054,
+    "warnings": 45,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/memory_dumps.json",
+    "bytes": 32848071,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/multiple_input_latency.json",
+    "bytes": 3613627,
+    "format": "chrome",
+    "oracle_spans": 8011,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 8011,
+    "wall_ms": 17916.445,
+    "oracle_wall_ms": 17916.445,
+    "sum_self_ms": 864.841,
+    "oracle_sum_self_ms": 864.841,
+    "critical_path_ms": 1.669,
+    "idle_ms": 17078.624979,
+    "parse_s": 0.021,
+    "analyze_s": 0.059,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/nanoseconds.json",
+    "bytes": 1075,
+    "format": "chrome",
+    "oracle_spans": 8,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 8,
+    "wall_ms": 0.003021,
+    "oracle_wall_ms": 0.003021,
+    "sum_self_ms": 0.00202,
+    "oracle_sum_self_ms": 0.00202,
+    "critical_path_ms": 4e-06,
+    "idle_ms": 0.001001,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/nestable_async.json",
+    "bytes": 3490,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/nestable_async_annotation.json",
+    "bytes": 4135,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/perf_sampling_trace.json",
+    "bytes": 5419551,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/perf_sampling_trace_with_trace_events.json.gz",
+    "bytes": 11932681,
+    "format": "chrome",
+    "oracle_spans": 39553,
+    "oracle_notes": {
+     "x_without_dur": 18
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/picture_trace.json",
+    "bytes": 1882,
+    "format": "chrome",
+    "oracle_spans": 1,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 1,
+    "wall_ms": 1000.0,
+    "oracle_wall_ms": 1000.0,
+    "sum_self_ms": 1000.0,
+    "oracle_sum_self_ms": 1000.0,
+    "critical_path_ms": 1000.0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/quads.json",
+    "bytes": 941649,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/quads_with_render_passes.json",
+    "bytes": 40261,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/repaints_on_scroll_region.json",
+    "bytes": 9616749,
+    "format": "chrome",
+    "oracle_spans": 11864,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 11864,
+    "wall_ms": 3643.347,
+    "oracle_wall_ms": 3643.347,
+    "sum_self_ms": 899.431,
+    "oracle_sum_self_ms": 899.431,
+    "critical_path_ms": 0.003,
+    "idle_ms": 3086.381,
+    "parse_s": 0.075,
+    "analyze_s": 0.089,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/simple_trace.json",
+    "bytes": 4735,
+    "format": "chrome",
+    "oracle_spans": 12,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 12,
+    "wall_ms": 0.052,
+    "oracle_wall_ms": 0.052,
+    "sum_self_ms": 0.076,
+    "oracle_sum_self_ms": 0.066,
+    "critical_path_ms": 0.01,
+    "idle_ms": 0.006,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/tall_trace.json",
+    "bytes": 3685,
+    "format": "chrome",
+    "oracle_spans": 18,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 18,
+    "wall_ms": 0.022,
+    "oracle_wall_ms": 0.022,
+    "sum_self_ms": 0.127,
+    "oracle_sum_self_ms": 0.127,
+    "critical_path_ms": 0.008,
+    "idle_ms": 0.007,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/tcmalloc_multi_renderer.json",
+    "bytes": 10555630,
+    "format": "chrome",
+    "oracle_spans": 38615,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 38615,
+    "wall_ms": 45384.185,
+    "oracle_wall_ms": 45384.185,
+    "sum_self_ms": 2878.828,
+    "oracle_sum_self_ms": 2878.828,
+    "critical_path_ms": 2.018,
+    "idle_ms": 43117.215,
+    "parse_s": 0.214,
+    "analyze_s": 0.389,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/tcmalloc_trace.json",
+    "bytes": 1357716,
+    "format": "chrome",
+    "oracle_spans": 2639,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 2639,
+    "wall_ms": 37356.469,
+    "oracle_wall_ms": 37356.469,
+    "sum_self_ms": 2160.805,
+    "oracle_sum_self_ms": 2160.805,
+    "critical_path_ms": 0.006,
+    "idle_ms": 35198.52,
+    "parse_s": 0.009,
+    "analyze_s": 0.007,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/theverge_trace.json",
+    "bytes": 54370856,
+    "format": "chrome",
+    "oracle_spans": 27112,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 27112,
+    "wall_ms": 8243.954,
+    "oracle_wall_ms": 8243.954,
+    "sum_self_ms": 6023.627,
+    "oracle_sum_self_ms": 6023.627,
+    "critical_path_ms": 0.025,
+    "idle_ms": 2983.991,
+    "parse_s": 0.103,
+    "analyze_s": 0.438,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/thread_time_visualisation.json.gz",
+    "bytes": 8337641,
+    "format": "chrome",
+    "oracle_spans": 40523,
+    "oracle_notes": {
+     "x_without_dur": 2,
+     "b_without_e": 1
+    },
+    "status": "parsed",
+    "spans": 40524,
+    "wall_ms": 9927.582,
+    "oracle_wall_ms": 9927.582,
+    "sum_self_ms": 5297.924,
+    "oracle_sum_self_ms": 4714.228,
+    "critical_path_ms": 2.502,
+    "idle_ms": 6978.373,
+    "parse_s": 0.214,
+    "analyze_s": 0.674,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/trace-with-bad-world-bounds.json",
+    "bytes": 92539,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/traceviewify.json",
+    "bytes": 342588,
+    "format": "chrome",
+    "oracle_spans": 656,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 656,
+    "wall_ms": 4425.7,
+    "oracle_wall_ms": 4425.7,
+    "sum_self_ms": 4425.700051,
+    "oracle_sum_self_ms": 4425.7,
+    "critical_path_ms": 79.503593,
+    "idle_ms": 0.0,
+    "parse_s": 0.002,
+    "analyze_s": 0.003,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/trivial_trace.json",
+    "bytes": 374,
+    "format": "chrome",
+    "oracle_spans": 2,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 2,
+    "wall_ms": 0.107,
+    "oracle_wall_ms": 0.107,
+    "sum_self_ms": 0.038,
+    "oracle_sum_self_ms": 0.038,
+    "critical_path_ms": 0.002,
+    "idle_ms": 0.069,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/v8_runtime_call_stats.json",
+    "bytes": 351933,
+    "format": "chrome",
+    "oracle_spans": 1305,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 1305,
+    "wall_ms": 2267.407,
+    "oracle_wall_ms": 2267.407,
+    "sum_self_ms": 524.628,
+    "oracle_sum_self_ms": 483.645,
+    "critical_path_ms": 0.077,
+    "idle_ms": 1825.501,
+    "parse_s": 0.004,
+    "analyze_s": 0.003,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/webview.json.gz",
+    "bytes": 2121314,
+    "format": "chrome",
+    "oracle_spans": 8609,
+    "oracle_notes": {
+     "x_without_dur": 1
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/windows_etw_cswitch.json",
+    "bytes": 4822773,
+    "format": "chrome",
+    "oracle_spans": 3618,
+    "oracle_notes": {
+     "x_without_dur": 4
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/wtf.json",
+    "bytes": 7821178,
+    "format": "chrome",
+    "oracle_spans": 1047,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 1047,
+    "wall_ms": 1935.3,
+    "oracle_wall_ms": 1935.3,
+    "sum_self_ms": 7.442,
+    "oracle_sum_self_ms": 7.442,
+    "critical_path_ms": 0.042,
+    "idle_ms": 1927.858,
+    "parse_s": 0.004,
+    "analyze_s": 0.003,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "catapult-project/catapult",
+    "path": "tracing/test_data/x_event_trace.json",
+    "bytes": 610838,
+    "format": "chrome",
+    "oracle_spans": 3241,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 3241,
+    "wall_ms": 1652.495,
+    "oracle_wall_ms": 1652.495,
+    "sum_self_ms": 517.645,
+    "oracle_sum_self_ms": 502.785,
+    "critical_path_ms": 0.031,
+    "idle_ms": 1290.892,
+    "parse_s": 0.008,
+    "analyze_s": 0.009,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/amp/trace.json.gz",
+    "bytes": 12265258,
+    "format": "chrome",
+    "oracle_spans": 30997,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 30997,
+    "wall_ms": 5107.866,
+    "oracle_wall_ms": 5107.866,
+    "sum_self_ms": 1852.57,
+    "oracle_sum_self_ms": 1850.888,
+    "critical_path_ms": 0.027,
+    "idle_ms": 3601.57,
+    "parse_s": 0.114,
+    "analyze_s": 0.716,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/animation/trace.json.gz",
+    "bytes": 7131046,
+    "format": "chrome",
+    "oracle_spans": 13791,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 13791,
+    "wall_ms": 2354.929,
+    "oracle_wall_ms": 2354.929,
+    "sum_self_ms": 1600.969,
+    "oracle_sum_self_ms": 1600.622,
+    "critical_path_ms": 0.012,
+    "idle_ms": 1369.828,
+    "parse_s": 0.075,
+    "analyze_s": 0.208,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/blocking-time/trace.json.gz",
+    "bytes": 1261430,
+    "format": "chrome",
+    "oracle_spans": 4379,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/cnn/trace.json.gz",
+    "bytes": 128427091,
+    "format": "chrome",
+    "oracle_spans": 437401,
+    "oracle_notes": {
+     "b_without_e": 12
+    },
+    "status": "parsed",
+    "spans": 437413,
+    "wall_ms": 45015.05,
+    "oracle_wall_ms": 45015.047,
+    "sum_self_ms": 21472.311998,
+    "oracle_sum_self_ms": 21314.883,
+    "critical_path_ms": 1.2,
+    "idle_ms": 32005.839,
+    "parse_s": 2.631,
+    "analyze_s": 130.608,
+    "warnings": 12,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/iframe/trace.json",
+    "bytes": 1284358,
+    "format": "chrome",
+    "oracle_spans": 4868,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "parsed",
+    "spans": 4869,
+    "wall_ms": 13654.597,
+    "oracle_wall_ms": 13654.597,
+    "sum_self_ms": 794.45,
+    "oracle_sum_self_ms": 792.455,
+    "critical_path_ms": 0.023,
+    "idle_ms": 12923.277,
+    "parse_s": 0.012,
+    "analyze_s": 0.025,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/intercom-widget/trace.json.gz",
+    "bytes": 4607242,
+    "format": "chrome",
+    "oracle_spans": 13507,
+    "oracle_notes": {
+     "b_without_e": 3
+    },
+    "status": "parsed",
+    "spans": 13510,
+    "wall_ms": 4970.756,
+    "oracle_wall_ms": 4970.756,
+    "sum_self_ms": 1270.229,
+    "oracle_sum_self_ms": 1262.61,
+    "critical_path_ms": 103.807,
+    "idle_ms": 3999.927,
+    "parse_s": 0.037,
+    "analyze_s": 0.171,
+    "warnings": 3,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/lr/trace.json.gz",
+    "bytes": 9696246,
+    "format": "chrome",
+    "oracle_spans": 12491,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 12491,
+    "wall_ms": 5589.912,
+    "oracle_wall_ms": 5589.912,
+    "sum_self_ms": 2514.719,
+    "oracle_sum_self_ms": 2514.565,
+    "critical_path_ms": 0.022,
+    "idle_ms": 3827.858,
+    "parse_s": 0.063,
+    "analyze_s": 0.11,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/paul/trace.json",
+    "bytes": 5835782,
+    "format": "chrome",
+    "oracle_spans": 14564,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 14564,
+    "wall_ms": 3481.952,
+    "oracle_wall_ms": 3481.952,
+    "sum_self_ms": 546.926,
+    "oracle_sum_self_ms": 544.883,
+    "critical_path_ms": 0.031,
+    "idle_ms": 3067.302,
+    "parse_s": 0.04,
+    "analyze_s": 0.149,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/perflog/trace.json",
+    "bytes": 2051,
+    "format": "chrome",
+    "oracle_spans": 1,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 1,
+    "wall_ms": 50.0,
+    "oracle_wall_ms": 50.0,
+    "sum_self_ms": 50.0,
+    "oracle_sum_self_ms": 50.0,
+    "critical_path_ms": 50.0,
+    "idle_ms": 0,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/progressive-app/trace.json",
+    "bytes": 46682445,
+    "format": "chrome",
+    "oracle_spans": 89134,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "parsed",
+    "spans": 89135,
+    "wall_ms": 11308.237,
+    "oracle_wall_ms": 11308.237,
+    "sum_self_ms": 16361.487,
+    "oracle_sum_self_ms": 5235.637,
+    "critical_path_ms": 11129.038,
+    "idle_ms": 148.275,
+    "parse_s": 0.422,
+    "analyze_s": 6.039,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/redirect/trace.json",
+    "bytes": 9372230,
+    "format": "chrome",
+    "oracle_spans": 32591,
+    "oracle_notes": {
+     "b_without_e": 2
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/render-blocking/trace.json",
+    "bytes": 778504,
+    "format": "chrome",
+    "oracle_spans": 2657,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "parsed",
+    "spans": 2658,
+    "wall_ms": 2349.125,
+    "oracle_wall_ms": 2349.125,
+    "sum_self_ms": 88.798,
+    "oracle_sum_self_ms": 88.153,
+    "critical_path_ms": 0.188,
+    "idle_ms": 2284.209,
+    "parse_s": 0.007,
+    "analyze_s": 0.007,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/speedindex-1ms/trace.json.gz",
+    "bytes": 8653025,
+    "format": "chrome",
+    "oracle_spans": 13420,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 13420,
+    "wall_ms": 2825.075,
+    "oracle_wall_ms": 2825.075,
+    "sum_self_ms": 1331.595,
+    "oracle_sum_self_ms": 1330.33,
+    "critical_path_ms": 0.015,
+    "idle_ms": 1657.102,
+    "parse_s": 0.033,
+    "analyze_s": 0.185,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/user-timing/trace.json",
+    "bytes": 507982,
+    "format": "chrome",
+    "oracle_spans": 1686,
+    "oracle_notes": {
+     "b_without_e": 3
+    },
+    "status": "parsed",
+    "spans": 1689,
+    "wall_ms": 2208.53,
+    "oracle_wall_ms": 2208.527,
+    "sum_self_ms": 584.845,
+    "oracle_sum_self_ms": 583.837,
+    "critical_path_ms": 1.995,
+    "idle_ms": 1682.642,
+    "parse_s": 0.004,
+    "analyze_s": 0.016,
+    "warnings": 3,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/artifacts/video-embed/trace.json.gz",
+    "bytes": 11648993,
+    "format": "chrome",
+    "oracle_spans": 27458,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 27458,
+    "wall_ms": 3514.442,
+    "oracle_wall_ms": 3514.442,
+    "sum_self_ms": 1996.704,
+    "oracle_sum_self_ms": 1990.405,
+    "critical_path_ms": 0.012,
+    "idle_ms": 2203.9,
+    "parse_s": 0.091,
+    "analyze_s": 0.564,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/airhorner_no_fcp.json",
+    "bytes": 1889,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/amp-m86.devtoolslog.json",
+    "bytes": 533967,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/amp-m86.trace.json",
+    "bytes": 3765009,
+    "format": "chrome",
+    "oracle_spans": 15164,
+    "oracle_notes": {
+     "b_without_e": 12
+    },
+    "status": "parsed",
+    "spans": 15176,
+    "wall_ms": 4779.6,
+    "oracle_wall_ms": 4779.6,
+    "sum_self_ms": 23308.215,
+    "oracle_sum_self_ms": 2078.755,
+    "critical_path_ms": 2061.737,
+    "idle_ms": 2182.195,
+    "parse_s": 0.039,
+    "analyze_s": 0.235,
+    "warnings": 12,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/backgrounded-tab-missing-paints.json",
+    "bytes": 5029,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/bad-nav-start-ts.json",
+    "bytes": 742497,
+    "format": "chrome",
+    "oracle_spans": 2452,
+    "oracle_notes": {
+     "x_without_dur": 2
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/cpu-profiler-m86.trace.json",
+    "bytes": 571399,
+    "format": "chrome",
+    "oracle_spans": 38,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 38,
+    "wall_ms": 5830.406,
+    "oracle_wall_ms": 5830.406,
+    "sum_self_ms": 4219.89,
+    "oracle_sum_self_ms": 4219.89,
+    "critical_path_ms": 1.417,
+    "idle_ms": 1610.516,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/cutoff-load-m83.devtoolslog.json",
+    "bytes": 34082,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/cutoff-load-m83.trace.json",
+    "bytes": 531826,
+    "format": "chrome",
+    "oracle_spans": 3129,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "parsed",
+    "spans": 3130,
+    "wall_ms": 1513.615,
+    "oracle_wall_ms": 1513.615,
+    "sum_self_ms": 375.443,
+    "oracle_sum_self_ms": 347.148,
+    "critical_path_ms": 28.295,
+    "idle_ms": 1221.243,
+    "parse_s": 0.007,
+    "analyze_s": 0.011,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/frame-metrics-m89.devtools.log.json",
+    "bytes": 15621,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/frame-metrics-m89.json",
+    "bytes": 117510,
+    "format": "chrome",
+    "oracle_spans": 147,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 147,
+    "wall_ms": 5948.457,
+    "oracle_wall_ms": 5948.457,
+    "sum_self_ms": 183.312,
+    "oracle_sum_self_ms": 183.312,
+    "critical_path_ms": 2.821,
+    "idle_ms": 5765.145,
+    "parse_s": 0.0,
+    "analyze_s": 0.001,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/frame-metrics-m90.devtools.log.json",
+    "bytes": 16421,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/frame-metrics-m90.json",
+    "bytes": 70762,
+    "format": "chrome",
+    "oracle_spans": 126,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 126,
+    "wall_ms": 14059.289,
+    "oracle_wall_ms": 14059.289,
+    "sum_self_ms": 550.422,
+    "oracle_sum_self_ms": 550.422,
+    "critical_path_ms": 1.912,
+    "idle_ms": 13508.867,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/jumpy-cls-m90.devtoolslog.json",
+    "bytes": 9614,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/jumpy-cls-m90.json",
+    "bytes": 174601,
+    "format": "chrome",
+    "oracle_spans": 99,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 99,
+    "wall_ms": 9482.987,
+    "oracle_wall_ms": 9482.987,
+    "sum_self_ms": 455.263,
+    "oracle_sum_self_ms": 455.263,
+    "critical_path_ms": 1.128,
+    "idle_ms": 9027.724,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/lcp-m78.devtools.log.json",
+    "bytes": 273424,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/lcp-m78.json",
+    "bytes": 250511,
+    "format": "chrome",
+    "oracle_spans": 176,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 176,
+    "wall_ms": 7416.058,
+    "oracle_wall_ms": 7416.058,
+    "sum_self_ms": 1459.813,
+    "oracle_sum_self_ms": 1451.356,
+    "critical_path_ms": 2.001,
+    "idle_ms": 5972.446,
+    "parse_s": 0.0,
+    "analyze_s": 0.001,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/load.json",
+    "bytes": 1880920,
+    "format": "chrome",
+    "oracle_spans": 7828,
+    "oracle_notes": {
+     "x_without_dur": 8
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/no-tracingstarted-m74.json",
+    "bytes": 399528,
+    "format": "chrome",
+    "oracle_spans": 1650,
+    "oracle_notes": {
+     "x_without_dur": 3
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/no_fmp_event.json",
+    "bytes": 1911,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/no_navstart_event.json",
+    "bytes": 1670,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/pid-change.json",
+    "bytes": 2070516,
+    "format": "chrome",
+    "oracle_spans": 7651,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 7651,
+    "wall_ms": 8197.758,
+    "oracle_wall_ms": 8197.758,
+    "sum_self_ms": 5121.653,
+    "oracle_sum_self_ms": 5121.653,
+    "critical_path_ms": 0.172,
+    "idle_ms": 4515.149,
+    "parse_s": 0.019,
+    "analyze_s": 0.023,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/progressive-app-m60.devtools.log.json",
+    "bytes": 405782,
+    "status": "out_of_scope"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/progressive-app-m60.json",
+    "bytes": 5848335,
+    "format": "chrome",
+    "oracle_spans": 21677,
+    "oracle_notes": {
+     "x_without_dur": 17
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/progressive-app.json",
+    "bytes": 2981464,
+    "format": "chrome",
+    "oracle_spans": 8666,
+    "oracle_notes": {
+     "x_without_dur": 13
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/threeframes-blank_content_more.json",
+    "bytes": 56791,
+    "format": "chrome",
+    "oracle_spans": 4,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 4,
+    "wall_ms": 4000.373,
+    "oracle_wall_ms": 4000.373,
+    "sum_self_ms": 0.562,
+    "oracle_sum_self_ms": 0.562,
+    "critical_path_ms": 0.373,
+    "idle_ms": 3999.811,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/timespan-responsiveness-m103.trace.json",
+    "bytes": 248030,
+    "format": "chrome",
+    "oracle_spans": 280,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 280,
+    "wall_ms": 4745.449,
+    "oracle_wall_ms": 4745.449,
+    "sum_self_ms": 1991.076,
+    "oracle_sum_self_ms": 1991.076,
+    "critical_path_ms": 0.006,
+    "idle_ms": 2754.373,
+    "parse_s": 0.001,
+    "analyze_s": 0.001,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/timespan-trace-m91.json",
+    "bytes": 13192,
+    "format": "chrome",
+    "oracle_spans": 7,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 7,
+    "wall_ms": 1607.433,
+    "oracle_wall_ms": 1607.433,
+    "sum_self_ms": 1104.14,
+    "oracle_sum_self_ms": 1104.14,
+    "critical_path_ms": 1004.488,
+    "idle_ms": 503.293,
+    "parse_s": 0.0,
+    "analyze_s": 0.0,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "GoogleChrome/lighthouse",
+    "path": "core/test/fixtures/traces/tracingstarted-after-navstart.json",
+    "bytes": 1082133,
+    "format": "chrome",
+    "oracle_spans": 2189,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 2161,
+    "wall_ms": 649.095,
+    "oracle_wall_ms": 649.095,
+    "sum_self_ms": 580.512,
+    "oracle_sum_self_ms": 555.466,
+    "critical_path_ms": 0.04,
+    "idle_ms": 194.704,
+    "parse_s": 0.007,
+    "analyze_s": 0.006,
+    "warnings": 28,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/about-blank-first.json.gz",
+    "bytes": 6249868,
+    "format": "chrome",
+    "oracle_spans": 23455,
+    "oracle_notes": {
+     "b_without_e": 2
+    },
+    "status": "parsed",
+    "spans": 23457,
+    "wall_ms": 2146.362,
+    "oracle_wall_ms": 2146.215,
+    "sum_self_ms": 610.975042,
+    "oracle_sum_self_ms": 597.895,
+    "critical_path_ms": 0.138,
+    "idle_ms": 1789.782,
+    "parse_s": 0.096,
+    "analyze_s": 0.211,
+    "warnings": 2,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/cached-request-unpkg.json.gz",
+    "bytes": 4019400,
+    "format": "chrome",
+    "oracle_spans": 11242,
+    "oracle_notes": {
+     "b_without_e": 3
+    },
+    "status": "parsed",
+    "spans": 11245,
+    "wall_ms": 3159.378,
+    "oracle_wall_ms": 3159.349,
+    "sum_self_ms": 852.076,
+    "oracle_sum_self_ms": 844.127,
+    "critical_path_ms": 0.013,
+    "idle_ms": 2548.127,
+    "parse_s": 0.048,
+    "analyze_s": 0.117,
+    "warnings": 3,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/cls-multiple-frames.json.gz",
+    "bytes": 6072764,
+    "format": "chrome",
+    "oracle_spans": 20074,
+    "oracle_notes": {
+     "b_without_e": 13
+    },
+    "status": "parsed",
+    "spans": 20087,
+    "wall_ms": 18949.356,
+    "oracle_wall_ms": 18949.351,
+    "sum_self_ms": 43182.435,
+    "oracle_sum_self_ms": 1517.5,
+    "critical_path_ms": 6052.347,
+    "idle_ms": 12057.351,
+    "parse_s": 0.074,
+    "analyze_s": 0.478,
+    "warnings": 13,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/display-item-list-instant-snapshot.json.gz",
+    "bytes": 928,
+    "format": "chrome",
+    "oracle_spans": 0,
+    "oracle_notes": {},
+    "status": "no_duration_events"
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/enhanced-paul.json.gz",
+    "bytes": 11586483,
+    "format": "chrome",
+    "oracle_spans": 26065,
+    "oracle_notes": {
+     "b_without_e": 3
+    },
+    "status": "parsed",
+    "spans": 26068,
+    "wall_ms": 4996.428,
+    "oracle_wall_ms": 4996.412,
+    "sum_self_ms": 1141.665,
+    "oracle_sum_self_ms": 1135.086,
+    "critical_path_ms": 0.022,
+    "idle_ms": 4258.878,
+    "parse_s": 0.123,
+    "analyze_s": 0.371,
+    "warnings": 3,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/forced-reflow.json.gz",
+    "bytes": 98963100,
+    "format": "chrome",
+    "oracle_spans": 344462,
+    "oracle_notes": {
+     "b_without_e": 18
+    },
+    "status": "parsed",
+    "spans": 344479,
+    "wall_ms": 5894.245,
+    "oracle_wall_ms": 5894.245,
+    "sum_self_ms": 16989.596955,
+    "oracle_sum_self_ms": 16840.337,
+    "critical_path_ms": 2247.921,
+    "idle_ms": 1161.818,
+    "parse_s": 2.725,
+    "analyze_s": 54.987,
+    "warnings": 19,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/image-delivery.json.gz",
+    "bytes": 12007706,
+    "format": "chrome",
+    "oracle_spans": 27984,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 27984,
+    "wall_ms": 5759.004,
+    "oracle_wall_ms": 5759.004,
+    "sum_self_ms": 1996.503,
+    "oracle_sum_self_ms": 1996.292,
+    "critical_path_ms": 0.004,
+    "idle_ms": 4484.126,
+    "parse_s": 0.077,
+    "analyze_s": 0.47,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/lantern/paul/trace.json.gz",
+    "bytes": 5835782,
+    "format": "chrome",
+    "oracle_spans": 14564,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 14564,
+    "wall_ms": 3481.952,
+    "oracle_wall_ms": 3481.952,
+    "sum_self_ms": 546.926,
+    "oracle_sum_self_ms": 544.883,
+    "critical_path_ms": 0.031,
+    "idle_ms": 3067.302,
+    "parse_s": 0.057,
+    "analyze_s": 0.156,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/layout-shifts-root-causes.json.gz",
+    "bytes": 2719832,
+    "format": "chrome",
+    "oracle_spans": 5910,
+    "oracle_notes": {
+     "x_without_dur": 22,
+     "b_without_e": 1
+    },
+    "status": "parsed",
+    "spans": 5911,
+    "wall_ms": 5713.23,
+    "oracle_wall_ms": 5713.23,
+    "sum_self_ms": 5179.94,
+    "oracle_sum_self_ms": 5179.066,
+    "critical_path_ms": 2.256,
+    "idle_ms": 2787.159,
+    "parse_s": 0.017,
+    "analyze_s": 0.035,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/lcp-late-paint-event.json.gz",
+    "bytes": 22656424,
+    "format": "chrome",
+    "oracle_spans": 29307,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/long-task-from-worker-thread.json.gz",
+    "bytes": 752454,
+    "format": "chrome",
+    "oracle_spans": 2221,
+    "oracle_notes": {
+     "x_without_dur": 16,
+     "b_without_e": 2
+    },
+    "status": "parsed",
+    "spans": 2223,
+    "wall_ms": 2707.947,
+    "oracle_wall_ms": 2707.676,
+    "sum_self_ms": 1136.55,
+    "oracle_sum_self_ms": 1136.482,
+    "critical_path_ms": 0.068,
+    "idle_ms": 1618.062,
+    "parse_s": 0.006,
+    "analyze_s": 0.012,
+    "warnings": 2,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/multi-frame-dom-stats.json.gz",
+    "bytes": 11819588,
+    "format": "chrome",
+    "oracle_spans": 33109,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/multiple-top-level-renderers.json.gz",
+    "bytes": 9490400,
+    "format": "chrome",
+    "oracle_spans": 35180,
+    "oracle_notes": {
+     "b_without_e": 51
+    },
+    "status": "parsed",
+    "spans": 35231,
+    "wall_ms": 6197.64,
+    "oracle_wall_ms": 6197.536,
+    "sum_self_ms": 99476.372,
+    "oracle_sum_self_ms": 1695.839,
+    "critical_path_ms": 6179.176,
+    "idle_ms": 1.581,
+    "parse_s": 0.139,
+    "analyze_s": 1.398,
+    "warnings": 51,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/one-second-interaction.json.gz",
+    "bytes": 1628046,
+    "format": "chrome",
+    "oracle_spans": 4225,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 4225,
+    "wall_ms": 3346.298,
+    "oracle_wall_ms": 3346.298,
+    "sum_self_ms": 1191.408,
+    "oracle_sum_self_ms": 1191.408,
+    "critical_path_ms": 0.008,
+    "idle_ms": 2206.408,
+    "parse_s": 0.01,
+    "analyze_s": 0.019,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": true
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/react-console-timestamp.json.gz",
+    "bytes": 21426481,
+    "format": "chrome",
+    "oracle_spans": 55448,
+    "oracle_notes": {
+     "b_without_e": 14
+    },
+    "status": "parsed",
+    "spans": 55462,
+    "wall_ms": 2333.897,
+    "oracle_wall_ms": 2333.801,
+    "sum_self_ms": 2060.260003,
+    "oracle_sum_self_ms": 957.483,
+    "critical_path_ms": 1044.188,
+    "idle_ms": 976.837,
+    "parse_s": 0.372,
+    "analyze_s": 0.986,
+    "warnings": 14,
+    "agree": {
+     "span_count": false,
+     "wall": false,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/reload-and-trace-page.json.gz",
+    "bytes": 527838,
+    "format": "chrome",
+    "oracle_spans": 1414,
+    "oracle_notes": {
+     "b_without_e": 6
+    },
+    "status": "parsed",
+    "spans": 1420,
+    "wall_ms": 5174.137,
+    "oracle_wall_ms": 5174.132,
+    "sum_self_ms": 25221.5,
+    "oracle_sum_self_ms": 188.919,
+    "critical_path_ms": 5011.409,
+    "idle_ms": 69.087,
+    "parse_s": 0.003,
+    "analyze_s": 0.003,
+    "warnings": 6,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/scheduler-post-task.json.gz",
+    "bytes": 1331243,
+    "format": "chrome",
+    "oracle_spans": 3537,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/slow-interaction-keydown.json.gz",
+    "bytes": 2969360,
+    "format": "chrome",
+    "oracle_spans": 6283,
+    "oracle_notes": {
+     "b_without_e": 2
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/timings-track.json.gz",
+    "bytes": 8447071,
+    "format": "chrome",
+    "oracle_spans": 8778,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "parsed",
+    "spans": 8779,
+    "wall_ms": 3161.636,
+    "oracle_wall_ms": 3161.636,
+    "sum_self_ms": 2651.748,
+    "oracle_sum_self_ms": 2651.675,
+    "critical_path_ms": 0.197,
+    "idle_ms": 709.95,
+    "parse_s": 0.027,
+    "analyze_s": 0.055,
+    "warnings": 1,
+    "agree": {
+     "span_count": false,
+     "wall": true,
+     "sum_self": false
+    }
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/user-timings.json.gz",
+    "bytes": 1626539,
+    "format": "chrome",
+    "oracle_spans": 6414,
+    "oracle_notes": {
+     "b_without_e": 1
+    },
+    "status": "failed",
+    "reason": "ValueError",
+    "detail": "min() iterable argument is empty"
+   },
+   {
+    "repo": "ChromeDevTools/devtools-frontend",
+    "path": "front_end/panels/timeline/fixtures/traces/web-dev-with-advanced-instrumentation.json.gz",
+    "bytes": 95792625,
+    "format": "chrome",
+    "oracle_spans": 74272,
+    "oracle_notes": {},
+    "status": "parsed",
+    "spans": 74272,
+    "wall_ms": 9050.107,
+    "oracle_wall_ms": 9050.107,
+    "sum_self_ms": 2443.470002,
+    "oracle_sum_self_ms": 2434.11,
+    "critical_path_ms": 0.039,
+    "idle_ms": 7310.447,
+    "parse_s": 0.353,
+    "analyze_s": 2.409,
+    "warnings": 0,
+    "agree": {
+     "span_count": true,
+     "wall": true,
+     "sum_self": false
+    }
+   }
+  ]
+ },
+ "machine": {
+  "python": "3.13.18",
+  "system": "Linux",
+  "arch": "x86_64",
+  "cpu_count": 4
+ }
+}

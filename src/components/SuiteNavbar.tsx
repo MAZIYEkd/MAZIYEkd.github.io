@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Moon, Sun } from 'lucide-react';
+import { ArrowLeft, Moon, Sun } from 'lucide-react';
 import { PROFILE_CONFIG, type Locale } from '../config/profile.config';
+import { UI_COPY, t } from '../data/ui.i18n';
 
 interface SuiteNavbarProps {
   locale: Locale;
@@ -23,11 +24,10 @@ function formatJapanTime(): string {
       timeZone: 'Asia/Tokyo',
       hour: '2-digit',
       minute: '2-digit',
-      second: '2-digit',
       hour12: false,
     }).format(new Date());
   } catch {
-    return '--:--:--';
+    return '--:--';
   }
 }
 
@@ -41,7 +41,7 @@ export const SuiteNavbar: React.FC<SuiteNavbarProps> = ({
   const [progress, setProgress] = useState<number>(0);
 
   useEffect(() => {
-    const id = window.setInterval(() => setClock(formatJapanTime()), 1000);
+    const id = window.setInterval(() => setClock(formatJapanTime()), 5000);
     return () => window.clearInterval(id);
   }, []);
 
@@ -60,7 +60,8 @@ export const SuiteNavbar: React.FC<SuiteNavbarProps> = ({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const suiteNavLinks = PROFILE_CONFIG.suiteLinks.filter((s) => s.id !== 'hub');
+  const projects = [...PROFILE_CONFIG.featuredTools, ...PROFILE_CONFIG.flagshipProjects];
+  const themeLabel = t(theme === 'light' ? UI_COPY.actions.toDark : UI_COPY.actions.toLight, locale);
 
   return (
     <>
@@ -74,34 +75,42 @@ export const SuiteNavbar: React.FC<SuiteNavbarProps> = ({
       <header className="minimal-topbar no-print">
         <div className="page-col minimal-topbar-inner">
           <div className="topbar-left">
-            <a href={PROFILE_CONFIG.pagesRootUrl} className="topbar-brand">
+            <a
+              href={PROFILE_CONFIG.homeUrl}
+              className="topbar-brand"
+              title={t(UI_COPY.actions.backHome, locale)}
+              aria-label={`${PROFILE_CONFIG.displayName}, ${t(UI_COPY.actions.backHome, locale)}`}
+            >
+              <ArrowLeft size={13} strokeWidth={1.8} aria-hidden="true" />
               <span className="topbar-name">{PROFILE_CONFIG.displayName}</span>
             </a>
-            <span className="topbar-clock mono" title="Local time in Fukuoka / Tokyo (UTC+9)">
+            <span className="topbar-clock mono" title={t(PROFILE_CONFIG.locationLocalized, locale)}>
               {clock} JST
             </span>
           </div>
 
-          <nav className="topbar-suite-links" aria-label="Tool suite">
-            {suiteNavLinks.map((item) => (
+          <nav className="topbar-suite-links" aria-label={t(UI_COPY.commandPalette.groups.studios, locale)}>
+            {projects.map((item) => (
               <a
                 key={item.id}
-                href={item.url}
+                href={item.studioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="topbar-suite-link mono"
               >
-                {item.id}
+                {item.name}
               </a>
             ))}
           </nav>
 
           <div className="topbar-controls">
-            <div className="lang-segmented" role="group" aria-label="Language switcher">
+            <div className="lang-segmented" role="group" aria-label={t(UI_COPY.actions.language, locale)}>
               {LOCALE_OPTIONS.map((opt) => (
                 <button
                   key={opt.code}
                   type="button"
+                  lang={opt.code === 'zh' ? 'zh-CN' : opt.code}
+                  aria-pressed={locale === opt.code}
                   className={`lang-seg-btn ${locale === opt.code ? 'active' : ''}`}
                   onClick={() => onChangeLocale(opt.code)}
                 >
@@ -114,8 +123,8 @@ export const SuiteNavbar: React.FC<SuiteNavbarProps> = ({
               type="button"
               className="topbar-theme-btn"
               onClick={onToggleTheme}
-              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-              title={theme === 'light' ? 'Dark mode' : 'Light mode'}
+              aria-label={themeLabel}
+              title={themeLabel}
             >
               {theme === 'light' ? <Moon size={13} strokeWidth={1.8} /> : <Sun size={13} strokeWidth={1.8} />}
             </button>

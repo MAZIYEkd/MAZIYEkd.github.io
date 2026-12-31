@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { PROFILE_CONFIG, type Locale } from './config/profile.config';
 import type { EngineeringRfc } from './data/rfcs.data';
+import { UI_COPY, t } from './data/ui.i18n';
+import { guess } from './voyage/language';
 import { SuiteNavbar } from './components/SuiteNavbar';
 import { HeroSection } from './components/HeroSection';
 import { FlagshipSystemsSection } from './components/FlagshipSystemsSection';
@@ -14,21 +16,30 @@ import { RfcReaderModal } from './components/RfcReaderModal';
 import { CommandPalette } from './components/CommandPalette';
 import { ResumeModal } from './components/ResumeModal';
 
-export const App: React.FC = () => {
-  const [locale, setLocale] = useState<Locale>(() => {
-    const saved = window.localStorage.getItem('maziye_locale');
-    if (saved === 'en' || saved === 'zh' || saved === 'ja') return saved;
-    const nav = navigator.language.toLowerCase();
-    if (nav.startsWith('zh')) return 'zh';
-    if (nav.startsWith('ja')) return 'ja';
-    return 'en';
-  });
+const LOCALE_KEY = 'maziye_locale';
+const THEME_KEY = 'maziye_theme_v3';
+const HTML_LANG: Record<Locale, string> = { en: 'en', zh: 'zh-CN', ja: 'ja' };
 
-  // Fresh storage key ensures returning visitors immediately get pure white #FFFFFF
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    const saved = window.localStorage.getItem('maziye_theme_v3');
-    return saved === 'dark' ? 'dark' : 'light';
-  });
+/** Storage can be blocked by the browser. The page works without it. */
+function remember(key: string, value: string) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    /* nothing to do */
+  }
+}
+function savedTheme(): 'dark' | 'light' {
+  try {
+    return window.localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+export const App: React.FC = () => {
+  // Same rule and same storage key as the 3D home page, so the two pages agree.
+  const [locale, setLocale] = useState<Locale>(() => guess().lang);
+  const [theme, setTheme] = useState<'dark' | 'light'>(savedTheme);
 
   const [isCmdOpen, setIsCmdOpen] = useState(false);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
@@ -36,13 +47,19 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    window.localStorage.setItem('maziye_theme_v3', theme);
+    remember(THEME_KEY, theme);
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.setAttribute('lang', locale);
-    window.localStorage.setItem('maziye_locale', locale);
+    document.documentElement.setAttribute('lang', HTML_LANG[locale]);
+    document.title = t(UI_COPY.page.title, locale);
   }, [locale]);
+
+  // Only a language picked by hand is stored, so the home page can still explain its guess.
+  const changeLocale = (next: Locale) => {
+    setLocale(next);
+    remember(LOCALE_KEY, next);
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -66,7 +83,7 @@ export const App: React.FC = () => {
       <div className="screen-only-shell">
         <SuiteNavbar
           locale={locale}
-          onChangeLocale={setLocale}
+          onChangeLocale={changeLocale}
           theme={theme}
           onToggleTheme={toggleTheme}
           onOpenCommandPalette={() => setIsCmdOpen(true)}
@@ -107,14 +124,18 @@ export const App: React.FC = () => {
                 className="underline-link mono"
               >
                 @{PROFILE_CONFIG.githubHandle}
+              </a>{' '}
+              ·{' '}
+              <a href={PROFILE_CONFIG.homeUrl} className="underline-link">
+                {t(UI_COPY.actions.home, locale)}
               </a>
             </span>
             <span className="footer-note">
               {locale === 'ja'
-                ? '⌘K で検索、下のドックで移動できます。'
+                ? '⌘K または Ctrl+K で検索と移動ができます。'
                 : locale === 'zh'
-                  ? '按 ⌘K 快捷跳转，或点击底部 Dock。'
-                  : 'Press ⌘K to jump anywhere, or use the dock below.'}
+                  ? '按 ⌘K 或 Ctrl+K 可以搜索和跳转。'
+                  : 'Press ⌘K or Ctrl+K to search and jump.'}
             </span>
           </div>
         </footer>
@@ -138,7 +159,7 @@ export const App: React.FC = () => {
         isOpen={isCmdOpen}
         locale={locale}
         onClose={() => setIsCmdOpen(false)}
-        onChangeLocale={setLocale}
+        onChangeLocale={changeLocale}
         onToggleTheme={toggleTheme}
         onOpenResume={() => setIsResumeOpen(true)}
         onOpenRfc={(rfc) => setActiveRfc(rfc)}
@@ -147,7 +168,7 @@ export const App: React.FC = () => {
       <ResumeModal
         isOpen={isResumeOpen}
         locale={locale}
-        onChangeLocale={setLocale}
+        onChangeLocale={changeLocale}
         onClose={() => setIsResumeOpen(false)}
       />
     </>

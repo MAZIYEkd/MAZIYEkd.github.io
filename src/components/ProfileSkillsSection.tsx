@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Mail } from 'lucide-react';
 import { PROFILE_CONFIG, type Locale } from '../config/profile.config';
-import { t } from '../data/ui.i18n';
+import { spokenLanguage, t } from '../data/ui.i18n';
 
 interface ProfileSkillsSectionProps {
   locale: Locale;
@@ -23,16 +23,15 @@ export const ProfileSkillsSection: React.FC<ProfileSkillsSectionProps> = ({
         <div className="timeline-rows">
           {PROFILE_CONFIG.timeline.map((entry, idx) => {
             const isOpen = openIdx === idx;
-            const initials = idx === 0 ? 'KU' : 'TG';
             return (
-              <div key={idx} className="tl-item">
+              <div key={entry.id} className="tl-item">
                 <button
                   type="button"
                   className="tl-trigger"
                   onClick={() => setOpenIdx(isOpen ? -1 : idx)}
                   aria-expanded={isOpen}
                 >
-                  <span className="tl-avatar mono">{initials}</span>
+                  <span className="tl-avatar mono">{entry.mark}</span>
                   <div className="tl-head-main">
                     <div className="tl-org-row">
                       <span className="tl-org">{t(entry.org, locale)}</span>
@@ -43,7 +42,7 @@ export const ProfileSkillsSection: React.FC<ProfileSkillsSectionProps> = ({
                     </div>
                     <div className="tl-role">{t(entry.role, locale)}</div>
                   </div>
-                  <span className="tl-period mono">{entry.period}</span>
+                  <span className="tl-period mono">{t(entry.period, locale)}</span>
                 </button>
 
                 {isOpen && (
@@ -61,7 +60,7 @@ export const ProfileSkillsSection: React.FC<ProfileSkillsSectionProps> = ({
         </div>
 
         <h2 className="editorial-h2" style={{ marginTop: '48px' }}>
-          {locale === 'ja' ? '技術スタック' : locale === 'zh' ? '技术栈' : 'Skills'}
+          {locale === 'ja' ? '技術' : locale === 'zh' ? '技能' : 'Skills'}
         </h2>
 
         <div className="skills-flat">
@@ -69,7 +68,7 @@ export const ProfileSkillsSection: React.FC<ProfileSkillsSectionProps> = ({
             <div key={group.id} className="skill-group-row">
               <div className="skill-group-label">{t(group.category, locale)}</div>
               <div className="skill-chips-wrap">
-                {group.items.map((item) => (
+                {group.items[locale].map((item) => (
                   <span key={item} className="skill-pill">
                     {item}
                   </span>
@@ -83,8 +82,8 @@ export const ProfileSkillsSection: React.FC<ProfileSkillsSectionProps> = ({
             </div>
             <div className="skill-chips-wrap">
               {PROFILE_CONFIG.spokenLanguages.map((lang) => (
-                <span key={lang.code} className="skill-pill" title={t(lang.level, locale)}>
-                  {t(lang.label, locale)}
+                <span key={lang.code} className="skill-pill">
+                  {spokenLanguage(lang, locale)}
                 </span>
               ))}
             </div>
