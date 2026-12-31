@@ -223,7 +223,7 @@ export const STATIONS: Station[] = [
         },
       },
       {
-        value: '8 s',
+        value: '9 s',
         label: {
           zh: '分析最大的一份 trace 所用的时间，437,413 个 span。重写一个慢循环之前要 133 秒',
           ja: '最大のトレース（437,413 span）の解析時間。遅いループを書き直す前は 133 秒でした',

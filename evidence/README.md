@@ -28,7 +28,7 @@ The re-tested figures on the site come from this folder. Results on my own test 
 | trace-diff | Same with `depends_on` links between spans, 2,000 traces | 2,000 of 2,000 (first run 1,245) | |
 | trace-diff | Public trace files with spans that could be analysed (153 files) | 150 (first run 128). The other 3 are cut off and not valid JSON | |
 | trace-diff | Wall time and summed self time on public files where both readers see the same spans | OTLP 35 of 35 equal, Chrome 79 of 79 (first run 30 of 30 and 50 of 66) | |
-| trace-diff | Largest public trace, 437,413 spans, 128 MB | 8 s after loading the JSON (first run 133 s) | |
+| trace-diff | Largest public trace, 437,413 spans, 128 MB | 9 s after loading the JSON (first run 133 s) | |
 
 ## What changed from the earlier figures
 
@@ -59,4 +59,4 @@ The first run is kept in [`first_run.json`](trace_diff/first_run.json) for trace
 
 ## Run it again
 
-Each script starts with its exact commands: [`aegis_flow`](aegis_flow/evaluate.py), [`prism_rag`](prism_rag/evaluate.py), [`sentinel_eval`](sentinel_eval/evaluate.py), [`kv_lab`](kv_lab/evaluate.py), [`trace_diff`](trace_diff/evaluate.py). The projects’ own tests pass (kv-lab 33, trace-diff 244) and now cover the bugs above.
+Each script starts with its exact commands: [`aegis_flow`](aegis_flow/evaluate.py), [`prism_rag`](prism_rag/evaluate.py), [`sentinel_eval`](sentinel_eval/evaluate.py), [`kv_lab`](kv_lab/evaluate.py), [`trace_diff`](trace_diff/evaluate.py). The projects’ own tests pass (kv-lab 33, trace-diff 247) and now cover the bugs above.
