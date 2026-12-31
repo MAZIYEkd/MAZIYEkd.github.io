@@ -32,6 +32,8 @@ interface Mood {
   density: number;
   /** Where the moon stands: across, up. */
   moon: [number, number];
+  /** Where it stands across on narrow screens. */
+  tallMoon?: number;
   /** Horizontal aim on narrow screens. */
   tallLook?: number;
 }
@@ -43,7 +45,7 @@ const MOODS: Mood[] = [
   { cam: [2.5, 3, 21], look: [0.6, 4.4, 0], tallLook: 1, side: 0.17, span: 17, top: '#040406', fog: '#1d1f29', disc: '#e6e9f5', bloom: 0.5, dawn: 0, density: 0.0165, moon: [-0.3, 0.3] },
   { cam: [-1.5, 2.6, 20], look: [0, 4.6, 0], side: 0.19, span: 12.5, top: '#0b0305', fog: '#571a10', disc: '#ffb08a', bloom: 0.65, dawn: 0, density: 0.018, moon: [-0.17, 0.21] },
   { cam: [1, 2.2, 19], look: [0, 5, 0], side: 0.19, span: 10.5, top: '#01030d', fog: '#0b2360', disc: '#9fc0ff', bloom: 0.55, dawn: 0, density: 0.0175, moon: [0.34, 0.13] },
-  { cam: [1.5, 2.2, 24], look: [0.8, 5.6, 0], side: 0.16, span: 14, top: '#4f7fb5', fog: '#f0a070', disc: '#ffe9bd', bloom: 0.22, dawn: 1, density: 0.0068, moon: [0.02, 0.115] },
+  { cam: [1.5, 2.6, 24], look: [0.8, 5.4, 0], tallLook: 1.6, side: 0.16, span: 14, top: '#3f6ba6', fog: '#e88f66', disc: '#ffdfae', bloom: 0.26, dawn: 1, density: 0.0068, moon: [-0.31, 0.085], tallMoon: 0.02 },
 ];
 
 const FINAL = {
@@ -114,11 +116,13 @@ export interface Stage {
   target: number;
   depth: number;
   run(i: number): void;
+  /** Brightens one lamp on the last breakwater, or none with -1. */
+  light(lamp: number): void;
   resize(): void;
   onTravel?: (speed: number) => void;
 }
 
-export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof typeof LOG) => void, calm: boolean): Promise<Stage> {
+export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof typeof LOG) => void, visit: (station: number) => void, calm: boolean): Promise<Stage> {
   const small = Math.min(innerWidth, innerHeight) < 600;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.NoToneMapping;
@@ -161,7 +165,8 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
   Object.assign((sea.material as THREE.ShaderMaterial).uniforms, shared, { uRing: { value: rings } });
   scene.add(sea);
 
-  const things: Installation[] = [departure(small), cache(say, small), trace(say), aegis(say), prism(say), sentinel(say), flame(small), dawn()];
+  const harbour = dawn(5, (lamp) => visit(lamp + 1));
+  const things: Installation[] = [departure(small), cache(say, small), trace(say), aegis(say), prism(say), sentinel(say), flame(small), harbour];
   // Real screens of the five projects, hung along the crossings
   const screens = [
     new URL('./shots/kv-lab.jpg', import.meta.url).href,
@@ -289,6 +294,9 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
       acted = t;
       things[i].act?.(frame, false);
     },
+    light: (lamp) => {
+      harbour.lit = lamp;
+    },
     resize,
   };
   let acted = 0;
@@ -388,7 +396,7 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
     const mix = (k: 'side' | 'bloom' | 'dawn' | 'density') => m[k] + (n[k] - m[k]) * f;
     const portrait = W / H < 1;
     const side = portrait ? 0 : mix('side');
-    camera.setViewOffset(W, H, -side * W, portrait ? H * 0.15 * clamp01(cur) : 0, W, H);
+    camera.setViewOffset(W, H, -side * W, portrait ? H * (0.15 * clamp01(cur) + 0.1 * clamp01(cur - last5 + 1)) : 0, W, H);
     camera.updateMatrixWorld();
 
     shared.uTime.value = t;
@@ -401,7 +409,8 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
     const dawnK = mix('dawn');
     shared.uDawn.value = dawnK;
     // The moon goes down over the voyage, then the sun comes up in the same place
-shared.uDiscDir.value.set(m.moon[0] + (n.moon[0] - m.moon[0]) * f, m.moon[1] + (n.moon[1] - m.moon[1]) * f, -1).normalize();
+    const across = (x: Mood) => (portrait ? (x.tallMoon ?? x.moon[0]) : x.moon[0]);
+    shared.uDiscDir.value.set(across(m) + (across(n) - across(m)) * f, m.moon[1] + (n.moon[1] - m.moon[1]) * f, -1).normalize();
     sky.position.copy(camera.position);
     sea.position.set(camera.position.x, 0, camera.position.z - 300);
 

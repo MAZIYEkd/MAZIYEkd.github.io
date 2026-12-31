@@ -419,6 +419,32 @@ def test_voyage_figures_match_evidence_and_keep_their_limits() -> None:
     assert content.count("limits: {") == 6, "Each of the five projects needs its limits, plus the heading"
 
 
+def test_voyage_recap_repeats_the_measured_figures() -> None:
+    """The last screen sums up each project in one line, in three languages."""
+    content = _read("src/voyage/content.ts")
+    recap = content[content.index("recap: [\n") :]
+    recap = recap[: recap.index("\n    ],")]
+    lines = {row.split("'")[1]: row for row in recap.splitlines() if "to: '" in row}
+    aegis, prism, sentinel = _aegis_figures(), _prism_figures(), _sentinel_figures()
+    kv = _results("kv_lab")["headline"]
+    trace = _results("trace_diff")
+    checks = sum(trace[t]["self_time_checks"] for t in ["random_trees_nested", "random_trees_overhanging_children"])
+    alpaca = _results("sentinel_eval")["datasets"]["alpaca_instructions"]
+    attacks = _results("sentinel_eval")["headline"]["tensor_trust_recall"]
+    assert kv["fields_different"] == 0 and alpaca["flagged"] == 0
+    expected = {
+        "kv-lab": [str(kv["fields_checked"])],
+        "trace-diff": [f"{checks:,}"],
+        "aegis-flow": [aegis["completion with fallback"], aegis["completion with plain retry"]],
+        "prism-rag": [prism["SciFact, keyword"]],
+        "sentinel-eval": [f"{alpaca['n']:,}", f"{attacks['rate'] * 100:.1f}%"],
+    }
+    assert set(lines) == set(expected)
+    for project, figures in expected.items():
+        for figure in figures:
+            assert lines[project].count(figure) >= 3, f"{project}: {figure} should appear in all three languages"
+
+
 def test_voyage_cache_block_is_to_scale() -> None:
     """One cube stands for the same number of bytes in every state of the kv-lab scene."""
     content = _read("src/voyage/content.ts")

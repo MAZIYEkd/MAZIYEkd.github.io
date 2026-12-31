@@ -24,8 +24,8 @@ function el(tag: string, cls: string, text?: T, parent?: HTMLElement): HTMLEleme
   parent?.append(e);
   return e;
 }
-function link(l: { label: T; url: string }, parent: HTMLElement) {
-  const a = el('a', 'btn quiet', l.label, parent) as HTMLAnchorElement;
+function link(l: { label: T; url: string }, parent: HTMLElement, cls = 'btn quiet') {
+  const a = el('a', cls, l.label, parent) as HTMLAnchorElement;
   a.href = l.url;
   if (l.url.startsWith('http')) {
     a.target = '_blank';
@@ -60,6 +60,22 @@ STATIONS.forEach((s, i) => {
     el('h2', '', s.head, copy);
   }
   el('p', 'body', s.body, copy);
+  if (s.recap) {
+    const list = el('ul', 'recap', undefined, copy);
+    s.recap.forEach((r, lamp) => {
+      const at = STATIONS.findIndex((x) => x.id === r.to);
+      const a = el('a', '', undefined, el('li', '', undefined, list)) as HTMLAnchorElement;
+      a.href = `#${r.to}`;
+      el('b', '', undefined, a).textContent = STATIONS[at].name;
+      el('span', '', r.line, a);
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        go(at);
+      });
+      for (const on of ['pointerenter', 'focus']) a.addEventListener(on, () => stage?.light(lamp));
+      for (const off of ['pointerleave', 'blur']) a.addEventListener(off, () => stage?.light(-1));
+    });
+  }
   const row = el('div', 'row', undefined, copy);
   if (s.act) {
     const b = el('button', 'btn', s.act, row) as HTMLButtonElement;
@@ -74,7 +90,8 @@ STATIONS.forEach((s, i) => {
     b.type = 'button';
     b.addEventListener('click', () => open(s));
   }
-  if (!s.how) s.links?.forEach((l) => link(l, row));
+  // At the end the first link is the one that matters most
+  if (!s.how) s.links?.forEach((l, k) => link(l, row, s.recap && k === 0 ? 'btn' : undefined));
   const log = el('p', 'log', undefined, copy);
   logs.push(log);
   if (s.hint) log.dataset.hint = '1';
@@ -254,6 +271,7 @@ async function boot() {
         if (k === 'breakerOpen' || k === 'inject' || k === 'ssrf') sound.bell(196);
         else sound.bell(523);
       },
+      go,
       calm,
     );
     stage.onTravel = (v) => sound.travel(v);
