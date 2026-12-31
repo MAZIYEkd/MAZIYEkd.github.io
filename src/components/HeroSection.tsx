@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, Check, Copy, FileText, Terminal } from 'lucide-react';
 import { PROFILE_CONFIG, type Locale } from '../config/profile.config';
-import { UI_COPY, t } from '../data/ui.i18n';
+import { t } from '../data/ui.i18n';
 
 interface HeroSectionProps {
   locale: Locale;
@@ -9,10 +9,25 @@ interface HeroSectionProps {
   onOpenCommandPalette: () => void;
 }
 
-const STATUSES: Record<Locale, string[]> = {
-  en: ['Fukuoka, UTC+9', 'Next: a real embedding model', 'Next: a classifier behind the rules'],
-  zh: ['日本福冈，UTC+9', '下一步：换成真正的向量模型', '下一步：在规则后面加分类模型'],
-  ja: ['福岡、UTC+9', '次は本物の埋め込みモデル', '次はルールの後段に分類モデル'],
+const FUN_STATUSES: Record<Locale, string[]> = {
+  en: [
+    'Checking KV math by hand',
+    'Diffing OTel traces locally',
+    'Reading GPU datasheets',
+    'Fukuoka, JP · UTC+9',
+  ],
+  zh: [
+    '在手推 KV 缓存显存公式',
+    '本地对比 OTel Trace 火焰图',
+    '翻 GPU 硬件手册中',
+    '日本福冈 · UTC+9',
+  ],
+  ja: [
+    'KVメモリ式を手計算で検証中',
+    'ローカルでOTelトレース比較中',
+    'GPUデータシート読書中',
+    '福岡 · UTC+9',
+  ],
 };
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -23,7 +38,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const [statusIdx, setStatusIdx] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  const statuses = STATUSES[locale];
+  const statuses = FUN_STATUSES[locale];
   const currentStatus = statuses[statusIdx % statuses.length];
 
   const handleCopyHandle = async () => {
@@ -42,20 +57,48 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="hero-split">
           <div className="hero-text-col">
             <h1 className="hero-greeting">
-              {locale === 'ja'
-                ? `${t(PROFILE_CONFIG.localizedName, locale)} です`
-                : locale === 'zh'
-                  ? `你好，我是 ${t(PROFILE_CONFIG.localizedName, locale)}`
-                  : `Hi, I'm ${t(PROFILE_CONFIG.localizedName, locale)}`}
+              {locale === 'ja' ? (
+                <>
+                  {t(PROFILE_CONFIG.localizedName, locale)}{' '}
+                  <span className="editorial-italic">です</span>
+                </>
+              ) : locale === 'zh' ? (
+                <>
+                  你好，我是 {t(PROFILE_CONFIG.localizedName, locale)}
+                </>
+              ) : (
+                <>
+                  {t(PROFILE_CONFIG.localizedName, locale)}
+                  <span className="hero-period">.</span>
+                </>
+              )}
             </h1>
 
-            <p className="hero-tagline">{t(PROFILE_CONFIG.heroTagline, locale)}</p>
+            <p className="hero-subtitle-meta">
+              {t(PROFILE_CONFIG.universityLocalized, locale)}
+              <span className="meta-sep" aria-hidden="true">
+                ·
+              </span>
+              {locale === 'ja'
+                ? 'LLM推論解析 / ローカルプロファイリング / 分散システム'
+                : locale === 'zh'
+                  ? 'LLM 推理分析 / 本地追踪调试 / 分布式系统'
+                  : 'LLM inference physics, local profiling & reliable systems'}
+            </p>
+
+            <p className="hero-tagline">
+              {locale === 'ja'
+                ? 'GPUデータシートの厳密計算ツール、ブラウザ完結のトレース差分アナライザ、制約事項まで明記した小さな実験リポジトリを作っています。'
+                : locale === 'zh'
+                  ? '把大模型推理里容易含糊的显存、延迟和故障问题，做成零假数据、能直接在浏览器里验证的小工具。'
+                  : 'I build small, inspectable tools you can run in your browser — analytical KV-cache math, local-first trace diffing, and honest offline experiments.'}
+            </p>
 
             <div className="hero-actions">
               <button type="button" className="pill-btn pill-btn-dark" onClick={onOpenResume}>
                 <FileText size={14} />
                 <span>
-                  {locale === 'ja' ? '職務経歴書' : locale === 'zh' ? '简历' : 'Resume'}
+                  {locale === 'ja' ? '職務経歴書' : locale === 'zh' ? '单页简历' : 'Resume'}
                 </span>
               </button>
 
@@ -71,14 +114,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
               <button type="button" className="pill-btn mono" onClick={handleCopyHandle}>
                 {copied ? <Check size={13} /> : <Copy size={13} />}
-                <span>{copied ? (locale === 'zh' ? '已复制' : locale === 'ja' ? 'コピーしました' : 'Copied') : `@${PROFILE_CONFIG.githubHandle}`}</span>
+                <span>
+                  {copied
+                    ? locale === 'zh'
+                      ? '已复制'
+                      : locale === 'ja'
+                        ? 'コピー済'
+                        : 'Copied'
+                    : `@${PROFILE_CONFIG.githubHandle}`}
+                </span>
               </button>
 
               <button
                 type="button"
                 className="pill-btn mono"
                 onClick={onOpenCommandPalette}
-                aria-label={t(UI_COPY.commandPalette.title, locale)}
+                aria-label="Open command palette"
               >
                 <Terminal size={13} />
                 <span>⌘K</span>
@@ -93,10 +144,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               onClick={() => setStatusIdx((prev) => prev + 1)}
               title={
                 locale === 'ja'
-                  ? 'クリックで表示を切り替え'
+                  ? 'クリックでステータス切替'
                   : locale === 'zh'
-                    ? '点击切换'
-                    : 'Click for the next line'
+                    ? '点一下切换状态'
+                    : 'Click to cycle status'
               }
             >
               <span className="avatar-circle mono">MZ</span>
@@ -105,36 +156,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* Each cell pairs the result with what it was compared against. */}
-        <div
-          className="metric-strip"
-          aria-label={locale === 'ja' ? '評価結果の要約' : locale === 'zh' ? '评测结果摘要' : 'Summary of results'}
-        >
-          {PROFILE_CONFIG.headlineFigures.map((figure) => (
-            <a key={figure.value} href="#systems" className="metric-cell">
-              <div className="metric-num mono">{figure.value}</div>
-              <div className="metric-lbl">{t(figure.label, locale)}</div>
+        {/* Quiet hairline metric row */}
+        <div className="metric-strip" aria-label="Selected figures">
+          {PROFILE_CONFIG.verifiedTelemetry.map((card) => (
+            <a
+              key={card.id}
+              href={card.id === 'mla-compression' ? '#kv-calculator' : '#systems'}
+              className="metric-cell"
+            >
+              <div className="metric-num mono">{card.value}</div>
+              <div className="metric-lbl">{t(card.label, locale)}</div>
+              <div className="metric-src mono">{card.sourceProject}</div>
             </a>
           ))}
         </div>
         <p className="metric-footnote">
           {locale === 'ja'
-            ? '2026-12-31 に既定の設定のまま再評価しました。Aegis-Flow の数値はシミュレーション、ほかは公開データセットによるものです。'
+            ? 'kv-lab は公開仕様値からの厳密な解析計算、trace-diff は実JSONのローカル解析。システム実験群（aegis-flow / prism-rag / sentinel-eval）は模擬障害・小規模評価セットによる計測で、各READMEに限界を明記しています。'
             : locale === 'zh'
-              ? '2026-12-31 用默认设置重新评测，没有调参。Aegis-Flow 的数字是模拟结果，其余来自公开数据集。'
-              : 'Re-tested on 2026-12-31 with default settings and no tuning. Aegis-Flow figures are simulated. The others use public datasets. '}
-          <a
-            href={PROFILE_CONFIG.evidenceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline-link"
-          >
-            {locale === 'ja'
-              ? 'スクリプト、信頼区間、制約'
-              : locale === 'zh'
-                ? '脚本、置信区间与局限'
-                : 'Scripts, confidence intervals and limits'}
-          </a>
+              ? 'kv-lab 为公开参数解析计算，trace-diff 为本地真实 JSON 解析；系统实验仓库（aegis-flow / prism-rag / sentinel-eval）基于模拟故障与自建小样本集，各 README 均已如实写明局限。'
+              : 'kv-lab uses exact analytical math from published specs and trace-diff parses real JSON locally. The three systems lab repos use simulated faults, a small curated corpus, and template payloads — trade-offs are documented in each README.'}
         </p>
       </div>
     </section>

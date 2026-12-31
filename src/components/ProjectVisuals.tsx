@@ -1,9 +1,112 @@
 import React from 'react';
 
 /**
- * One small monochrome diagram per project card.
+ * Monochrome technical SVG schematics for each project card.
+ * Inspired by Distill.pub / Bartosz Ciechanowski line diagrams — zero glow.
  */
 export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
+  if (id === 'kv-lab') {
+    return (
+      <svg viewBox="0 0 320 112" className="schematic-svg" aria-hidden="true">
+        <defs>
+          <pattern id="dots-kv" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.85" fill="currentColor" opacity="0.14" />
+          </pattern>
+        </defs>
+        <rect width="320" height="112" fill="url(#dots-kv)" />
+        {/* Roofline plot on left */}
+        <line x1="24" y1="88" x2="152" y2="88" stroke="currentColor" opacity="0.22" strokeWidth="1" />
+        <line x1="24" y1="22" x2="24" y2="88" stroke="currentColor" opacity="0.22" strokeWidth="1" />
+        <text className="schem-label" x="24" y="16">ROOFLINE</text>
+        {/* Dashed ceiling */}
+        <line x1="24" y1="32" x2="148" y2="32" stroke="currentColor" opacity="0.18" strokeDasharray="3 3" strokeWidth="1" />
+        {/* Slanted memory wall + compute flat */}
+        <path
+          className="schem-edge schem-roof-line"
+          d="M24 88 L88 32 L148 32"
+          strokeWidth="1.75"
+        />
+        {/* Ridge point */}
+        <circle className="schem-dot" cx="88" cy="32" r="3" />
+        <line x1="88" y1="32" x2="88" y2="88" stroke="currentColor" opacity="0.16" strokeDasharray="2 2" strokeWidth="1" />
+        <text className="schem-label" x="92" y="83">RIDGE</text>
+        {/* Decode & Prefill points */}
+        <circle cx="52" cy="63.5" r="3.4" fill="var(--series-blue)" className="schem-pulse-hover" />
+        <circle cx="122" cy="32" r="3.2" fill="var(--ink)" />
+        <text className="schem-label" x="34" y="55">DEC</text>
+        <text className="schem-label" x="111" y="25">PRE</text>
+
+        {/* Paged KV block table on right */}
+        <text className="schem-label" x="180" y="16">PAGED KV BLOCKS</text>
+        <g transform="translate(180, 26)">
+          {[0, 1, 2, 3].map((r) =>
+            [0, 1, 2, 3, 4, 5].map((c) => {
+              const idx = r * 6 + c;
+              const used = idx < 11;
+              const shared = idx === 11 || idx === 12;
+              const isKv = idx >= 13 && idx < 18;
+              return (
+                <rect
+                  key={`${r}-${c}`}
+                  x={c * 19}
+                  y={r * 16}
+                  width="15"
+                  height="12"
+                  rx="2.5"
+                  className={
+                    used
+                      ? 'schem-kv-used'
+                      : shared
+                        ? 'schem-kv-shared'
+                        : isKv
+                          ? 'schem-kv-blue'
+                          : 'schem-kv-free'
+                  }
+                />
+              );
+            }),
+          )}
+        </g>
+      </svg>
+    );
+  }
+
+  if (id === 'trace-diff') {
+    return (
+      <svg viewBox="0 0 320 112" className="schematic-svg" aria-hidden="true">
+        <defs>
+          <pattern id="dots-td" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.85" fill="currentColor" opacity="0.14" />
+          </pattern>
+        </defs>
+        <rect width="320" height="112" fill="url(#dots-td)" />
+        <text className="schem-label" x="22" y="17">BASE</text>
+        <text className="schem-label" x="22" y="69">CAND</text>
+        {/* Baseline flamegraph rows */}
+        <rect className="schem-node" x="58" y="8" width="238" height="13" rx="3" />
+        <rect className="schem-bar" x="62" y="25" width="70" height="12" rx="3" />
+        <rect className="schem-node schem-node-active schem-rank-1" x="136" y="25" width="128" height="12" rx="3" />
+        <rect className="schem-bar" x="268" y="25" width="24" height="12" rx="3" />
+        <rect className="schem-bar schem-redact" x="142" y="41" width="90" height="10" rx="2.5" />
+        <rect className="schem-bar" x="236" y="41" width="28" height="10" rx="2.5" />
+
+        {/* Subtle divider */}
+        <line x1="22" y1="57" x2="298" y2="57" stroke="currentColor" opacity="0.12" strokeDasharray="3 3" />
+
+        {/* Candidate optimized rows */}
+        <rect className="schem-node" x="58" y="62" width="150" height="13" rx="3" />
+        <rect className="schem-bar" x="62" y="79" width="70" height="12" rx="3" />
+        <rect className="schem-kv-blue schem-rank-2" x="136" y="79" width="44" height="12" rx="3" />
+        <rect className="schem-bar" x="184" y="79" width="20" height="12" rx="3" />
+        <rect className="schem-bar" x="140" y="95" width="36" height="9" rx="2.5" />
+        {/* Saved delta bracket */}
+        <line x1="208" y1="68" x2="296" y2="68" stroke="var(--status-green)" strokeWidth="1.25" strokeDasharray="3 2" />
+        <line x1="296" y1="62" x2="296" y2="75" stroke="var(--status-green)" strokeWidth="1.25" />
+        <text className="schem-label" x="252" y="85" textAnchor="middle" style={{ fill: 'var(--status-green)' }}>-66%</text>
+      </svg>
+    );
+  }
+
   if (id === 'aegis-flow') {
     return (
       <svg viewBox="0 0 280 96" className="schematic-svg" aria-hidden="true">
@@ -13,14 +116,12 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
           </pattern>
         </defs>
         <rect width="280" height="96" fill="url(#dots-aegis)" />
-        {/* Edges */}
         <path className="schem-edge" d="M56 48 C84 48, 88 22, 118 22" />
         <path className="schem-edge" d="M56 48 L118 48" />
         <path className="schem-edge schem-edge-dashed" d="M56 48 C84 48, 88 74, 118 74" />
         <path className="schem-edge" d="M162 22 C192 22, 196 48, 224 48" />
         <path className="schem-edge" d="M162 48 L224 48" />
         <path className="schem-edge schem-edge-dashed" d="M162 74 C192 74, 196 48, 224 48" />
-        {/* Nodes */}
         <rect className="schem-node" x="20" y="36" width="36" height="24" rx="6" />
         <circle className="schem-dot" cx="38" cy="48" r="3" />
         <rect className="schem-node schem-node-active" x="118" y="10" width="44" height="24" rx="6" />
@@ -44,19 +145,15 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
           </pattern>
         </defs>
         <rect width="280" height="96" fill="url(#dots-prism)" />
-        {/* Sparse column */}
         <text className="schem-label" x="28" y="22">BM25</text>
         <rect className="schem-node" x="28" y="29" width="60" height="13" rx="4" />
         <rect className="schem-node" x="28" y="47" width="48" height="13" rx="4" />
         <rect className="schem-node" x="28" y="65" width="36" height="13" rx="4" />
-        {/* Dense column */}
-        <text className="schem-label" x="108" y="22">Vector</text>
+        <text className="schem-label" x="108" y="22">VEC</text>
         <rect className="schem-node" x="108" y="29" width="54" height="13" rx="4" />
         <rect className="schem-node" x="108" y="47" width="62" height="13" rx="4" />
         <rect className="schem-node" x="108" y="65" width="40" height="13" rx="4" />
-        {/* Arrow */}
         <path className="schem-edge" d="M178 48 L196 48 M191 43 L196 48 L191 53" />
-        {/* Fused RRF */}
         <text className="schem-label" x="206" y="22">RRF</text>
         <rect className="schem-node schem-node-active schem-rank-1" x="206" y="29" width="52" height="14" rx="4" />
         <rect className="schem-node schem-rank-2" x="206" y="47" width="44" height="13" rx="4" />
@@ -74,12 +171,10 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
           </pattern>
         </defs>
         <rect width="280" height="96" fill="url(#dots-sentinel)" />
-        {/* Raw payload card */}
         <rect className="schem-node" x="22" y="20" width="84" height="56" rx="7" />
         <rect className="schem-bar" x="32" y="32" width="42" height="5" rx="2" />
         <rect className="schem-bar schem-redact" x="32" y="44" width="60" height="7" rx="2" />
         <rect className="schem-bar" x="32" y="58" width="48" height="5" rx="2" />
-        {/* Shield gate */}
         <path className="schem-edge" d="M106 48 L122 48" />
         <path
           className="schem-node schem-node-active"
@@ -87,7 +182,6 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
         />
         <path className="schem-check-inv" d="M133 48 l4.5 4.5 l9.5 -9.5" />
         <path className="schem-edge" d="M158 48 L174 48" />
-        {/* Clean output card */}
         <rect className="schem-node" x="174" y="20" width="84" height="56" rx="7" />
         <rect className="schem-bar" x="184" y="32" width="42" height="5" rx="2" />
         <rect className="schem-bar-vault" x="184" y="44" width="50" height="7" rx="2" />
@@ -96,7 +190,6 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
     );
   }
 
-  // tokyogas_workshop_F or default
   return (
     <svg viewBox="0 0 280 96" className="schematic-svg" aria-hidden="true">
       <defs>
@@ -113,7 +206,7 @@ export const ProjectSchematic: React.FC<{ id: string }> = ({ id }) => {
       <rect className="schem-bar" x="62" y="49" width="66" height="6" rx="3" />
       <rect className="schem-bar" x="62" y="61" width="44" height="5" rx="2.5" opacity="0.5" />
       <rect className="schem-node schem-node-active" x="176" y="49" width="42" height="18" rx="5" />
-      <text className="schem-label-inv" x="197" y="61" textAnchor="middle">Team F</text>
+      <text className="schem-label-inv" x="197" y="61" textAnchor="middle">TEAM F</text>
     </svg>
   );
 };
