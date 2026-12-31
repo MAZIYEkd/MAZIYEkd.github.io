@@ -6,6 +6,8 @@
 > **MA ZIYE (`@MAZIYEkd` · alias `bbchanchannel`)**
 > M.S. Student @ **Kyushu University (九州大学大学院 修士課程)** · Fukuoka / Tokyo, Japan (`UTC+9`)
 
+The home page is an original WebGL voyage from night to dawn (`src/voyage/`, Three.js), where each project is an installation you can operate. The detailed text version, simulator, RFCs and printable resume live at [`/console/`](https://maziyekd.github.io/console/) (`console/index.html`).
+
 Unified trilingual (`EN` | `中文` | `日本語`) engineering portfolio and interactive control hub connecting three production-grade AI infrastructure repositories and their live browser studios.
 
 ---

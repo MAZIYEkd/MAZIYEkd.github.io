@@ -9,5 +9,12 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
     target: 'es2022',
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      input: {
+        voyage: 'index.html',
+        console: 'console/index.html',
+      },
+    },
   },
 });

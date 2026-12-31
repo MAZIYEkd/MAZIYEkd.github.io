@@ -132,3 +132,22 @@ def test_dist_bundle_relative_paths_if_built() -> None:
     if dist_index.exists():
         html = dist_index.read_text(encoding="utf-8")
         assert "./assets/" in html, "Built index.html must use relative ./assets/ paths"
+
+
+def test_voyage_and_console_are_both_built() -> None:
+    config = _read("vite.config.ts")
+    assert "voyage: 'index.html'" in config
+    assert "console: 'console/index.html'" in config
+    assert "/src/voyage/main.ts" in _read("index.html")
+    assert "/src/main.tsx" in _read("console/index.html")
+    built = ROOT / "dist" / "console" / "index.html"
+    if built.exists():
+        assert "../assets/" in built.read_text(encoding="utf-8")
+
+
+def test_voyage_scores_match_and_keep_their_caveats() -> None:
+    content = _read("src/voyage/content.ts")
+    for figure in ["252.53", "91.86", "46.67%", "0.933", "0.375", "600 / 600", "0.86 ms"]:
+        assert figure in content, f"Missing figure: {figure}"
+    assert content.count("limits: {") == 4, "Each flagship needs its limits, plus the heading"
+    assert "[0.7655, 0.9224, 0.9518]" in _read("src/voyage/scenes/prism.ts")
