@@ -60,6 +60,11 @@ export const UI = {
 
 /** Lines printed when an installation reacts. */
 export const LOG = {
+  busAll: { zh: '路上的全部公交车，越晚飘得越高', ja: '走っているすべてのバス。遅れているほど高く浮かびます', en: 'Every bus on the road. The later it is, the higher it floats' },
+  busLate: { zh: '只留下晚 5 分钟以上的车', ja: '5 分以上遅れているバスだけを表示', en: 'Only the buses that are five or more minutes late' },
+  stormStart: { zh: '从 12 月 26 日开始，重放一周的警报和注意报', ja: '12 月 26 日から 1 週間の警報・注意報を再生', en: 'Replaying a week of warnings and advisories, from 26 December' },
+  stormPeak: { zh: '12 月 31 日 21:16，福冈市等 14 个市町发布暴风雪警报', ja: '12 月 31 日 21:16、福岡市など 14 市町に暴風雪警報', en: '31 December, 21:16. Snowstorm Warning for Fukuoka City and 13 other municipalities' },
+  stormEnd: { zh: '1 月 1 日 11:49，降为风雪注意报', ja: '1 月 1 日 11:49、風雪注意報に切り替え', en: '1 January, 11:49. Lowered to a Gale and Snow Advisory' },
   kvFull: {
     zh: '128 个头各存一份：每个 token 3.81 MiB，1,707 块。这是假想的不压缩版本',
     ja: '128 ヘッドを個別に保存：1 トークン 3.81 MiB、1,707 個。圧縮しない場合の仮定',
@@ -128,8 +133,110 @@ export const STATIONS: Station[] = [
     nav: { zh: '出发', ja: '出発', en: 'Departure' },
     sign: '',
     name: 'MA ZIYE',
-    head: { zh: '大模型系统慢在哪里、坏在哪里，\u200b我做小工具来弄清楚。', ja: 'LLM システムがどこで遅くなり、どこで壊れるのか。それを確かめる小さなツールを作っています。', en: 'I build small tools that show where LLM systems slow down and where they break.' },
+    head: { zh: '用公开数据回答身边的问题，\u200b也找出大模型系统的毛病。', ja: '公開データで身近な疑問に答えるサービスと、LLM システムの弱点を調べるツールを作っています。', en: 'I build services that answer everyday questions with public data, and tools that show where LLM systems break.' },
     body: { zh: '九州大学硕士在读。', ja: '九州大学大学院 修士課程。', en: 'M.S. student at Kyushu University.' },
+  },
+  {
+    id: 'kumamoto-bus-ontime',
+    nav: { zh: '熊本公交', ja: '熊本のバス', en: 'Buses' },
+    sign: 'ON TIME?',
+    name: 'kumamoto-bus-ontime',
+    head: { zh: '这趟公交，\u200b平时会晚几分钟？', ja: 'このバスは、\u200bふだん何分遅れるのか。', en: 'How late is this bus, usually?' },
+    body: {
+      zh: '熊本四家公交公司的实时数据只显示此刻。这个项目每分钟存一次，算出每条线平时晚多少，换乘会不会赶不上。光点是 2027 年元旦下午真实的公交车。',
+      ja: '熊本のバス 4 社のリアルタイム情報は、今の状態しか分かりません。毎分保存して、ふだんの遅れと、乗り換えに間に合わない割合を計算します。光の点は 2027 年元日の午後に走っていたバスです。',
+      en: 'Kumamoto’s bus operators publish live data, but only for this moment. This project stores it every minute and works out the usual delay and how often a change is missed. Each light is a real bus on 1 January 2027.',
+    },
+    act: { zh: '只看晚点的车', ja: '遅れているバスだけを見る', en: 'Show only the late ones' },
+    hint: { zh: '光点离地图越高，晚点越多', ja: '光が地図から高く浮いているほど、遅れています', en: 'The higher a light floats above the map, the later the bus' },
+    facts: [
+      {
+        value: '70 / 359',
+        label: {
+          zh: '次“分秒不差”的记录，其实是提前开走的。官方数据从不显示早到，要靠车辆位置才能证明',
+          ja: '件の「定刻ちょうど」が、実際は早発でした。公開データには早発が出ないため、車両の位置から確かめました',
+          en: 'records of “exactly on time” were buses that had left early. The feed never says so, the positions prove it',
+        },
+      },
+      {
+        value: '0',
+        label: {
+          zh: '处不一致：10,967 次到站的晚点时间，用另写的程序从原始数据重算了一遍',
+          ja: '件の不一致。10,967 回の通過の遅れを、別に書いたプログラムで元データから計算し直して照合',
+          en: 'differences when the delay of 10,967 stop passings was recomputed from the raw data by separate code',
+        },
+      },
+      {
+        value: '6.4%',
+        label: {
+          zh: '的到站晚 5 分钟以上，共 10,886 次。只有元旦一个下午，还下着雪，不能代表平日',
+          ja: 'の通過が 5 分以上の遅れ（10,886 回中）。元日の午後だけで雪も降っており、平日の値ではありません',
+          en: 'of 10,886 stop passings were five or more minutes late. That is one snowy holiday afternoon, not a normal weekday',
+        },
+      },
+    ],
+    how: {
+      zh: ['AWS Lambda 每分钟读取八个 GTFS 实时数据源，原始字节全部存进 S3。', '每小时用 DuckDB 和当天有效的时刻表比对，写成 Parquet，每趟车每个站一行。', '换乘概率用同一天里真实配对的两趟车计算，并给出样本数。', '基础设施用 Terraform 定义，GitHub Actions 通过 OIDC 部署，不保存密钥。', '读取实时数据的部分改自 Eugene Bus Watch（MIT 许可），README 里写明了哪些是原有的、哪些是新写的。'],
+      ja: ['AWS Lambda が 8 つの GTFS リアルタイムフィードを毎分取得し、元のバイト列をすべて S3 に保存。', '1 時間ごとに DuckDB でその日の時刻表と照合し、便と停留所ごとに 1 行の Parquet に変換。', '乗り換えの割合は、同じ日に実際に走った 2 本の組から計算し、件数を添えて表示。', 'インフラは Terraform で定義。GitHub Actions から OIDC でデプロイし、鍵は保存しません。', 'フィードを読む部分は Eugene Bus Watch（MIT ライセンス）をもとにしています。流用した箇所と新しく書いた箇所は README に記載。'],
+      en: ['An AWS Lambda function reads eight GTFS Realtime feeds every minute and keeps every byte in S3.', 'Once an hour DuckDB compares them with that day’s timetable and writes Parquet, one row per trip and stop.', 'Odds of missing a change come from real pairs of buses on the same day, with the number of pairs.', 'Terraform describes the infrastructure. GitHub Actions deploys it through OIDC, without stored keys.', 'The code that reads the feeds is adapted from Eugene Bus Watch (MIT). The README says what was taken and what is new.'],
+    },
+    limits: {
+      zh: '提前开走的车只能算出下限。实时数据里没出现的班次，可能是停运，也可能只是设备坏了，所以只写“数据中未出现”。数据来自九州産交バス、熊本都市バス、熊本電鉄バス、熊本バス，许可为 CC BY 4.0。',
+      ja: '早発は下限しか分かりません。フィードに現れない便は、運休なのか機器の故障なのか区別できないため、「配信に現れなかった」とだけ書いています。データは九州産交バス、熊本都市バス、熊本電鉄バス、熊本バス（CC BY 4.0）。',
+      en: 'Early departures are a lower bound. A trip that is missing from the feed may have been cancelled or may have had a broken transmitter, so it is only called “not seen in the feed”. Data: 九州産交バス, 熊本都市バス, 熊本電鉄バス, 熊本バス, CC BY 4.0.',
+    },
+    links: [{ label: source, url: `${GH}/kumamoto-bus-ontime` }, { label: evidence, url: `${PROOF}/kumamoto_bus_ontime` }],
+  },
+  {
+    id: 'fukuoka-warning-guide',
+    nav: { zh: '警报说明', ja: '警報ガイド', en: 'Warnings' },
+    sign: 'WARNING',
+    name: 'fukuoka-warning-guide',
+    head: { zh: '气象厅发了警报，\u200b是叫我避难吗？', ja: '警報が出たら、\u200bそれは避難指示なのか。', en: 'Is a weather warning an order to evacuate?' },
+    body: {
+      zh: '不是，避难指示由市町村发布。气象厅调查的市区町村里，57% 觉得很难讲清这个区别。这个服务每分钟读取气象厅的电文，用中、日、英和简单日语说明福冈县正在生效的警报。',
+      ja: 'いいえ、避難指示を出すのは市町村です。気象庁の調査では、市区町村の 57% がこの違いを説明しにくいと答えました。福岡県で発表中の警報を、やさしい日本語、中国語、英語でも説明します。',
+      en: 'No. The municipality gives that order, and 57% of those JMA asked find the difference hard to explain. This service reads JMA’s telegrams every minute and explains what is in force in Fukuoka, in Japanese, easy Japanese, Chinese and English.',
+    },
+    act: { zh: '重放除夕的暴风雪', ja: '暴風雪を再生', en: 'Replay the New Year’s Eve storm' },
+    hint: { zh: '黄色是注意报，红色是警报', ja: '黄色は注意報、赤は警報です', en: 'Yellow is an advisory, red is a warning' },
+    facts: [
+      {
+        value: '1,805 / 1,805',
+        label: {
+          zh: '个市区町村的结果和气象厅官网一致。测试重放了全国一周的 1,905 份电文',
+          ja: '市区町村で、気象庁のページと同じ結果。全国 1 週間分の電文 1,905 通を再生して比較',
+          en: 'municipalities in the same state as on JMA’s own page, after replaying a week of 1,905 telegrams for all of Japan',
+        },
+      },
+      {
+        value: '118 s',
+        label: {
+          zh: '从气象厅发布到能在公开数据里读到的中位时间。共 48 份电文，每分钟查一次',
+          ja: '気象庁の発表から、公開フィードで読めるようになるまでの時間の中央値（電文 48 通、毎分確認）',
+          en: 'median time from JMA’s issue until the telegram could be read in the public feed. 48 telegrams, checked once a minute',
+        },
+      },
+      {
+        value: '484',
+        label: {
+          zh: '处差异，出自 1,365,308 次比对，全部是警报和快照在前后一分钟内发布造成的',
+          ja: '件の差。1,365,308 回の比較のうち、すべて警報と集約電文がほぼ同時に出たためのもの',
+          en: 'differences in 1,365,308 comparisons, all from warnings issued within a minute of the snapshot',
+        },
+      },
+    ],
+    how: {
+      zh: ['Cloud Scheduler 每分钟触发 Cloud Run，状态存在 Firestore，原始电文存在 Cloud Storage。', '按发布时间和序号排序，迟到的电文不会覆盖更新的状态。', '超过 5 分钟没读到数据，页面顶部会显示红色提示，也不会写“没有警报”。', '说明文字全部是固定模板，不用大模型生成，也不发布自己的警报。', '页面约 5 KB，不需要 JavaScript，信号差的时候也能打开。'],
+      ja: ['Cloud Scheduler が毎分 Cloud Run を呼び出し、状態は Firestore、元の電文は Cloud Storage に保存。', '発表時刻と通番で並べるため、遅れて届いた電文が新しい状態を上書きしません。', '5 分以上データを読めないときは、ページの先頭に赤い注意を出し、「警報なし」とは書きません。', '説明はすべて定型文です。生成 AI は使わず、独自の警報も出しません。', '1 ページ約 5 KB で JavaScript も不要。電波が弱くても開けます。'],
+      en: ['Cloud Scheduler calls Cloud Run every minute. The state is in Firestore, the original telegrams in Cloud Storage.', 'Telegrams are ordered by issue time and serial number, so a late one never overwrites a newer state.', 'If nothing could be read for five minutes, every page starts with a red notice and never says “no warnings”.', 'All explanations are fixed texts. No language model writes them, and the service issues no warnings of its own.', 'A page is about 5 KB and needs no JavaScript, so it opens on a weak connection.'],
+    },
+    limits: {
+      zh: '气象厅的警报只细到市町村，福冈市整体算一个区域。那一周带警戒等级的电文只有 19 份，最高等级的警报和河流泛滥只用气象厅的样例测过。文字还没有请官方人员审阅。服务不推送通知，不能代替手机上的紧急警报。来源：日本气象厅，经加工。',
+      ja: '警報の単位は市町村までで、福岡市は全体で 1 区域です。検証した週には警戒レベルに関わる電文が 19 通しかなく、高いレベルの警報と河川の氾濫は気象庁のサンプルでしか試せていません。文章は公的機関の確認を受けていません。通知機能はなく、携帯電話の緊急速報の代わりにはなりません。出典：気象庁（加工して作成）。',
+      en: 'JMA issues warnings per municipality, so Fukuoka City is a single area. Only 19 telegrams of that week were about hazards with an alert level, so the highest levels and river floods were only tested with JMA’s samples. No official has reviewed the texts. It sends no alerts and does not replace the ones on your phone. Source: Japan Meteorological Agency, processed.',
+    },
+    links: [{ label: source, url: `${GH}/fukuoka-warning-guide` }, { label: evidence, url: `${PROOF}/fukuoka_warning_guide` }],
   },
   {
     id: 'kv-lab',
@@ -331,20 +438,22 @@ export const STATIONS: Station[] = [
     nav: { zh: '天亮', ja: '夜明け', en: 'Dawn' },
     sign: '',
     name: 'MA ZIYE',
-    head: { zh: '五个项目，\u200b每个都能细聊。', ja: '5 つとも、\u200b詳しくお話しできます。', en: 'Five projects I can walk you through.' },
+    head: { zh: '七个项目，\u200b每个都能细聊。', ja: '7 つとも、\u200b詳しくお話しできます。', en: 'Seven projects I can walk you through.' },
     body: {
-      zh: '我是九州大学的硕士生，做大模型推理和调试方面的工具。',
-      ja: '九州大学大学院の修士課程で、LLM の推論とデバッグに使うツールを作っています。',
-      en: 'I am a master’s student at Kyushu University, building tools for LLM inference and debugging.',
+      zh: '我是九州大学的硕士生，做公开数据的云服务，也做大模型推理和调试的工具。',
+      ja: '九州大学大学院の修士課程で、公開データを使うクラウドサービスと、LLM の推論・デバッグのツールを作っています。',
+      en: 'I am a master’s student at Kyushu University. I build cloud services on public data, and tools for LLM inference and debugging.',
     },
     recap: [
-      { to: 'kv-lab', line: { zh: '算推理要占多少显存，71 项模型配置核对一致', ja: '推論に必要なメモリを計算。モデル設定 71 項目が一致', en: 'Sizes inference memory. 71\u00a0of\u00a071 model settings match' } },
-      { to: 'trace-diff', line: { zh: '找出哪一步变慢了，复算 125,014 个耗时值无误', ja: '遅くなった箇所を特定。所要時間 125,014 件を検算済み', en: 'Finds what got slower. 125,014 timings rechecked' } },
-      { to: 'aegis-flow', line: { zh: '模拟三成调用被限流，完成率 84.4%，单纯重试 42.9%', ja: '3 割が制限される模擬環境で完走率 84.4%、再試行のみは 42.9%', en: 'Survives rate limits. 84.4% finish, 42.9% with plain retry (simulated)' } },
-      { to: 'prism-rag', line: { zh: '多语言检索，SciFact 上 BM25 的 NDCG@10 为 0.835', ja: '多言語検索。SciFact での BM25 の NDCG@10 は 0.835', en: 'Multilingual search. BM25 NDCG@10 is 0.835 on SciFact' } },
-      { to: 'sentinel-eval', line: { zh: '拦提示词注入，52,002\u00a0条普通指令零误拦，人写的攻击拦下 18.7%', ja: '注入攻撃を検出。通常の指示 52,002\u00a0件で誤検知 0、人が書いた攻撃は 18.7%', en: 'Prompt-injection filter. Stops 18.7% of human-written attacks, 0 of 52,002 plain requests' } },
+      { to: 'kumamoto-bus-ontime', line: { zh: '公交平时晚几分钟，查出 70 次被记成准点的早发', ja: 'ふだんの遅れを計算。定刻扱いの早発を 70 件発見', en: 'Usual delays, and 70 early departures logged as on time' } },
+      { to: 'fukuoka-warning-guide', line: { zh: '讲清气象警报，1,805 个市区町村与官网一致', ja: '警報を説明。1,805 市区町村で公式ページと一致', en: 'Explains warnings. 1,805 of 1,805 areas match JMA' } },
+      { to: 'kv-lab', line: { zh: '算推理要占多少显存，71 项模型配置核对一致', ja: '推論のメモリを計算。モデル設定 71 項目が一致', en: 'Sizes inference memory. 71\u00a0of\u00a071 model settings match' } },
+      { to: 'trace-diff', line: { zh: '找出哪一步变慢了，复算 125,014 个耗时值无误', ja: '遅くなった箇所を特定。125,014 件を検算済み', en: 'Finds what got slower. 125,014 timings rechecked' } },
+      { to: 'aegis-flow', line: { zh: '模拟三成调用被限流，完成率 84.4%，单纯重试 42.9%', ja: '3 割失敗の模擬で完走率 84.4%、再試行のみ 42.9%', en: 'Simulated: 84.4% finish, 42.9% with plain retry' } },
+      { to: 'prism-rag', line: { zh: '多语言检索，SciFact 上 BM25 的 NDCG@10 为 0.835', ja: '多言語検索。SciFact の NDCG@10 は 0.835（BM25）', en: 'Multilingual search. BM25 NDCG@10 is 0.835 on SciFact' } },
+      { to: 'sentinel-eval', line: { zh: '拦提示词注入：人写的攻击拦下\u00a018.7%，\u200b普通指令零误拦（52,002\u00a0条）', ja: '人が書いた攻撃の 18.7% を検出。誤検知 0（52,002\u00a0件）', en: 'Catches 18.7% of 930 attacks, 0\u00a0of\u00a052,002 normal requests' } },
     ],
-    hint: { zh: '防波堤上的五盏灯也能点，会带你回到对应的项目', ja: '防波堤の 5 つの灯りからも、各プロジェクトに戻れます', en: 'The five lamps on the breakwater lead back to the projects too' },
+    hint: { zh: '防波堤上的七盏灯也能点，会带你回到对应的项目', ja: '防波堤の 7 つの灯りからも、各プロジェクトに戻れます', en: 'The seven lamps on the breakwater lead back to the projects too' },
     links: [
       { label: { zh: '看简历', ja: '職務経歴書を見る', en: 'View resume' }, url: './console/index.html#resume' },
       { label: { zh: 'GitHub 主页', ja: 'GitHub', en: 'GitHub' }, url: GH },

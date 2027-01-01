@@ -48,14 +48,15 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
   const [university, workshop] = PROFILE_CONFIG.timeline;
   const comma = locale === 'en' ? ', ' : '、';
   const colon = locale === 'en' ? ': ' : '：';
-  const projectList = (projects: readonly Project[]) =>
+  /** One page has no room for every line, so each section picks the ones that say most. */
+  const projectList = (projects: readonly Project[], from = 0, to?: number) =>
     projects.map((p) => (
       <ResumeEntry
         key={p.id}
         name={p.name}
         detail={t(p.category, locale)}
-        side={bare(p.studioUrl)}
-        bullets={p.resumeBullets[locale]}
+        side={bare(p.studioUrl ?? p.repoUrl)}
+        bullets={p.resumeBullets[locale].slice(from, to)}
       />
     ));
 
@@ -175,13 +176,18 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({
           </section>
 
           <section>
+            <div className="resume-sec-title">{t(UI_COPY.resumeModal.sections.services, locale)}</div>
+            {projectList(PROFILE_CONFIG.services)}
+          </section>
+
+          <section>
             <div className="resume-sec-title">{t(UI_COPY.resumeModal.sections.featured, locale)}</div>
-            {projectList(PROFILE_CONFIG.featuredTools)}
+            {projectList(PROFILE_CONFIG.featuredTools, 0, 1)}
           </section>
 
           <section>
             <div className="resume-sec-title">{t(UI_COPY.resumeModal.sections.flagship, locale)}</div>
-            {projectList(PROFILE_CONFIG.flagshipProjects)}
+            {projectList(PROFILE_CONFIG.flagshipProjects, 1)}
           </section>
 
           {/* The projects are listed above, so the degree needs no bullets here. */}

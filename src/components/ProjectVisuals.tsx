@@ -3,6 +3,9 @@ import type { Locale, TrilingualText } from '../config/profile.config';
 import { t } from '../data/ui.i18n';
 
 const LABELS = {
+  timetable: { en: 'timetable', zh: '时刻表', ja: '時刻表' },
+  bus: { en: 'the bus', zh: '实际到站', ja: '実際のバス' },
+  telegram: { en: 'telegram', zh: '电文', ja: '電文' },
   roofline: { en: 'roofline', zh: 'Roofline', ja: 'ルーフライン' },
   ridge: { en: 'ridge', zh: '拐点', ja: '折れ点' },
   decode: { en: 'decode', zh: '解码', ja: 'デコード' },
@@ -16,6 +19,63 @@ const LABELS = {
 
 /** Small line drawing at the top of each project card. */
 export const ProjectSchematic: React.FC<{ id: string; locale: Locale }> = ({ id, locale }) => {
+  if (id === 'kumamoto-bus-ontime') {
+    // Seven stops of one trip: the timetable as a straight line, the bus drifting away from it
+    const stops = [30, 74, 116, 160, 204, 246, 290];
+    const late = [0, 4, 7, 15, 22, 34, 46];
+    return (
+      <svg viewBox="0 0 320 112" className="schematic-svg" aria-hidden="true">
+        <defs>
+          <pattern id="dots-bus" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.85" fill="currentColor" opacity="0.14" />
+          </pattern>
+        </defs>
+        <rect width="320" height="112" fill="url(#dots-bus)" />
+        <text className="schem-label" x="30" y="102">{t(LABELS.timetable, locale)}</text>
+        <text className="schem-label" x="290" y="26" textAnchor="end">{t(LABELS.bus, locale)}</text>
+        <line x1="30" y1="82" x2="290" y2="82" stroke="currentColor" opacity="0.28" strokeDasharray="3 3" />
+        {stops.map((x, i) => (
+          <line key={x} x1={x} y1={82} x2={x} y2={82 - late[i]} stroke="var(--series-blue)" strokeWidth="1.25" opacity="0.55" />
+        ))}
+        <polyline
+          className="schem-edge"
+          points={stops.map((x, i) => `${x},${82 - late[i]}`).join(' ')}
+          fill="none"
+          strokeWidth="1.75"
+        />
+        {stops.map((x, i) => (
+          <circle key={x} cx={x} cy={82 - late[i]} r="3.2" fill={late[i] > 20 ? 'var(--series-blue)' : 'var(--ink)'} />
+        ))}
+      </svg>
+    );
+  }
+
+  if (id === 'fukuoka-warning-guide') {
+    // One telegram in, four explanations out
+    return (
+      <svg viewBox="0 0 320 112" className="schematic-svg" aria-hidden="true">
+        <defs>
+          <pattern id="dots-warn" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="0.85" fill="currentColor" opacity="0.14" />
+          </pattern>
+        </defs>
+        <rect width="320" height="112" fill="url(#dots-warn)" />
+        <text className="schem-label" x="26" y="26">{t(LABELS.telegram, locale)}</text>
+        <rect className="schem-node" x="26" y="34" width="84" height="48" rx="6" />
+        <rect className="schem-bar" x="36" y="44" width="48" height="5" rx="2" />
+        <rect className="schem-bar" x="36" y="55" width="62" height="5" rx="2" />
+        <rect className="schem-bar" x="36" y="66" width="38" height="5" rx="2" />
+        {['日本語', 'やさしい日本語', '中文', 'English'].map((name, i) => (
+          <g key={name}>
+            <path className="schem-edge" d={`M110 58 C140 58, 146 ${22 + i * 23}, 176 ${22 + i * 23}`} />
+            <rect className="schem-node" x="176" y={13 + i * 23} width="112" height="18" rx="5" />
+            <text className="schem-label" x="186" y={25.5 + i * 23}>{name}</text>
+          </g>
+        ))}
+      </svg>
+    );
+  }
+
   if (id === 'kv-lab') {
     return (
       <svg viewBox="0 0 320 112" className="schematic-svg" aria-hidden="true">

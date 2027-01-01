@@ -7,6 +7,8 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import { pane, NOISE, clamp01, damp, glow, material, shared, smooth, type Frame, type Installation } from './kit';
 import type { LOG } from './content';
 import { departure } from './scenes/departure';
+import { buses } from './scenes/buses';
+import { storm } from './scenes/storm';
 import { cache } from './scenes/cache';
 import { trace } from './scenes/trace';
 import { aegis } from './scenes/aegis';
@@ -39,6 +41,8 @@ interface Mood {
 }
 const MOODS: Mood[] = [
   { cam: [0, 2.3, 20], look: [0, 5.0, 0], side: 0, span: 25, top: '#02060c', fog: '#16323d', disc: '#dcece8', bloom: 0.55, dawn: 0, density: 0.0165, moon: [0, 0.19] },
+  { cam: [1.5, 4.6, 21], look: [0, 4.5, 0], side: 0.19, span: 15.5, top: '#05040c', fog: '#3b2430', disc: '#ffd0a6', bloom: 0.6, dawn: 0, density: 0.0165, moon: [0.3, 0.3] },
+  { cam: [-1.5, 4.2, 21], look: [0, 4.9, 0], side: 0.19, span: 11.5, top: '#04060e', fog: '#26324a', disc: '#dfe6ff', bloom: 0.5, dawn: 0, density: 0.0165, moon: [-0.05, 0.36] },
   { cam: [-2, 3.4, 21], look: [0, 4.6, 0], side: 0.19, span: 15.5, top: '#05020e', fog: '#2a1a52', disc: '#dccfff', bloom: 0.55, dawn: 0, density: 0.0165, moon: [0.34, 0.27] },
   { cam: [2, 3.2, 21], look: [0, 4.5, 0], side: 0.19, span: 17, top: '#030604', fog: '#1f3320', disc: '#ffe9b8', bloom: 0.5, dawn: 0, density: 0.0165, moon: [0.03, 0.35] },
   { cam: [-2.5, 3.6, 21], look: [0, 4.6, 0], side: 0.21, span: 17, top: '#01080b', fog: '#07434a', disc: '#a9efe4', bloom: 0.7, dawn: 0, density: 0.0165, moon: [0.32, 0.24] },
@@ -165,10 +169,12 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
   Object.assign((sea.material as THREE.ShaderMaterial).uniforms, shared, { uRing: { value: rings } });
   scene.add(sea);
 
-  const harbour = dawn(5, (lamp) => visit(lamp + 1));
-  const things: Installation[] = [departure(small), cache(say, small), trace(say), aegis(say), prism(say), sentinel(say), flame(small), harbour];
-  // Real screens of the five projects, hung along the crossings
+  const harbour = dawn(7, (lamp) => visit(lamp + 1));
+  const things: Installation[] = [departure(small), buses(say), storm(say), cache(say, small), trace(say), aegis(say), prism(say), sentinel(say), flame(small), harbour];
+  // Real screens of the projects, hung along the crossings
   const screens = [
+    new URL('./shots/kumamoto-bus-ontime.jpg', import.meta.url).href,
+    new URL('./shots/fukuoka-warning-guide.jpg', import.meta.url).href,
     new URL('./shots/kv-lab.jpg', import.meta.url).href,
     new URL('./shots/trace-diff.jpg', import.meta.url).href,
     new URL('./shots/aegis-flow.jpg', import.meta.url).href,
@@ -200,7 +206,7 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
         a*=smoothstep(4.,16.,distance(vW,cameraPosition));gl_FragColor=vec4(uFog*1.35+.01,a*mix(.42,.16,uDawn)/(uReach*uReach));}`,
       { transparent: true, depthWrite: false },
     );
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < things.length - 2; i++) {
     for (const [dz, x] of [[-10, 8], [-26, -12], [6, -9]]) {
       const m = new THREE.Mesh(new THREE.PlaneGeometry(64, 9), mistMat(i * 3.7 + dz));
       m.position.set(x, 3.6, -i * GAP + dz);
@@ -426,7 +432,7 @@ export async function createStage(canvas: HTMLCanvasElement, say: (k: keyof type
       frame.near = clamp01(1 - Math.max(0, away - 0.12) / 0.55);
       s.update(frame);
       // Keep the installation alive when nobody touches it
-      if (away < 0.1 && j > 0 && j < 5 && t - acted > 8) {
+      if (away < 0.1 && j > 0 && j < 7 && t - acted > 8) {
         acted = t;
         s.act?.(frame, false);
       }

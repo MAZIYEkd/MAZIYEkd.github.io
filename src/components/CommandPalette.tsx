@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
   BookOpen,
+  Bus,
   Calculator,
+  CloudLightning,
   FileText,
   GitBranch,
   Globe2,
@@ -67,6 +69,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     const colon = locale === 'en' ? ': ' : '：';
 
     return [
+      ...PROFILE_CONFIG.services.map((service) => ({
+        id: `service-${service.id}`,
+        group: t(UI_COPY.commandPalette.groups.services, locale),
+        title: `${service.name}${colon}${t(service.category, locale)}`,
+        badge: service.techStack[0],
+        keywords: `${service.name} ${service.techStack.join(' ')} cloud aws google bus gtfs 公交 バス weather jma warning 警报 警報`,
+        icon: service.id === 'kumamoto-bus-ontime' ? <Bus size={14} /> : <CloudLightning size={14} />,
+        onSelect: () => {
+          window.open(service.studioUrl ?? service.repoUrl, '_blank', 'noopener,noreferrer');
+          onClose();
+        },
+      })),
       ...PROFILE_CONFIG.featuredTools.map((tool) => ({
         id: `featured-${tool.id}`,
         group: featuredGroup,

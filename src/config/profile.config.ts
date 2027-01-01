@@ -46,9 +46,10 @@ export interface HeadlineFigure extends Figure {
 }
 
 export interface Project {
-  id: 'kv-lab' | 'trace-diff' | 'aegis-flow' | 'prism-rag' | 'sentinel-eval';
+  id: 'kumamoto-bus-ontime' | 'fukuoka-warning-guide' | 'kv-lab' | 'trace-diff' | 'aegis-flow' | 'prism-rag' | 'sentinel-eval';
   name: string;
-  studioUrl: string;
+  /** Address of the running version, if there is one. */
+  studioUrl?: string;
   repoUrl: string;
   evidenceUrl: string;
   /** How the figures were obtained. */
@@ -107,9 +108,9 @@ export const PROFILE_CONFIG = {
   } as TrilingualText,
 
   roleTitle: {
-    en: 'LLM infrastructure and developer tools',
-    zh: '大模型基础设施与开发工具',
-    ja: 'LLM 基盤・開発ツール',
+    en: 'Cloud services on public data, and tools for LLM systems',
+    zh: '公开数据云服务与大模型开发工具',
+    ja: '公開データのクラウドサービスと LLM 開発ツール',
   } as TrilingualText,
 
   universityLocalized: {
@@ -125,24 +126,44 @@ export const PROFILE_CONFIG = {
   } as TrilingualText,
 
   focus: {
-    en: 'LLM inference, tracing and reliability',
-    zh: 'LLM 推理、性能追踪、系统可靠性',
-    ja: 'LLM の推論、トレース解析、信頼性',
+    en: 'Cloud data services, LLM inference and tracing',
+    zh: '云端数据服务、LLM 推理与性能追踪',
+    ja: 'クラウドのデータサービス、LLM の推論とトレース解析',
   } as TrilingualText,
 
   heroTagline: {
-    en: 'I make small tools you can open in the browser: one works out KV-cache memory, one compares two traces, and three test where LLM systems break. The weak results are listed too.',
-    zh: '我做能直接在浏览器里打开的小工具：一个算 KV 缓存要占多少显存，一个对比两份 trace，另外三个测试 LLM 系统会在哪里出问题。效果不好的结果也写在这里。',
-    ja: 'ブラウザですぐ試せる小さなツールを作っています。KV キャッシュのメモリを計算するもの、2 つのトレースを比べるもの、LLM システムがどこで壊れるかを調べるもの 3 つです。良くない結果も載せています。',
+    en: 'Two cloud services answer everyday questions with public data: how late a bus usually is, and what a weather warning asks of you. Five smaller tools look at LLM systems: memory, traces, and where they break. The weak results are listed too.',
+    zh: '两个云服务用公开数据回答身边的问题：公交平时晚几分钟，气象警报到底要你做什么。另外五个小工具研究大模型系统：显存占用、trace 对比，还有容易出问题的地方。效果不好的结果也写在这里。',
+    ja: '公開データで身近な疑問に答えるクラウドサービスが 2 つ。バスはふだん何分遅れるのか、気象警報が出たら何をすればよいのか。ほかの 5 つは LLM システムのメモリ、トレース、弱点を調べる小さなツールです。良くない結果も載せています。',
   } as TrilingualText,
 
   summary: {
-    en: 'M.S. student at Kyushu University. I build small tools for LLM inference and debugging. kv-lab works out KV-cache memory from published model and GPU specifications, and trace-diff compares two traces in the browser and shows what changed on the critical path. Three more repositories test how LLM systems cope with model rate limits, multilingual search and prompt injection.',
-    zh: '九州大学硕士在读，做 LLM 推理和调试方面的小工具。kv-lab 根据公开的模型结构和 GPU 规格计算 KV 缓存占用。trace-diff 在浏览器里对比两份 trace，找出关键路径上的变化。另外三个仓库测试 LLM 系统怎样应对模型限流、多语言检索和提示词注入。',
-    ja: '九州大学大学院 修士課程に在籍し、LLM の推論とデバッグに使う小さなツールを作っています。kv-lab は公開されているモデル構成と GPU の仕様から KV キャッシュのメモリ量を計算し、trace-diff は 2 つのトレースをブラウザ内で比べてクリティカルパスの変化を示します。ほかに 3 つのリポジトリで、モデルのレート制限、多言語検索、プロンプトインジェクションへの対処を検証しています。',
+    en: 'M.S. student at Kyushu University. I build cloud services on public data and small tools for LLM systems. kumamoto-bus-ontime (AWS) records live bus data and works out usual delays and missed changes. fukuoka-warning-guide (Google Cloud) explains weather warnings in four kinds of language. kv-lab sizes KV caches, trace-diff compares traces, and three experiments test model rate limits, multilingual search and prompt injection.',
+    zh: '九州大学硕士在读，用公开数据做云服务，也做大模型系统的小工具。kumamoto-bus-ontime（AWS）记录公交实时数据，计算平时的晚点和换乘失败的比例。fukuoka-warning-guide（Google Cloud）用四种文字说明气象警报。kv-lab 计算 KV 缓存，trace-diff 对比 trace，另有三个实验，分别测试模型限流、多语言检索和提示词注入。',
+    ja: '九州大学大学院 修士課程に在籍。公開データを使うクラウドサービスと、LLM システム向けの小さなツールを作っています。kumamoto-bus-ontime（AWS）はバスのリアルタイム情報を記録し、ふだんの遅れと乗り継ぎに失敗する割合を計算します。fukuoka-warning-guide（Google Cloud）は気象警報を 4 種類の言葉で説明します。ほかに KV キャッシュを計算する kv-lab、トレースを比べる trace-diff と、3 つの検証用プロジェクトがあります。',
   } as TrilingualText,
 
   headlineFigures: [
+    {
+      value: '70 / 359',
+      project: 'kumamoto-bus-ontime',
+      href: '#services',
+      label: {
+        en: 'records of a bus leaving “exactly on time” that had really left early',
+        zh: '次“分秒不差”的公交记录，其实是提前开走的',
+        ja: '件の「定刻ちょうど」の記録が、実際は早発でした',
+      },
+    },
+    {
+      value: '1,805',
+      project: 'fukuoka-warning-guide',
+      href: '#services',
+      label: {
+        en: 'of 1,805 municipalities in the same state as on JMA’s page, after replaying a week of telegrams',
+        zh: '个市区町村（共 1,805 个）重放一周电文后，和气象厅官网一致',
+        ja: '市区町村（全 1,805）で、1 週間の電文を再生した結果が気象庁のページと一致',
+      },
+    },
     {
       value: '56.9×',
       project: 'kv-lab',
@@ -151,16 +172,6 @@ export const PROFILE_CONFIG = {
         en: 'smaller KV cache for DeepSeek-V3 than a hypothetical full multi-head one (calculated)',
         zh: 'DeepSeek-V3 的 KV 缓存压缩倍数，对比的是假想的完整多头缓存（计算值）',
         ja: 'DeepSeek-V3 の KV キャッシュの圧縮倍率。比較対象は仮想の完全なマルチヘッド構成（計算値）',
-      },
-    },
-    {
-      value: '3',
-      project: 'trace-diff',
-      href: '#systems',
-      label: {
-        en: 'trace formats it can read: OTLP, Chrome Trace, flat JSON',
-        zh: '种 trace 格式可以读取：OTLP、Chrome Trace、扁平 JSON',
-        ja: '種類のトレース形式に対応（OTLP、Chrome Trace、単純な JSON 配列）',
       },
     },
     {
@@ -194,6 +205,135 @@ export const PROFILE_CONFIG = {
       },
     },
   ] as HeadlineFigure[],
+
+  services: [
+    {
+      id: 'kumamoto-bus-ontime',
+      name: 'kumamoto-bus-ontime',
+      repoUrl: 'https://github.com/MAZIYEkd/kumamoto-bus-ontime',
+      evidenceUrl: `${EVIDENCE_URL}/kumamoto_bus_ontime`,
+      methodTag: { en: 'AWS, live data', zh: 'AWS，实时数据', ja: 'AWS・実データ' },
+      category: {
+        en: 'How late Kumamoto’s buses usually are',
+        zh: '熊本公交平时晚几分钟',
+        ja: '熊本のバスのふだんの遅れ',
+      },
+      summary: {
+        en: 'Kumamoto’s four bus operators publish live data, but only for this moment. This service stores it every minute and works out the usual delay for each line, stop and hour, and how often a change between two lines is missed.',
+        zh: '熊本的四家公交公司公开了实时数据，但只有此刻的状态。这个服务每分钟存一次，算出每条线在每个站、每个时段平时晚多少，以及两条线之间换乘赶不上的比例。',
+        ja: '熊本のバス 4 社はリアルタイム情報を公開していますが、分かるのは今の状態だけです。毎分保存して、路線・停留所・時間帯ごとのふだんの遅れと、乗り継ぎに間に合わない割合を計算します。',
+      },
+      figures: [
+        {
+          value: '70 / 359',
+          label: {
+            en: 'records of “exactly on time” were buses that had left early. The feed never shows one as early, the vehicle positions prove it',
+            zh: '次“分秒不差”的记录其实是提前开走的。官方数据从不显示早到，要靠车辆位置才能证明',
+            ja: '件の「定刻ちょうど」が、実際は早発でした。公開データには早発が出ないため、車両の位置から確かめました',
+          },
+        },
+        {
+          value: '0',
+          label: {
+            en: 'differences when the delay of 10,967 stop passings was worked out again by separate code',
+            zh: '处不一致：10,967 次到站的晚点时间，用另写的程序重算了一遍',
+            ja: '件の不一致。10,967 回の通過の遅れを、別のプログラムで計算し直して照合',
+          },
+        },
+        {
+          value: '6.4%',
+          label: {
+            en: 'of 10,886 stop passings were five or more minutes late, on one snowy holiday afternoon',
+            zh: '的到站晚 5 分钟以上，共 10,886 次，来自元旦下雪的一个下午',
+            ja: 'の通過が 5 分以上の遅れ（10,886 回中）。雪の降る元日の午後だけの値です',
+          },
+        },
+      ],
+      limits: {
+        en: 'The first figures are from 1 January 2027 only and say nothing about a normal weekday. Early departures are a lower bound. Parts of the code are adapted from Eugene Bus Watch (MIT), as the README explains. Bus data: 九州産交バス, 熊本都市バス, 熊本電鉄バス, 熊本バス, CC BY 4.0.',
+        zh: '目前的数字只来自 2027 年 1 月 1 日，不能代表平日。提前开走的次数只是下限。部分代码改自 Eugene Bus Watch（MIT 许可），README 里有说明。公交数据来自九州産交バス、熊本都市バス、熊本電鉄バス、熊本バス，许可为 CC BY 4.0。',
+        ja: '今の数値は 2027 年 1 月 1 日だけのもので、平日の状況は分かりません。早発の件数は下限です。コードの一部は Eugene Bus Watch（MIT ライセンス）をもとにしており、README に記載しています。バスのデータは九州産交バス、熊本都市バス、熊本電鉄バス、熊本バス（CC BY 4.0）。',
+      },
+      resumeBullets: {
+        en: [
+          'AWS Lambda polls eight GTFS Realtime feeds every minute into S3. DuckDB compares them with the timetable once an hour. Terraform and GitHub Actions (OIDC) deploy it without stored keys.',
+          'Found that the feeds record early buses as on time: 70 of 359 such records, proven from vehicle positions. 10,967 delays recomputed by separate code, 0 differences. Parts adapted from an MIT project.',
+        ],
+        zh: [
+          'AWS Lambda 每分钟把八个 GTFS 实时数据源存进 S3，每小时用 DuckDB 和时刻表比对。用 Terraform 和 GitHub Actions（OIDC）部署，不保存密钥。',
+          '发现官方数据把早发的车记成准点：359 次里有 70 次，用车辆位置证实。10,967 次晚点用另写的程序重算，没有不一致。部分代码改自一个 MIT 项目。',
+        ],
+        ja: [
+          'AWS Lambda が 8 つの GTFS リアルタイムフィードを毎分 S3 に保存し、DuckDB が 1 時間ごとに時刻表と照合します。Terraform と GitHub Actions（OIDC）で、鍵を保存せずにデプロイします。',
+          '早発のバスが定刻と記録されていることを発見（359 件中 70 件、車両の位置で確認）。10,967 件の遅れを別のプログラムで再計算し、不一致は 0 件。一部は MIT ライセンスのプロジェクトをもとにしています。',
+        ],
+      },
+      techStack: ['AWS Lambda', 'S3', 'DuckDB', 'Terraform', 'Python', 'TypeScript'],
+    },
+    {
+      id: 'fukuoka-warning-guide',
+      name: 'fukuoka-warning-guide',
+      repoUrl: 'https://github.com/MAZIYEkd/fukuoka-warning-guide',
+      evidenceUrl: `${EVIDENCE_URL}/fukuoka_warning_guide`,
+      methodTag: { en: 'Google Cloud, live data', zh: 'Google Cloud，实时数据', ja: 'Google Cloud・実データ' },
+      category: {
+        en: 'What a weather warning asks of you',
+        zh: '气象警报到底要你做什么',
+        ja: '気象警報が出たら何をするか',
+      },
+      summary: {
+        en: 'Japan’s weather agency issues warnings, but only the municipality tells people to evacuate. 57% of 1,446 municipalities find the difference hard to explain. This service reads the agency’s telegrams every minute and explains what is in force in Fukuoka’s 60 municipalities, in Japanese, easy Japanese, Chinese and English.',
+        zh: '气象厅发布警报，叫居民避难的却是市町村。1,446 个市区町村里，57% 觉得很难讲清这个区别。这个服务每分钟读取气象厅的电文，用中文、英文、日文和简单日语说明福冈县 60 个市町村正在生效的警报。',
+        ja: '警報を出すのは気象庁ですが、避難指示を出すのは市町村です。1,446 市区町村の 57% が、この違いを説明しにくいと答えました。気象庁の電文を毎分読み、福岡県 60 市町村で発表中の警報を、日本語・やさしい日本語・中国語・英語で説明します。',
+      },
+      figures: [
+        {
+          value: '1,805',
+          label: {
+            en: 'of 1,805 municipalities in the same state as on JMA’s own page, after replaying a week of 1,905 telegrams',
+            zh: '个市区町村（共 1,805 个）和气象厅官网一致，测试重放了一周的 1,905 份电文',
+            ja: '市区町村（全 1,805）で気象庁のページと一致。1 週間分の電文 1,905 通を再生して確認',
+          },
+        },
+        {
+          value: '484',
+          label: {
+            en: 'differences in 1,365,308 comparisons, all from warnings issued within a minute of the snapshot',
+            zh: '处差异，出自 1,365,308 次比对，都是警报和快照几乎同时发布造成的',
+            ja: '件の差（1,365,308 回の比較）。すべて警報と集約電文がほぼ同時に出たためです',
+          },
+        },
+        {
+          value: '118 s',
+          label: {
+            en: 'median time from issue until the telegram could be read in the public feed (48 telegrams)',
+            zh: '从发布到能在公开数据里读到的中位时间（48 份电文）',
+            ja: '発表から公開フィードで読めるまでの時間の中央値（電文 48 通）',
+          },
+        },
+      ],
+      limits: {
+        en: 'Warnings are issued per municipality, so Fukuoka City is one area. The highest levels and river floods were only tested with JMA’s samples. No official has reviewed the texts, and it does not replace the alerts on your phone. Source: Japan Meteorological Agency, processed.',
+        zh: '警报只细到市町村，福冈市整体算一个区域。最高等级的警报和河流泛滥只用气象厅的样例测过。文字没有请官方人员审阅，也不能代替手机上的紧急警报。来源：日本气象厅，经加工。',
+        ja: '警報の単位は市町村までで、福岡市は 1 区域です。高いレベルの警報と河川の氾濫は気象庁のサンプルでしか試せていません。文章は公的機関の確認を受けておらず、携帯電話の緊急速報の代わりにはなりません。出典：気象庁（加工して作成）。',
+      },
+      resumeBullets: {
+        en: [
+          'Cloud Run reads the weather agency’s XML telegrams every minute and keeps the state in Firestore. A late telegram cannot overwrite a newer one, and a page with old data says so at the top.',
+          'Replaying a week of 1,905 telegrams gave the official state for all 1,805 municipalities in Japan. Fixed texts in Japanese, easy Japanese, Chinese and English, none written by a language model at run time.',
+        ],
+        zh: [
+          'Cloud Run 每分钟读取气象厅的 XML 电文，状态存在 Firestore。迟到的电文不会覆盖更新的状态，数据过旧时页面顶部会提示。',
+          '重放一周的 1,905 份电文，全国 1,805 个市区町村的结果都和官网一致。说明文字是固定模板，有中文、英文、日文和简单日语，运行时不用大模型生成。',
+        ],
+        ja: [
+          'Cloud Run が気象庁の XML 電文を毎分読み、状態を Firestore に保存。遅れて届いた電文は新しい状態を上書きせず、データが古いときはページの先頭で知らせます。',
+          '1 週間分の電文 1,905 通を再生し、全国 1,805 市区町村で公式ページと同じ結果に。説明は日本語・やさしい日本語・中国語・英語の定型文で、実行時に生成 AI は使いません。',
+        ],
+      },
+      techStack: ['Cloud Run', 'Firestore', 'Cloud Scheduler', 'Terraform', 'Python'],
+    },
+  ] as Project[],
 
   featuredTools: [
     {
@@ -537,6 +677,11 @@ export const PROFILE_CONFIG = {
 
   skillMatrix: [
     {
+      id: 'cloud',
+      category: { en: 'Cloud and data', zh: '云与数据', ja: 'クラウド・データ' },
+      items: same(['AWS (Lambda, S3, CloudFront)', 'Google Cloud (Cloud Run, Firestore)', 'Terraform', 'DuckDB', 'Parquet', 'GTFS Realtime']),
+    },
+    {
       id: 'inference',
       category: { en: 'Inference and tracing', zh: '推理与性能追踪', ja: '推論・トレース解析' },
       items: {
@@ -606,14 +751,17 @@ export const PROFILE_CONFIG = {
       location: { en: 'Fukuoka, Japan', zh: '日本 福冈', ja: '福岡県福岡市' },
       bullets: {
         en: [
+          'Built two cloud services on public data: kumamoto-bus-ontime on AWS, and fukuoka-warning-guide on Google Cloud.',
           'Built kv-lab, a calculator for KV-cache memory with a roofline model and a PagedAttention simulation, and trace-diff, which compares two traces and their critical paths in the browser.',
           'Maintain three smaller experiments, aegis-flow, prism-rag and sentinel-eval. Each has pytest tests and a browser demo, and their weak points are listed on this page.',
         ],
         zh: [
+          '用公开数据做了两个云服务：AWS 上的 kumamoto-bus-ontime，和 Google Cloud 上的 fukuoka-warning-guide。',
           '开发了 kv-lab 和 trace-diff。前者计算 KV 缓存占用，带 Roofline 模型和 PagedAttention 模拟。后者在浏览器里对比两份 trace 和它们的关键路径。',
           '维护三个较小的实验：aegis-flow、prism-rag 和 sentinel-eval。每个都有 pytest 测试和在线演示，不足之处也写在本页。',
         ],
         ja: [
+          '公開データを使うクラウドサービスを 2 つ開発しました。AWS の kumamoto-bus-ontime と、Google Cloud の fukuoka-warning-guide です。',
           'kv-lab と trace-diff を開発しました。kv-lab は KV キャッシュのメモリを計算し、ルーフラインモデルと PagedAttention のシミュレーションを備えています。trace-diff は 2 つのトレースとクリティカルパスをブラウザ内で比べます。',
           '小規模な検証用リポジトリ aegis-flow、prism-rag、sentinel-eval を管理しています。いずれも pytest のテストとブラウザで動くデモがあり、課題はこのページにまとめています。',
         ],

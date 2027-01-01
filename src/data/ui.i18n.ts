@@ -83,6 +83,7 @@ export const UI_COPY = {
     current: { en: 'Current', zh: '当前', ja: '表示中' },
     githubProfile: { en: 'GitHub profile', zh: 'GitHub 主页', ja: 'GitHub プロフィール' },
     groups: {
+      services: { en: 'Cloud services', zh: '云服务', ja: 'クラウドサービス' },
       featured: { en: 'Tools', zh: '工具', ja: 'ツール' },
       studios: { en: 'Demos', zh: '在线演示', ja: 'デモ' },
       actions: { en: 'Actions', zh: '操作', ja: '操作' },
@@ -96,6 +97,7 @@ export const UI_COPY = {
     printButton: { en: 'Print or save as PDF', zh: '打印或存为 PDF', ja: '印刷 / PDF で保存' },
     sections: {
       summary: { en: 'Summary', zh: '概要', ja: '概要' },
+      services: { en: 'Cloud services', zh: '云服务', ja: 'クラウドサービス' },
       education: { en: 'Education', zh: '教育背景', ja: '学歴' },
       featured: { en: 'Tools', zh: '工具', ja: 'ツール' },
       flagship: {

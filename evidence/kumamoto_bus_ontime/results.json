@@ -1,0 +1,26 @@
+{
+  "what": "First results of kumamoto-bus-ontime, with every delay worked out a second time by evaluate.py",
+  "source": "https://github.com/MAZIYEkd/kumamoto-bus-ontime",
+  "commit": "5b13579",
+  "measured": "2027-01-01",
+  "collected": {
+    "from": "2027-01-01T13:32+09:00",
+    "to": "2027-01-01T15:05+09:00",
+    "every_s": 30,
+    "note": "One afternoon with holiday and New Year timetables, snow and detours. Not a normal weekday."
+  },
+  "polls": 187,
+  "negative_delays": 0,
+  "passings": 10886,
+  "trips": 389,
+  "median_late_min": 1.5,
+  "share_late_5_min_pct": 6.4,
+  "exactly_zero": 359,
+  "proven_early": 70,
+  "proven_early_by_1_min": 26,
+  "recomputed": {
+    "passings": 10967,
+    "different": 0,
+    "not_found": 0
+  }
+}

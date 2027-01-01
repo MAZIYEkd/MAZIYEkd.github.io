@@ -19,6 +19,7 @@ CONSOLE_FILES = sorted(
 ) + ["src/App.tsx", "console/index.html"]
 COPY_FILES = [*CONSOLE_FILES, "README.md"]
 
+SERVICES = ["kumamoto-bus-ontime", "fukuoka-warning-guide"]
 PROTOTYPES = ["aegis-flow", "prism-rag", "sentinel-eval"]
 
 
@@ -121,6 +122,37 @@ def _kv_figures() -> dict[str, str]:
     }
 
 
+def _bus_figures() -> dict[str, str]:
+    data = _results("kumamoto_bus_ontime")
+    again = data["recomputed"]
+    # The copy states these as zero.
+    assert data["negative_delays"] == again["different"] == again["not_found"] == 0
+    return {
+        "early departures shown as on time": f"{data['proven_early']} / {data['exactly_zero']}",
+        "passings": f"{data['passings']:,}",
+        "passings worked out again": f"{again['passings']:,}",
+        "five or more minutes late": f"{data['share_late_5_min_pct']}%",
+    }
+
+
+def _warning_figures() -> dict[str, str]:
+    data = _results("fukuoka_warning_guide")
+    final, moments = data["final_state"], data["against_aggregates"]
+    assert final["japan"] == final["japan_same"] and final["fukuoka"] == final["fukuoka_same"]
+    assert moments["different_unexplained"] == 0
+    survey = data["jma_survey"]
+    assert round(100 * survey["trouble_explaining"] / survey["municipalities"]) == survey["pct"]
+    return {
+        "municipalities": f"{final['japan']:,}",
+        "telegrams": f"{data['telegrams']:,}",
+        "differences": str(moments["different"]),
+        "comparisons": f"{moments['comparisons']:,}",
+        "issue to feed": f"{data['issue_to_feed_s']['median']} s",
+        "telegrams timed": str(data["issue_to_feed_s"]["n"]),
+        "trouble explaining": f"{survey['pct']}%",
+    }
+
+
 def _project_block(project_id: str) -> str:
     """The part of profile.config.ts that describes one project."""
     profile = _read("src/config/profile.config.ts")
@@ -166,6 +198,7 @@ def test_cross_suite_navigation_and_all_six_urls() -> None:
         "https://github.com/MAZIYEkd/prism-rag",
         "https://github.com/MAZIYEkd/sentinel-eval",
         "https://github.com/MAZIYEkd/tokyogas_workshop_F",
+        *(f"https://github.com/MAZIYEkd/{name}" for name in SERVICES),
     ]
     for url in expected_urls:
         assert url in profile, f"Missing cross-suite URL: {url}"
@@ -174,7 +207,7 @@ def test_cross_suite_navigation_and_all_six_urls() -> None:
 def test_every_project_links_to_its_evidence_folder() -> None:
     profile = _read("src/config/profile.config.ts")
     assert ".github.io/tree/main/evidence`" in profile
-    for project_id in ["kv-lab", "trace-diff", *PROTOTYPES]:
+    for project_id in [*SERVICES, "kv-lab", "trace-diff", *PROTOTYPES]:
         folder = project_id.replace("-", "_")
         assert f"evidenceUrl: `${{EVIDENCE_URL}}/{folder}`" in _project_block(project_id)
         assert (ROOT / "evidence" / folder).is_dir(), f"evidence/{folder} is missing"
@@ -205,6 +238,8 @@ def test_featured_tools_and_mini_kv_widget_present() -> None:
 @pytest.mark.parametrize(
     ("project_id", "figures"),
     [
+        ("kumamoto-bus-ontime", _bus_figures()),
+        ("fukuoka-warning-guide", _warning_figures()),
         ("kv-lab", _kv_figures()),
         ("aegis-flow", _aegis_figures()),
         ("prism-rag", _prism_figures()),
@@ -222,22 +257,23 @@ def test_headline_figures_sit_beside_their_comparison() -> None:
     strip = profile[profile.index("headlineFigures: [") : profile.index("] as HeadlineFigure[]")]
     kv, aegis, prism, sentinel = _kv_figures(), _aegis_figures(), _prism_figures(), _sentinel_figures()
     cells = strip.split("value: ")[1:]
-    assert len(cells) == 5
+    assert len(cells) == 6
 
+    assert cells[0].startswith(f"'{_bus_figures()['early departures shown as on time']}'")
+    # The number of municipalities that agree never stands without the number that was compared.
+    everywhere = _warning_figures()["municipalities"]
+    assert cells[1].startswith(f"'{everywhere}'") and cells[1].count(everywhere) == 4
     # A made-up comparison is called one, in every language.
-    assert cells[0].startswith(f"'{kv['times smaller']}×'")
+    assert cells[2].startswith(f"'{kv['times smaller']}×'")
     for phrase in ["hypothetical", "假想", "仮想"]:
-        assert phrase in cells[0]
-    # Trace formats
-    assert cells[1].startswith("'3'")
-    assert cells[1].count("OTLP") == cells[1].count("Chrome Trace") == cells[1].count("JSON") == 3
+        assert phrase in cells[2]
 
     pairs = [
         (aegis["completion with fallback"], aegis["completion with plain retry"]),
         (prism["SciFact, keyword"], prism["SciFact, hybrid"]),
         (sentinel["human-written injections caught"], sentinel["ordinary instructions"]),
     ]
-    for (value, comparison), cell in zip(pairs, cells[2:]):
+    for (value, comparison), cell in zip(pairs, cells[3:]):
         assert cell.startswith(f"'{value}'")
         assert cell.count(comparison) == 3, f"{comparison} is missing beside {value} in some language"
 
@@ -252,6 +288,22 @@ def test_the_two_tools_state_their_limits() -> None:
     trace = _project_block("trace-diff")
     for phrase in ["made-up examples", "不是真实系统的记录", "実際のシステムの記録ではありません"]:
         assert phrase in trace, f"trace-diff no longer says: {phrase}"
+
+
+def test_the_two_services_state_their_limits_and_sources() -> None:
+    texts = {
+        "kumamoto-bus-ontime": [
+            "say nothing about a normal weekday", "不能代表平日", "平日の状況は分かりません",
+            "lower bound", "下限", "Eugene Bus Watch (MIT)", "九州産交バス", "熊本都市バス", "熊本電鉄バス", "熊本バス", "CC BY 4.0",
+        ],
+        "fukuoka-warning-guide": [
+            "does not replace the alerts on your phone", "不能代替手机上的紧急警报", "緊急速報の代わりにはなりません",
+            "Source: Japan Meteorological Agency, processed", "来源：日本气象厅，经加工", "出典：気象庁（加工して作成）",
+        ],
+    }
+    for project_id, phrases in texts.items():
+        for phrase in phrases:
+            assert phrase in _project_block(project_id), f"{project_id} no longer says: {phrase}"
 
 
 def test_retired_figures_and_slogans_are_gone() -> None:
@@ -418,7 +470,12 @@ def test_voyage_figures_match_evidence_and_keep_their_limits() -> None:
     assert f"'{status['parsed']} / {status['parsed'] + status['failed']}'" in content
     assert f"{trace['public_traces']['largest_parsed']['spans']:,}" in content
 
-    assert content.count("limits: {") == 6, "Each of the five projects needs its limits, plus the heading"
+    for name, figure in {**_bus_figures(), **_warning_figures()}.items():
+        assert _shows(content, figure), f"{name} should read {figure}"
+    for source in ["九州産交バス, 熊本都市バス, 熊本電鉄バス, 熊本バス, CC BY 4.0", "Japan Meteorological Agency, processed", "Eugene Bus Watch (MIT)"]:
+        assert source in content, f"Missing credit: {source}"
+
+    assert content.count("limits: {") == 8, "Each of the seven projects needs its limits, plus the heading"
 
 
 def test_voyage_recap_repeats_the_measured_figures() -> None:
@@ -435,6 +492,8 @@ def test_voyage_recap_repeats_the_measured_figures() -> None:
     attacks = _results("sentinel_eval")["headline"]["tensor_trust_recall"]
     assert kv["fields_different"] == 0 and alpaca["flagged"] == 0
     expected = {
+        "kumamoto-bus-ontime": [_bus_figures()["early departures shown as on time"].split(" / ")[0]],
+        "fukuoka-warning-guide": [_warning_figures()["municipalities"]],
         "kv-lab": [str(kv["fields_checked"])],
         "trace-diff": [f"{checks:,}"],
         "aegis-flow": [aegis["completion with fallback"], aegis["completion with plain retry"]],
@@ -457,6 +516,23 @@ def test_voyage_cache_block_is_to_scale() -> None:
     assert f"{full / 2**20:.2f} MiB" in content and f"{round(full / cube):,}" in content
     assert f"{shared / 1024:.0f} KiB" in content and str(round(shared / cube)) in content
     assert f"{mla / 1024:.1f} KiB" in content
+
+
+def test_voyage_shows_recorded_buses_and_warnings() -> None:
+    """Both new scenes play back recorded public data, and their captions say the same as the data."""
+    content = _read("src/voyage/content.ts")
+    buses = json.loads(_read("src/voyage/data/buses.json"))
+    assert buses["day"] == "2027-01-01" and len(buses["trips"]) > 200
+    stops = len(buses["stops"]) // 2
+    for run in buses["trips"]:
+        assert len(run) % 3 == 0 and all(0 <= s < stops for s in run[0::3])
+
+    week = json.loads(_read("src/voyage/data/warnings.json"))
+    peak = max(week["steps"], key=lambda step: step[1].count("2"))
+    assert peak[0] == "2026-12-31T21:16"
+    warned = peak[1].count("2")
+    assert f"福冈市等 {warned} 个市町" in content and f"福岡市など {warned} 市町" in content
+    assert f"Fukuoka City and {warned - 1} other municipalities" in content
 
 
 def test_voyage_slabs_use_the_measured_scores() -> None:
