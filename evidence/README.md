@@ -1,9 +1,15 @@
 # Evidence
 
-The re-tested figures on the site come from this folder. Results on my own test sets are in the `benchmarks/` folders of Aegis-Flow, Prism-RAG and Sentinel-Eval. All five projects were tested on 2026-12-31 with default settings and no tuning. The scripts and the evaluation were written with an AI coding agent. Each `results.json` records the commit tested, the sample sizes and, where a rate or a mean is estimated, the confidence intervals. Rows without an interval are exact counts, comparisons or timings.
+The measured figures on the site come from this folder. Results on my own test sets are in the `benchmarks/` folders of Aegis-Flow, Prism-RAG and Sentinel-Eval. The five LLM projects were tested on 2026-12-31 with default settings and no tuning, the two cloud services on 2027-01-01 with live public data. The scripts and the evaluation were written with an AI coding agent. Each `results.json` records the commit tested, the sample sizes and, where a rate or a mean is estimated, the confidence intervals. Rows without an interval are exact counts, comparisons or timings.
 
 | Project | What was measured | Result | 95% CI |
 | :-- | :-- | :-- | :-- |
+| kumamoto-bus-ontime | Delay of each stop passing, worked out again from the operators' raw messages by separate code (1 January 2027, 13:32 to 15:05) | 10,967 compared, 0 different | |
+| kumamoto-bus-ontime | Records of a bus leaving at exactly its scheduled second that were early departures, proven by vehicle positions | 70 of 359, a lower bound | |
+| kumamoto-bus-ontime | Stop passings five or more minutes late, same afternoon (389 trips) | 6.4% of 10,886 | |
+| fukuoka-warning-guide | State of every municipality after replaying a week of 1,905 telegrams, against the weather agency's own page | 1,805 of 1,805 equal | |
+| fukuoka-warning-guide | Same at 228 moments of the week, against the agency's snapshot telegrams | 484 of 1,365,308 different, all issued within a minute of the snapshot | |
+| fukuoka-warning-guide | Time from issue until a telegram could be read in the public feed, checked once a minute (48 telegrams at 12 moments) | median 118 s, 58 to 118 s | |
 | Aegis-Flow | Parallel against sequential p50 latency, same models, four workflow graphs and two latency models, 1,000 simulated pairs each | 1.34× to 1.90× faster | widest ±0.03 |
 | Aegis-Flow | Workflows finished when 30% of calls return 429, with fallback models (1,000 runs) | 84.4% | 82.0 to 86.5 |
 | Aegis-Flow | Same, retrying the same model only (1,000 runs) | 42.9% | 39.9 to 46.0 |
@@ -39,6 +45,8 @@ The re-tested figures on the site come from this folder. Results on my own test 
 
 ## Limits
 
+- The bus figures come from one afternoon with holiday and New Year timetables, snow and detours. They say nothing about a normal weekday. 389 trips of one day are not independent of each other, so no interval is given.
+- The week of warnings had only 19 telegrams about hazards with an alert level and none about a river. 57% of municipalities having trouble explaining warnings is from [the agency's survey](https://www.jma.go.jp/jma/press/2612/16a/20261216_press_result_detail.pdf), page 3, 823 of 1,446.
 - Aegis-Flow figures are simulations. No LLM was called. The 84.4% assumes a retry has a 50% chance of hitting the same 429. When failures are independent, plain retry does about as well. The gain comes from the fallback models. The breaker's own contribution is fewer wasted calls.
 - The dense side of Prism-RAG is a hashed stand-in, not a neural embedding model.
 - kv-lab assumes 55% of peak compute and 70% of peak bandwidth. These are defaults, not measurements. It leaves out communication and scheduling, so it is optimistic: all 36 published values are slower.
@@ -52,4 +60,4 @@ The re-tested figures on the site come from this folder. Results on my own test 
 
 ## Run it again
 
-Each script starts with its exact commands: [`aegis_flow`](aegis_flow/evaluate.py), [`prism_rag`](prism_rag/evaluate.py), [`sentinel_eval`](sentinel_eval/evaluate.py), [`kv_lab`](kv_lab/evaluate.py), [`trace_diff`](trace_diff/evaluate.py). The projects’ own tests pass (kv-lab 29, trace-diff 28) but do not cover the trace-diff bugs above.
+The warning figures come from `tools/replay.py` and `tools/delay.py` in [that repository](https://github.com/MAZIYEkd/fukuoka-warning-guide). Each script here starts with its exact commands: [`kumamoto_bus_ontime`](kumamoto_bus_ontime/evaluate.py), [`aegis_flow`](aegis_flow/evaluate.py), [`prism_rag`](prism_rag/evaluate.py), [`sentinel_eval`](sentinel_eval/evaluate.py), [`kv_lab`](kv_lab/evaluate.py), [`trace_diff`](trace_diff/evaluate.py). The projects’ own tests pass (kv-lab 29, trace-diff 28) but do not cover the trace-diff bugs above.

@@ -7,7 +7,7 @@ const TOWER = new THREE.Vector3(-3.4, 0, -3);
 const ALONG = new THREE.Vector3(0.96, 0, 0.28).normalize();
 const DECK = 1.15;
 const FIRST = 2.9;
-const STEP = 2.15;
+const STEP = 1.45;
 
 export interface Harbour extends Installation {
   /** Lamp to brighten from the page, or -1. */

@@ -1,0 +1,33 @@
+{
+  "what": "Replay of one week of JMA telegrams through fukuoka-warning-guide, compared with JMA's own data",
+  "source": "https://github.com/MAZIYEkd/fukuoka-warning-guide/blob/main/docs/measurements.md",
+  "method": "tools/replay.py and tools/delay.py in the repository",
+  "commit": "bcfc7c5",
+  "measured": "2027-01-01",
+  "telegrams": 1905,
+  "final_state": {
+    "japan": 1805,
+    "japan_same": 1805,
+    "fukuoka": 60,
+    "fukuoka_same": 60
+  },
+  "against_aggregates": {
+    "moments": 228,
+    "comparisons": 1365308,
+    "different": 484,
+    "different_unexplained": 0
+  },
+  "issue_to_feed_s": {
+    "n": 48,
+    "moments": 12,
+    "min": 58,
+    "median": 118,
+    "max": 118
+  },
+  "jma_survey": {
+    "municipalities": 1446,
+    "trouble_explaining": 823,
+    "pct": 57,
+    "source": "https://www.jma.go.jp/jma/press/2612/16a/20261216_press_result_detail.pdf"
+  }
+}

@@ -8,6 +8,17 @@ The portfolio of MA ZIYE, an M.S. student at Kyushu University. It is written in
 - [Home page](https://maziyekd.github.io/): a WebGL voyage from night to dawn, made with Three.js. Code in `src/voyage/`.
 - [Text version](https://maziyekd.github.io/console/): projects, a KV-cache calculator, design notes, a pipeline simulation in the browser and a printable A4 resume. Code in `src/components/`.
 
+## Cloud services
+
+Two services that run on live public data from Kyushu.
+
+| Project | The question | First results | Limits |
+| :-- | :-- | :-- | :-- |
+| [kumamoto-bus-ontime](https://github.com/MAZIYEkd/kumamoto-bus-ontime) (AWS) | How late is this bus usually, and how often is a change missed? | 70 of 359 records of “exactly on time” were buses that had left early. 6.4% of 10,886 stop passings were five or more minutes late. 10,967 delays were worked out again by separate code, with 0 differences | One snowy holiday afternoon, 1 January 2027. Not a normal weekday. Parts are adapted from Eugene Bus Watch (MIT) |
+| [fukuoka-warning-guide](https://github.com/MAZIYEkd/fukuoka-warning-guide) (Google Cloud) | Is a weather warning an order to evacuate? | After a week of 1,905 telegrams, all 1,805 municipalities in Japan were in the same state as on the weather agency's page | The highest levels and river floods were only tested with samples. No official has reviewed the texts |
+
+Bus data: 九州産交バス, 熊本都市バス, 熊本電鉄バス and 熊本バス, CC BY 4.0. Warnings: Japan Meteorological Agency, processed.
+
 ## Tools
 
 | Project | What it does | Limits |

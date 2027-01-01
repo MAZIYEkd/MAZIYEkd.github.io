@@ -11,12 +11,13 @@ interface FlagshipSystemsSectionProps {
 interface ProjectCardProps {
   project: Project;
   locale: Locale;
-  /** The two tools get a larger drawing, a darker border and a category line. */
+  /** Services and tools get a larger drawing, a darker border and a category line. */
   featured?: boolean;
   openLabel: TrilingualText;
   evidenceLabel: TrilingualText;
 }
 
+const OPEN_SERVICE: TrilingualText = { en: 'Open the service', zh: '打开服务', ja: 'サービスを開く' };
 const OPEN_TOOL: TrilingualText = { en: 'Open the tool', zh: '打开工具', ja: 'ツールを開く' };
 
 const ProjectCard: React.FC<ProjectCardProps> = ({ project, locale, featured, openLabel, evidenceLabel }) => {
@@ -56,15 +57,17 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, locale, featured, op
         </div>
 
         <div className="bento-links">
-          <a
-            href={project.studioUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bento-link bento-link-primary"
-          >
-            <span>{t(openLabel, locale)}</span>
-            <ArrowUpRight size={13} />
-          </a>
+          {project.studioUrl && (
+            <a
+              href={project.studioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bento-link bento-link-primary"
+            >
+              <span>{t(openLabel, locale)}</span>
+              <ArrowUpRight size={13} />
+            </a>
+          )}
           <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="bento-link">
             <Github size={13} />
             <span>{t(UI_COPY.actions.sourceShort, locale)}</span>
@@ -82,8 +85,37 @@ export const FlagshipSystemsSection: React.FC<FlagshipSystemsSectionProps> = ({ 
   return (
     <section id="systems" className="editorial-section">
       <div className="page-col">
+        {/* The two cloud services */}
+        <div id="services" className="section-head-row">
+          <h2 className="editorial-h2">
+            {locale === 'ja' ? 'クラウドサービス' : locale === 'zh' ? '云服务' : 'Cloud services'}
+          </h2>
+          <span className="section-count mono">{PROFILE_CONFIG.services.length}</span>
+        </div>
+
+        <p className="editorial-lead">
+          {locale === 'ja'
+            ? '九州で毎日使われている公開データを集め、具体的な疑問に答えます。数値はすべて実際のデータから計算したものです。'
+            : locale === 'zh'
+              ? '收集九州每天都在更新的公开数据，各自回答一个具体的问题。数字都是用真实数据算出来的。'
+              : 'Each collects public data from Kyushu around the clock and answers one concrete question. Every figure comes from real data.'}
+        </p>
+
+        <div className="featured-grid">
+          {PROFILE_CONFIG.services.map((service) => (
+            <ProjectCard
+              key={service.id}
+              project={service}
+              locale={locale}
+              featured
+              openLabel={OPEN_SERVICE}
+              evidenceLabel={UI_COPY.actions.checks}
+            />
+          ))}
+        </div>
+
         {/* The two tools */}
-        <div className="section-head-row">
+        <div className="section-head-row lab-subhead">
           <h2 className="editorial-h2">
             {locale === 'ja' ? '主力ツール' : locale === 'zh' ? '主打工具' : 'Featured tools'}
           </h2>

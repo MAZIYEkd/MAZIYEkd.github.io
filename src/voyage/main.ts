@@ -34,6 +34,8 @@ function link(l: { label: T; url: string }, parent: HTMLElement, cls = 'btn quie
 }
 
 const SHOTS: Record<string, string> = {
+  'kumamoto-bus-ontime': new URL('./shots/kumamoto-bus-ontime.jpg', import.meta.url).href,
+  'fukuoka-warning-guide': new URL('./shots/fukuoka-warning-guide.jpg', import.meta.url).href,
   'kv-lab': new URL('./shots/kv-lab.jpg', import.meta.url).href,
   'trace-diff': new URL('./shots/trace-diff.jpg', import.meta.url).href,
   'aegis-flow': new URL('./shots/aegis-flow.jpg', import.meta.url).href,
@@ -66,7 +68,7 @@ STATIONS.forEach((s, i) => {
       const at = STATIONS.findIndex((x) => x.id === r.to);
       const a = el('a', '', undefined, el('li', '', undefined, list)) as HTMLAnchorElement;
       a.href = `#${r.to}`;
-      el('b', '', undefined, a).textContent = STATIONS[at].name;
+      el('b', '', STATIONS[at].nav, a);
       el('span', '', r.line, a);
       a.addEventListener('click', (e) => {
         e.preventDefault();

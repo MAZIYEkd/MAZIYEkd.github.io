@@ -538,7 +538,7 @@ html:lang(ja) :is(code, pre, .mono) {
 .metric-strip {
   margin-top: 38px;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -553,6 +553,17 @@ html:lang(ja) :is(code, pre, .mono) {
 .metric-cell + .metric-cell {
   padding-left: 16px;
   border-left: 1px solid var(--border);
+}
+
+@media (min-width: 681px) {
+  .metric-cell:nth-child(3n + 1) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .metric-cell:nth-child(n + 4) {
+    border-top: 1px solid var(--border);
+  }
 }
 
 .metric-cell:hover {
@@ -2399,10 +2410,6 @@ html:lang(ja) :is(code, pre, .mono) {
 
   .metric-cell:nth-child(n + 3) {
     border-top: 1px solid var(--border);
-  }
-
-  .metric-cell:last-child {
-    grid-column: 1 / -1;
   }
 
   .topbar-suite-links {

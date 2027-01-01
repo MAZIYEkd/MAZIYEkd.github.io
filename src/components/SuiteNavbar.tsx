@@ -60,7 +60,9 @@ export const SuiteNavbar: React.FC<SuiteNavbarProps> = ({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const projects = [...PROFILE_CONFIG.featuredTools, ...PROFILE_CONFIG.flagshipProjects];
+  const projects = [...PROFILE_CONFIG.services, ...PROFILE_CONFIG.featuredTools, ...PROFILE_CONFIG.flagshipProjects].filter(
+    (p) => p.studioUrl,
+  );
   const themeLabel = t(theme === 'light' ? UI_COPY.actions.toDark : UI_COPY.actions.toLight, locale);
 
   return (
