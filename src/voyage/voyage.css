@@ -592,8 +592,7 @@ html:not(.ready) :is(main, header, .route) {
   .recap b {
     font-size: 14px;
   }
-  /* The header already links to the text version */
-  .stop-dawn :is(.log, .btn:nth-child(3)) {
+  .stop-dawn .log {
     display: none;
   }
   .stop-departure .pin {

@@ -24,8 +24,8 @@ export const IDENTITY = {
   alternateHandle: 'bbchanchannel',
   university: 'Kyushu University, M.S. student',
   location: 'Fukuoka / Tokyo, Japan (UTC+9)',
-  // Leave empty to hide the email button and resume line. Set a real address to show it.
-  email: '',
+  // Shown on the ending screen, the text page and the resume. Empty hides all three.
+  email: 'ma.ziye.708@s.kyushu-u.ac.jp',
 } as const;
 
 export const GITHUB_ROOT_URL = `https://github.com/${IDENTITY.githubHandle}`;
