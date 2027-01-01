@@ -26,6 +26,8 @@ export interface Station {
 }
 
 const GH = 'https://github.com/MAZIYEkd';
+/** Same address as IDENTITY.email in src/config/profile.config.ts; a test compares them. */
+const MAIL = 'ma.ziye.708@s.kyushu-u.ac.jp';
 const LIVE = 'https://maziyekd.github.io';
 const demo: T = { zh: '打开在线演示', ja: 'デモを開く', en: 'Open live demo' };
 const source: T = { zh: '查看源码', ja: 'ソースコード', en: 'View source' };
@@ -346,7 +348,7 @@ export const STATIONS: Station[] = [
     links: [
       { label: { zh: '看简历', ja: '職務経歴書を見る', en: 'View resume' }, url: './console/index.html#resume' },
       { label: { zh: 'GitHub 主页', ja: 'GitHub', en: 'GitHub' }, url: GH },
-      { label: { zh: '文字版', ja: 'テキスト版', en: 'Text version' }, url: './console/index.html' },
+      { label: { zh: MAIL, ja: MAIL, en: MAIL }, url: `mailto:${MAIL}` },
     ],
   },
 ];

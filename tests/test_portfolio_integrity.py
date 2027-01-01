@@ -146,7 +146,7 @@ def test_identity_lives_in_one_file() -> None:
         "alternateHandle: 'bbchanchannel'",
         "M.S. student at Kyushu University",
         "Fukuoka / Tokyo, Japan (UTC+9)",
-        "email: ''",
+        "email: 'ma.ziye.708@s.kyushu-u.ac.jp'",
     ]:
         assert token in full, f"Missing required identity token: {token}"
 
@@ -275,7 +275,9 @@ def test_retired_figures_and_slogans_are_gone() -> None:
 
 
 def test_private_details_stay_out() -> None:
-    """The owner took the work history off this page. Keep it, and contact details, out."""
+    """The owner took the work history off this page. Keep it out, and show only the address they chose."""
+    public = re.search(r"email: '([^']*)'", _read("src/config/profile.config.ts")).group(1)
+    assert f"const MAIL = '{public}';" in _read("src/voyage/content.ts")
     for rel_path in COPY_FILES:
         text = _read(rel_path)
         for phrase in [
@@ -283,8 +285,8 @@ def test_private_details_stay_out() -> None:
         ]:
             assert phrase not in text, f"{rel_path} mentions {phrase}"
         # example.com is reserved for samples; the pipeline simulation uses it.
-        addresses = set(re.findall(r"[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}", text))
-        assert all(a.endswith("@example.com") for a in addresses), f"{rel_path} shows an e-mail address"
+        addresses = set(re.findall(r"[\w.+-]+@(?:[\w-]+\.)+[a-zA-Z]{2,}", text))
+        assert all(a == public or a.endswith("@example.com") for a in addresses), f"{rel_path} shows another e-mail address"
 
 
 def test_japanese_and_chinese_copy_is_present() -> None:
